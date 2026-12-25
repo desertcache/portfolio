@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samuel Bates · AI Solutions Manager in Phoenix</title>
+  <meta name="description" content="From emergency response to production AI at DoorDash. Explore Sam Bates's work, walk through a procedural starship, and try a model that runs on your device.">
+  <link rel="canonical" href="https://desertcache.github.io/portfolio/journey/">
+  <meta name="theme-color" content="#80c8d1">
+  <!-- The front door (2026-12-20): the homepage is the desert journey in journey/. This page only
+       sends a visitor there, keeping the section a link asked for (the other pages' navs link
+       index.html#work, #lab, #about and #contact). The homepage before it is classic.html. -->
+  <script>
+    (function () {
+      var known = ['about', 'ai-adoption-program', 'ai-copilot-rollout', 'animal-shelter-intake', 'answer-finder', 'arcade', 'ask',
+        'board', 'contact', 'copilot', 'cs-chatbot', 'cs-cost', 'cs-enablement', 'cs-mapping', 'cs-migration', 'cs-workforce',
+        'experiments', 'home', 'invention', 'keeping-track', 'lab', 'map', 'painted-skyline', 'shelter', 'ship', 'starship-agent-fleet', 'story', 'three-numbers',
+        'twelve-tools', 'work'];
+      var alias = { featured: 'copilot' };
+      // Sections only the classic page has (an old link to "How I build" still finds it).
+      var classicOnly = ['build', 'stack'];
+      var key = location.hash.slice(1);
+      key = alias[key] || key;
+      if (classicOnly.indexOf(key) >= 0) location.replace('classic.html' + location.search + '#' + key);
+      else location.replace('journey/' + location.search + (known.indexOf(key) >= 0 ? '#' + key : ''));
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=journey/"></noscript>
+  <!-- Link previews (LinkedIn, Slack, iMessage). og:image must be an absolute URL. -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Samuel Bates">
+  <meta property="og:title" content="Samuel Bates · AI Solutions Manager in Phoenix">
+  <meta property="og:description" content="From emergency response to production AI at DoorDash: a day in the Arizona desert, one chapter at a time.">
+  <meta property="og:url" content="https://desertcache.github.io/portfolio/">
+  <meta property="og:image" content="https://desertcache.github.io/portfolio/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A painted sunrise over Camelback Mountain in Phoenix. Hey, I’m Sam. I build AI at DoorDash. And the occasional spaceship.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="64x64" href="journey/assets/journey/day/icon-64.png">
+  <link rel="icon" type="image/svg+xml" href="journey/assets/journey/day/icon.svg">
+  <link rel="apple-touch-icon" href="journey/assets/journey/day/icon-180.png">
+  <style>
+    /* The journey's first sky (its #veil): the page opens into it. The words are for a browser that stays here. */
+    html { min-height: 100%; background: linear-gradient(#7fc7d0, #c3e4dd 27%, #fbf1dc 49%, #fbcd92 71%, #f6dcb4 84%, #f3d3a6) fixed; color: #2b1c14; font: 16px/1.6 system-ui, sans-serif; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+    p { opacity: 0; animation: stay .4s 4s forwards; }
+    @keyframes stay { to { opacity: 1; } }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <p><a href="journey/">Samuel Bates</a> · <a href="classic.html">the classic page</a></p>
+</body>
+</html>

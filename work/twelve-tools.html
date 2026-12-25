@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Twelve tools, one year · Samuel Bates</title>
+  <meta name="description" content="Twelve internal tools I built were live at DoorDash in 2026: what each one does, which eight still run, which two I handed off, and which two I am winding down.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://desertcache.github.io/portfolio/work/twelve-tools.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Samuel Bates">
+  <meta property="og:title" content="Twelve tools, one year · Samuel Bates">
+  <meta property="og:description" content="Twelve internal tools I built were live at DoorDash in 2026: what each one does, which eight still run, which two I handed off, and which two I am winding down.">
+  <meta property="og:url" content="https://desertcache.github.io/portfolio/work/twelve-tools.html">
+  <meta property="og:image" content="https://desertcache.github.io/portfolio/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A painted sunrise over Camelback Mountain in Phoenix. Hey, I’m Sam. I build AI at DoorDash. And the occasional spaceship.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3ebe6">
+
+  <script>
+    // Same as every page: pick the theme before first paint and flag that JS is on.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      setTimeout(function () { if (!root.classList.contains('js-ready')) root.classList.remove('js'); }, 4000);
+      try {
+        var t = localStorage.getItem('sb-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        root.setAttribute('data-theme', t);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#150f24' : '#f3ebe6');
+      } catch (e) { /* storage blocked: CSS falls back to the system theme */ }
+    })();
+  </script>
+
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+  <link rel="stylesheet" href="../css/site.css?v=2026-11-14c">
+  <link rel="stylesheet" href="../blog/blog.css?v=2026-09-26">
+  <link rel="stylesheet" href="copilot-architecture.css?v=2026-10-08">
+  <script type="module" src="../js/blog.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="Samuel Bates, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M6.2 17.8C5.2 11.6 9.4 6.1 15.6 5.6 21.9 5.1 27.2 9.2 26.8 15.2 26.4 20.4 23.6 22.1 20.1 24.6 16.2 27.4 7.3 25.1 6.2 17.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M11.4 15.9C11.1 12.2 13.9 9.6 17.4 9.5 21 9.4 23.1 11.9 22.6 15 22.1 18.2 19.8 19.2 17.2 20.1 14.2 21.1 11.7 19.2 11.4 15.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="17.6" cy="14.7" r="2.6" class="brand-dot"/>
+        </svg>
+        <span class="brand-name">Samuel Bates</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="../index.html#work" aria-current="true">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#lab">Lab</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-sm nav-cv" href="../Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn btn-solid btn-sm" href="mailto:batessambates@gmail.com">Get in touch</a>
+      </div>
+    </div>
+    <div class="nav-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <article class="post research">
+      <header class="post-head">
+        <a class="eyebrow post-back" href="../index.html#work"><span class="eyebrow-num">Work sample</span>DoorDash, 2026</a>
+        <h1 class="post-title">Twelve tools, one year</h1>
+        <p class="post-lede">Twelve internal tools I built were live at DoorDash in 2026. Eight are still running. I've handed two off. I'm winding down the other two, because the need moved.</p>
+        <p class="post-meta"><time datetime="2026-12-23">December 2026</time><span>Samuel Bates, AI Solutions Manager</span><span id="read-time" hidden></span></p>
+      </header>
+
+      <div class="post-body">
+        <h2>All twelve</h2>
+        <table class="fix-table">
+          <thead><tr><th>Tool</th><th>What it does</th><th>Now</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Tool">Case workspace</td><td data-label="Does">Puts a whole support case on one screen, step by step. It used to be spread across many systems.</td><td data-label="Now">Running</td></tr>
+            <tr><td data-label="Tool">Copilot</td><td data-label="Does">Answers from the support playbook and shows its sources. Looks up live data itself.</td><td data-label="Now">Running</td></tr>
+            <tr><td data-label="Tool">Playbook search</td><td data-label="Does">Ask the playbook a question and it opens the section behind each claim. If nothing matches, it says so.</td><td data-label="Now">Running</td></tr>
+            <tr><td data-label="Tool">First responder, built with a teammate</td><td data-label="Does">Picks up integration questions in a support channel once the ticket's details arrive.</td><td data-label="Now">Running</td></tr>
+            <tr><td data-label="Tool">Playbook loader</td><td data-label="Does">Publishes that same playbook to another team's AI agent. A person approves every source.</td><td data-label="Now">Running</td></tr>
+            <tr><td data-label="Tool">Training-content finder</td><td data-label="Does">Reads a training request and lists the courses, slides and articles it touches, for a person to check.</td><td data-label="Now">Running, in a pilot</td></tr>
+            <tr><td data-label="Tool">Pilot scorekeeping</td><td data-label="Does">Daily numbers, an automatic quality check, and the scoring rules for a shared AI grader.</td><td data-label="Now">Running</td></tr>
+            <tr><td data-label="Tool">Exceptions report, built with a teammate</td><td data-label="Does">Flags what needs a look, every morning.</td><td data-label="Now">Running</td></tr>
+            <tr><td data-label="Tool">Guide publishing</td><td data-label="Does">A request in chat becomes a before and after. When the right person says "approve", it goes live. The model suggests the edit. Code does the writing.</td><td data-label="Now">Handed off</td></tr>
+            <tr><td data-label="Tool">Cost model</td><td data-label="Does">What a unit of support work costs.</td><td data-label="Now">Handed off to the finance team</td></tr>
+            <tr><td data-label="Tool">Account mapping</td><td data-label="Does">Moved merchant-to-account mapping out of spreadsheets and onto live data.</td><td data-label="Now">Parked: another team took the problem on</td></tr>
+            <tr><td data-label="Tool">Workforce dashboard</td><td data-label="Does">Queues, service levels and staffing in one view.</td><td data-label="Now">Winding down: the need moved</td></tr>
+          </tbody>
+        </table>
+
+        <h2>How they got built</h2>
+        <p>I write the spec and the checks. AI agents draft most of the code. I test it, release it and run it.</p>
+
+        <h2>What I'd fix first</h2>
+        <p>Too much still runs through me. I do the releases for the workspace and its copilot, and a team should.</p>
+      </div>
+
+      <nav class="cs-nav edition-nav" aria-label="More work">
+        <a href="../index.html#work"><span class="cs-nav-k">Work</span><span class="cs-nav-t">All selected work</span></a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p class="footer-copy">© 2026 Samuel Bates. Built in Phoenix with HTML, CSS, and a little JavaScript. No framework.</p>
+    </div>
+  </footer>
+</body>
+</html>

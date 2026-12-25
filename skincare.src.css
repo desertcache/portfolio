@@ -1,0 +1,136 @@
+/* ============================================================
+   skincare.src.css — source for skincare.css (do not edit skincare.css)
+   Build:  npm run build:skincare
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------
+   Everything below is deliberately NOT wrapped in a layer directive.
+
+   `data-theme="dark"` only ever exists at runtime (the theme script
+   sets it; it appears nowhere in skincare.html). Keeping these rules
+   out of a layer keeps them out of reach of the content scanner no
+   matter how the config later changes. As a bonus, sitting after the
+   utilities they win the cascade.
+
+   The page loads css/site.css first, for the nav, the footer and the
+   site's tokens (--nav-h, --em-sunset); this sheet is only the
+   document itself.
+
+   NOTE when grepping the built file: the minifier unquotes attribute
+   selectors ([data-theme=dark]) and collapses ::after to :after.
+   --------------------------------------------------------------- */
+
+/* ---- palette ------------------------------------------------
+   The site's Sedona day and Sonoran dusk (css/site.css), plus the
+   two day-type semantics this document needs: sage = recovery,
+   slate = BHA. Ochre is the site's red rock. Values are rgb channel
+   triplets so Tailwind's opacity modifiers can compose against
+   them. Every colour on its own tint clears 4.5:1 in both themes.
+   ------------------------------------------------------------ */
+:root {
+  --sk-paper:      243 235 230;   /* #f3ebe6 — Sedona dust        */
+  --sk-surface:    251 247 244;   /* #fbf7f4 — cards lift         */
+  --sk-ink:         28  22  36;   /* #1c1624 — dusk ink           */
+  --sk-ink-2:       70  61  82;   /* #463d52                      */
+  --sk-ink-3:       98  90 108;   /* #625a6c                      */
+  --sk-hairline:    28  22  36;
+  --sk-hairline-a:  0.12;
+  --sk-ochre:      168  64  29;   /* #a8401d — red rock           */
+  --sk-ochre-l:    244 231 225;
+  --sk-ochre-b:    226 192 179;
+  --sk-sage:        63 100  32;   /* #3f6420 — juniper, for text  */
+  --sk-sage-l:     228 229 218;
+  --sk-sage-b:     195 203 180;
+  --sk-slate:       67  77 140;   /* #434d8c — dusk slate         */
+  --sk-slate-l:    228 226 232;
+  --sk-slate-b:    196 196 213;
+
+  --sk-sans:  "Archivo", ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+  --sk-mono:  "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+[data-theme="dark"] {
+  --sk-paper:       21  15  36;   /* #150f24 — Sonoran dusk       */
+  --sk-surface:     35  26  58;   /* #231a3a                      */
+  --sk-ink:        245 238 242;   /* #f5eef2                      */
+  --sk-ink-2:      205 193 211;   /* #cdc1d3                      */
+  --sk-ink-3:      160 147 171;   /* #a093ab                      */
+  --sk-hairline:   245 238 242;
+  --sk-hairline-a: 0.13;
+  --sk-ochre:      255 122  69;   /* #ff7a45 — rock in last light */
+  --sk-ochre-l:     66  39  60;
+  --sk-ochre-b:    114  61  62;
+  --sk-sage:       169 196 108;   /* #a9c46c                      */
+  --sk-sage-l:      54  50  65;
+  --sk-sage-b:      83  87  76;
+  --sk-slate:      154 166 238;   /* #9aa6ee                      */
+  --sk-slate-l:     52  46  83;
+  --sk-slate-b:     78  76 123;
+}
+
+body {
+  background-color: rgb(var(--sk-paper));
+  color: rgb(var(--sk-ink));
+  font-family: var(--sk-sans);
+  /* the site's nav is fixed; the document starts below it */
+  padding-top: var(--nav-h, 68px);
+}
+
+/* on wide screens the document header (and its tabs) sticks just under
+   the nav, and anchors land below both; on a phone it's too tall to pin */
+.doc-head { top: var(--nav-h, 68px); }
+@media (min-width: 1024px) { html { scroll-padding-top: calc(var(--nav-h, 68px) + 230px); } }
+
+/* `font-serif` headings take the site's display cut: Archivo,
+   semi-expanded and heavy (element + class, so it outranks the
+   `font-medium` utility on the same heading) */
+h1.font-serif, h2.font-serif, h3.font-serif {
+  font-stretch: semi-expanded;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+blockquote.font-serif { font-family: var(--sk-sans); }
+
+/* Martian Mono runs wide; the site always sets it semi-condensed */
+.font-mono { font-stretch: semi-condensed; }
+
+/* an <em> in a heading catches the sunset, as it does on the homepage */
+.font-serif em { font-style: normal; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .font-serif em {
+    background: var(--em-sunset) 0 0 / 250% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
+.tab-btn { position: relative; transition: all 0.15s ease; }
+.tab-btn.active { color: rgb(var(--sk-ink)); font-weight: 600; }
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 2px;
+  background-color: rgb(var(--sk-ochre));
+}
+
+/* referenced by the tab strip but never defined in the source document */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgb(var(--sk-paper)); }
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--sk-ink-3) / 0.45);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--sk-ink-3)); }

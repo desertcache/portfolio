@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found · Samuel Bates</title>
+  <meta name="description" content="That page isn't here. Start from Samuel Bates's portfolio instead.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#80c8d1">
+  <!-- GitHub Pages serves this file for any missing URL under /portfolio/, at that URL,
+       so every path here is absolute: a relative one would resolve against the bad URL.
+       The painting, the bird and the faces are the journey's own files. Source: the desert edition's work/pigment/live/404.html. -->
+  <link rel="icon" type="image/png" sizes="64x64" href="/portfolio/journey/assets/journey/day/icon-64.png">
+  <link rel="icon" type="image/svg+xml" href="/portfolio/journey/assets/journey/day/icon.svg">
+  <link rel="apple-touch-icon" href="/portfolio/journey/assets/journey/day/icon-180.png">
+  <link rel="preload" href="/portfolio/journey/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+  <style>
+    @font-face{font-family:Archivo;src:url(/portfolio/journey/assets/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Martian Mono";src:url(/portfolio/journey/assets/fonts/martian-mono-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
+    :root{--ink:#2b1c14;--soft:#54423a;--edge:max(6.3vw,(100vw - 1440px)/2)}
+    *{box-sizing:border-box;margin:0}
+    html{background:#80c8d1;color:var(--ink);font:440 16px/1.5 Archivo,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
+    body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    :focus-visible{outline:2px solid #2b1c14;outline-offset:4px;border-radius:6px}
+    .ground,.ground img{position:absolute;inset:0;width:100%;height:100%;min-height:100svh}
+    .ground{z-index:-1;overflow:hidden}
+    .ground img{object-fit:cover;object-position:50% 100%}
+    header{padding:22px var(--edge) 0}
+    .brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:20px;font-weight:660;letter-spacing:-.022em}
+    .brand svg{width:27px;height:auto}
+    main{padding:clamp(34px,8.2svh,92px) 24px 0;text-align:center;flex:1}
+    h1{font-weight:616;font-size:clamp(43px,min(7.6vw,13.4svh),128px);line-height:.98;letter-spacing:-.042em;word-spacing:.04em;text-wrap:balance;max-width:11.5em;margin:0 auto}
+    main p{margin:clamp(14px,2.6svh,26px) auto 0;font-size:clamp(17px,1.72vw,26px);line-height:1.34;letter-spacing:-.008em;font-weight:425;color:var(--soft);max-width:30em;text-wrap:balance}
+    .ways{position:absolute;left:50%;translate:-50% 0;bottom:9.4svh;display:flex;gap:12px;width:max-content;max-width:calc(100vw - 40px)}
+    .ways a{display:inline-flex;align-items:center;gap:9px;height:54px;padding:0 25px;border-radius:40px;white-space:nowrap;font-weight:550;letter-spacing:-.012em;box-shadow:0 8px 26px #5a2c1a33;transition:translate .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+    .ways a:first-child{background:var(--ink);color:#fffaf0}
+    .ways a+a{background:#fffaf0d9;border:1px solid #fffaf0}
+    .ways svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s}
+    @media(hover:hover){.ways a:hover{translate:0 -2px;box-shadow:0 12px 30px #5a2c1a45}.ways a:hover svg{translate:3px 0}}
+    .place{position:absolute;left:var(--edge);bottom:calc(5svh - 7px);font:500 11.5px/1.25 "Martian Mono",ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#3f2b20}
+    .place b{font-weight:700;color:var(--ink)}
+    .more{position:absolute;right:var(--edge);bottom:calc(5svh - 13px);display:flex;gap:4px;font-size:14px;font-weight:500}
+    .more a{padding:4px 9px;border-radius:20px;background:#fbeeda9c}
+    @media(hover:hover){.more a:hover{background:#fffaf0}}
+    .yard{position:absolute;inset:0;min-height:100svh;overflow:hidden;pointer-events:none}
+    header,main,.place,.more{z-index:1}header,main{position:relative}main{position:static}.ways{z-index:1}
+    /* It runs out along the trail, stops where the trail does, looks about, and runs back. */
+    .bird{position:absolute;left:0;bottom:-.2svh;width:clamp(66px,5.9vw,112px);aspect-ratio:1.4915;translate:34vw 0;animation:out 11s linear infinite;pointer-events:none}
+    .bird i{display:block;width:100%;height:100%;background:url(/portfolio/journey/assets/journey/day/roadrunner.webp) 0/800% 100% no-repeat;animation:step 11s linear infinite}
+    @keyframes out{0%{translate:-14vw 0;scale:1 1}18%,55%{translate:34vw 0;scale:1 1}55.01%{translate:34vw 0;scale:-1 1}74%,99.9%{translate:-16vw 0;scale:-1 1}100%{translate:-14vw 0;scale:1 1}}
+    /* frames 0 to 5 are the run, 6 stands, 7 lifts its tail */
+    @keyframes step{
+      0%{background-position-x:0}1%{background-position-x:14.2857%}2%{background-position-x:28.5714%}3%{background-position-x:42.8571%}4%{background-position-x:57.1429%}5%{background-position-x:71.4286%}
+      6%{background-position-x:0}7%{background-position-x:14.2857%}8%{background-position-x:28.5714%}9%{background-position-x:42.8571%}10%{background-position-x:57.1429%}11%{background-position-x:71.4286%}
+      12%{background-position-x:0}13%{background-position-x:14.2857%}14%{background-position-x:28.5714%}15%{background-position-x:42.8571%}16%{background-position-x:57.1429%}17%{background-position-x:71.4286%}
+      18%{background-position-x:85.7143%}25%{background-position-x:100%}27.5%{background-position-x:85.7143%}38%{background-position-x:100%}40%{background-position-x:85.7143%}
+      55%{background-position-x:0}56%{background-position-x:14.2857%}57%{background-position-x:28.5714%}58%{background-position-x:42.8571%}59%{background-position-x:57.1429%}60%{background-position-x:71.4286%}
+      61%{background-position-x:0}62%{background-position-x:14.2857%}63%{background-position-x:28.5714%}64%{background-position-x:42.8571%}65%{background-position-x:57.1429%}66%{background-position-x:71.4286%}
+      67%{background-position-x:0}68%{background-position-x:14.2857%}69%{background-position-x:28.5714%}70%{background-position-x:42.8571%}71%{background-position-x:57.1429%}72%,100%{background-position-x:71.4286%}
+    }
+    .bird i{animation-timing-function:step-end}
+        @media(max-width:760px) and (orientation:portrait){
+      header{padding:18px 21px 0}.brand{font-size:17px}.brand svg{width:24px}
+      main{padding-top:clamp(26px,8svh,76px)}
+      h1{font-size:clamp(38px,12vw,66px)}
+      main p{font-size:clamp(17px,4.66vw,20px);max-width:17em}
+      .ways{bottom:calc(14.3svh + max(0px,env(safe-area-inset-bottom) - 10px));gap:10px}.ways a{height:46px;padding:0 18px;font-size:14.5px}
+      .place{left:50%;translate:-50% 0;bottom:calc(max(0px,env(safe-area-inset-bottom) - 10px) + 42px);font-size:11px;letter-spacing:.08em;white-space:nowrap}
+      .place::before{content:"";position:absolute;z-index:-1;inset:-15px -38px;background:radial-gradient(closest-side,#f8ebd3e0,#f8ebd3b8 52%,#f8ebd300)}
+      .more{right:auto;left:50%;translate:-50% 0;bottom:calc(max(0px,env(safe-area-inset-bottom) - 10px) + 6px);font-size:13.5px}
+      .bird{width:62px;bottom:calc(14.3svh + 43px)}
+      /* on a phone it is already there, on the button, looking about */
+      .bird{animation:none;translate:21vw 0}.bird i{animation:look 5.2s step-end infinite}
+      @keyframes look{0%,46%,54%{background-position-x:85.7143%}42%,50%,88%{background-position-x:100%}96%{background-position-x:85.7143%}}
+    }
+    @media(prefers-reduced-motion:reduce){.bird,.bird i,.ways a,.ways svg{animation:none!important;transition:none}.bird i{background-position-x:85.7143%}}
+    @media(max-width:760px) and (min-aspect-ratio:1/2) and (orientation:portrait){.ground img{object-position:63% 100%}}
+    /* A phone on its side: the picture a little larger, and lowered until the mountain's top lies under the last line, so the balloons float beside the words. */
+    @media(max-height:560px) and (orientation:landscape){
+      .ground img{inset:auto;left:-9vw;top:min(0px,max(86px + 3.6svh - 33.1vw,100svh - 70vw));width:112vw;height:max(70vw,100svh);min-height:0}
+      .place,.bird{display:none}header{padding-top:10px}.ways{bottom:7svh}h1{font-size:min(4.9vw,12.6svh);max-width:none}main{padding-top:1svh}main p{margin-top:1.6svh;font-size:clamp(15px,1.9vw,19px)}.more{bottom:3svh}
+    }
+  </style>
+</head>
+<body>
+  <picture class="ground">
+    <source media="(max-width:760px) and (min-aspect-ratio:1/2) and (orientation:portrait)" srcset="/portfolio/journey/assets/journey/day/camelback-r6-wide-2048.webp">
+    <source media="(max-width:760px) and (orientation:portrait)" srcset="/portfolio/journey/assets/journey/day/camelback-r6-tall-720.webp">
+    <img src="/portfolio/journey/assets/journey/day/camelback-r6-wide-2048.webp" alt="" fetchpriority="high">
+  </picture>
+  <header>
+    <a class="brand" href="/portfolio/" aria-label="Samuel Bates, home"><svg viewBox="0 0 39 32" aria-hidden="true"><circle cx="23.9" cy="9" r="6.4" fill="currentColor"/><path d="M2 22C8 22 9 12 16 12S27 26 37 24 M3 27C10 27 11 18 17 18S26 28 34 28 M12 28C17 23 18 23 24 28" fill="none" stroke-width="2.35" stroke-linecap="round" stroke="currentColor"/></svg><span>Sam Bates</span></a>
+  </header>
+  <main id="main">
+    <h1>That trail doesn’t go anywhere.</h1>
+    <p>The page may have moved, or the link has a typo.</p>
+    <nav class="ways" aria-label="Where to go instead">
+      <a href="/portfolio/">Start from the top</a>
+      <a href="/portfolio/#work">See my work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a>
+    </nav>
+  </main>
+  <p class="place">Camelback · <b>2,704 ft</b> · Page <b>404</b></p>
+  <nav class="more" aria-label="Also"><a href="/portfolio/Samuel_Bates_CV.pdf">Résumé</a><a href="mailto:batessambates@gmail.com">Email</a></nav>
+  <div class="yard" aria-hidden="true"><div class="bird"><i></i></div></div>
+</body>
+</html>

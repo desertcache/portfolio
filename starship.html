@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Starship Explorer · Samuel Bates</title>
+  <meta name="description" content="Board the STREL-7: a first-person walkable starship in Three.js. Zero asset files: every texture and planet is procedural. Built end to end by an AI agent fleet under direction.">
+  <link rel="canonical" href="https://desertcache.github.io/portfolio/starship.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Samuel Bates">
+  <meta property="og:title" content="Starship Explorer · Samuel Bates">
+  <meta property="og:description" content="Board the STREL-7: a first-person walkable starship in Three.js. Zero asset files: every texture and planet is procedural. Built end to end by an AI agent fleet under direction.">
+  <meta property="og:url" content="https://desertcache.github.io/portfolio/starship.html">
+  <meta property="og:image" content="https://desertcache.github.io/portfolio/assets/starship-poster.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="The STREL-7 corridor in Starship Explorer: burnt-orange door frames and teal floor strips, all generated at runtime.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3ebe6">
+
+  <script>
+    // Same as every page: pick the theme before first paint and flag that JS is on.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      setTimeout(function () { if (!root.classList.contains('js-ready')) root.classList.remove('js'); }, 4000);
+      try {
+        var t = localStorage.getItem('sb-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        root.setAttribute('data-theme', t);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#150f24' : '#f3ebe6');
+      } catch (e) { /* storage blocked: CSS falls back to the system theme */ }
+    })();
+  </script>
+
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+  <link rel="stylesheet" href="css/site.css?v=2026-11-14c">
+  <link rel="stylesheet" href="css/play.css?v=2026-09-27">
+  <script type="module" src="js/page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Samuel Bates, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M6.2 17.8C5.2 11.6 9.4 6.1 15.6 5.6 21.9 5.1 27.2 9.2 26.8 15.2 26.4 20.4 23.6 22.1 20.1 24.6 16.2 27.4 7.3 25.1 6.2 17.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M11.4 15.9C11.1 12.2 13.9 9.6 17.4 9.5 21 9.4 23.1 11.9 22.6 15 22.1 18.2 19.8 19.2 17.2 20.1 14.2 21.1 11.7 19.2 11.4 15.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="17.6" cy="14.7" r="2.6" class="brand-dot"/>
+        </svg>
+        <span class="brand-name">Samuel Bates</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#lab" aria-current="true">Lab</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-sm nav-cv" href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn btn-solid btn-sm" href="mailto:batessambates@gmail.com">Get in touch</a>
+      </div>
+    </div>
+    <div class="nav-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="play">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">Lab</span> Starship Explorer</p>
+        <h1 class="section-title">Board the <em>ship.</em></h1>
+        <p class="section-lede">A first-person walkable starship, entirely procedural: no asset files, no engine but Three.js. Written end to end by an AI agent fleet under direction, one verified screenshot at a time.</p>
+        <p class="ship-keys">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span>
+          <span>Mouse: look (click to capture)</span>
+          <span><kbd>E</kbd> interact</span>
+          <span><kbd>`</kbd> debug</span>
+          <span class="note">Runs best on desktop: it needs a keyboard and a mouse.</span>
+        </p>
+        <div class="head-illo" aria-hidden="true"><svg class="illo illo-saguaro-young" viewBox="0 0 160 344" focusable="false"><use href="assets/desert.svg#saguaro-young"/></svg><svg class="illo illo-saguaro" viewBox="0 0 232 534" focusable="false"><use href="assets/desert.svg#saguaro"/></svg></div>
+      </header>
+
+      <div id="dock" class="room ship-dock">
+        <div class="room-bar">
+          <span>STREL-7 · Remote dock</span>
+          <span>WebGL2 · Pointer lock</span>
+        </div>
+        <div class="dock-stage">
+          <img class="dock-poster" src="assets/starship-poster.jpg"
+               alt="Corridor of the STREL-7: cream panels, burnt-orange door frames, teal floor strips"
+               width="1280" height="720">
+          <button id="dock-start" class="dock-start" type="button">
+            <span>▶ &nbsp;Board the ship</span>
+            <span class="sub">click to load · nothing runs until you board</span>
+          </button>
+          <div class="dock-mobile-note">
+            Desktop only: the ship needs a keyboard and a mouse.<br>
+            Enjoy the view, or <a href="https://desertcache.github.io/starship/" target="_blank" rel="noreferrer">open it anyway ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="play-meta">
+        <a href="https://desertcache.github.io/starship/" target="_blank" rel="noreferrer">Open in a full tab ↗</a>
+        <a href="https://github.com/desertcache/starship" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <span>Esc releases the mouse</span>
+      </div>
+
+      <div class="play-notes">
+        <p class="label">How it was built</p>
+        <div>
+          <p>Built by a fleet of Claude agents working in parallel: one room per agent, an orchestrator enforcing a 300-line file limit and a typed room contract, and a headless Playwright pass screenshotting every named camera before any phase could merge. Sixteen functional tests (doors, quests, portals, save and load among them) gate every release, and the frame budget is measured on real hardware.</p>
+          <p>There are no asset files in the repo: every wall panel and floor streak is painted onto a CanvasTexture at runtime, and every planet outside the windows is procedurally seeded. The constitution the agents worked under is public: read <a href="https://github.com/desertcache/starship/blob/main/CLAUDE.md" target="_blank" rel="noreferrer">CLAUDE.md</a> and <a href="https://github.com/desertcache/starship/blob/main/KICKOFF.md" target="_blank" rel="noreferrer">KICKOFF.md</a> in the repo.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p class="footer-copy">© 2026 Samuel Bates. Built in Phoenix with HTML, CSS, and a little JavaScript. No framework.</p>
+      <nav class="side-quests" aria-label="Side quests">
+        <span>Side quests:</span>
+        <a href="starship.html" aria-current="page">Starship</a>
+        <a href="arcade.html">Arcade</a>
+        <a href="blog/index.html">Hill Money Watch</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // The game loads only when you board (it's a separate app, framed here).
+    // Touch-only or small screens get the poster and a note instead.
+    (function () {
+      var GAME = 'https://desertcache.github.io/starship/';
+      var stage = document.querySelector('.dock-stage');
+      var start = document.getElementById('dock-start');
+      var isTouch = window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(pointer: fine)').matches;
+      var isSmall = window.matchMedia('(max-width: 899px)').matches;
+      if (isTouch || isSmall) {
+        document.body.classList.add('no-embed');
+        return;
+      }
+      start.addEventListener('click', function () {
+        var frame = document.createElement('iframe');
+        frame.src = GAME;
+        frame.className = 'dock-frame';
+        frame.setAttribute('allow', 'pointer-lock; fullscreen');
+        frame.setAttribute('allowfullscreen', '');
+        frame.setAttribute('title', 'Starship Explorer, live');
+        stage.replaceChildren(frame);
+        frame.focus();
+      });
+    })();
+  </script>
+</body>
+</html>

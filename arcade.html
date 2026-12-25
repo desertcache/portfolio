@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arcade · Samuel Bates</title>
+  <meta name="description" content="The arcade: twelve games in vanilla JS on raw HTML5 Canvas, including a dot-for-dot Pac-Man rebuild with authentic ghost AI, a pinball table with real physics, and four games that show an AI thinking or learning. No engine, no framework, no dependencies.">
+  <link rel="canonical" href="https://desertcache.github.io/portfolio/arcade.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Samuel Bates">
+  <meta property="og:title" content="Arcade · Samuel Bates">
+  <meta property="og:description" content="The arcade: twelve games in vanilla JS on raw HTML5 Canvas, including a dot-for-dot Pac-Man rebuild with authentic ghost AI, a pinball table with real physics, and four games that show an AI thinking or learning. No engine, no framework, no dependencies.">
+  <meta property="og:url" content="https://desertcache.github.io/portfolio/arcade.html">
+  <meta property="og:image" content="https://desertcache.github.io/portfolio/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A painted sunrise over Camelback Mountain in Phoenix. Hey, I’m Sam. I build AI at DoorDash. And the occasional spaceship.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3ebe6">
+
+  <script>
+    // Same as every page: pick the theme before first paint and flag that JS is on.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      setTimeout(function () { if (!root.classList.contains('js-ready')) root.classList.remove('js'); }, 4000);
+      try {
+        var t = localStorage.getItem('sb-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        root.setAttribute('data-theme', t);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#150f24' : '#f3ebe6');
+      } catch (e) { /* storage blocked: CSS falls back to the system theme */ }
+    })();
+  </script>
+
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+  <link rel="stylesheet" href="css/site.css?v=2026-11-14c">
+  <link rel="stylesheet" href="css/play.css?v=2026-10-05b">
+  <script type="module" src="js/page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Samuel Bates, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M6.2 17.8C5.2 11.6 9.4 6.1 15.6 5.6 21.9 5.1 27.2 9.2 26.8 15.2 26.4 20.4 23.6 22.1 20.1 24.6 16.2 27.4 7.3 25.1 6.2 17.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M11.4 15.9C11.1 12.2 13.9 9.6 17.4 9.5 21 9.4 23.1 11.9 22.6 15 22.1 18.2 19.8 19.2 17.2 20.1 14.2 21.1 11.7 19.2 11.4 15.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="17.6" cy="14.7" r="2.6" class="brand-dot"/>
+        </svg>
+        <span class="brand-name">Samuel Bates</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#lab" aria-current="true">Lab</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-sm nav-cv" href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn btn-solid btn-sm" href="mailto:batessambates@gmail.com">Get in touch</a>
+      </div>
+    </div>
+    <div class="nav-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="play">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">Lab</span> The Arcade</p>
+        <h1 class="section-title">Take a <em>break.</em></h1>
+        <p class="section-lede">Twelve games in vanilla JS on raw HTML5 canvas: no engine, no framework, no dependencies. The flagship is a dot-for-dot Pac-Man rebuild with the original ghost AI, the newest is a pinball table with real physics, and four titles let you watch an AI think: one plays Pac-Man, one plays you at Four in a Row, a flock of UFOs learns to fly, and a lander teaches itself to touch down on a mesa.</p>
+        <div class="head-illo" aria-hidden="true"><svg class="illo illo-ocotillo" viewBox="0 0 300 342" focusable="false"><use href="assets/desert.svg#ocotillo"/></svg></div>
+      </header>
+
+      <div id="arcade-stage" class="cabinet-stage">
+      <div id="arcade-section" class="room arcade-cabinet">
+        <div class="cabinet-grid"></div>
+        <div class="room-bar cabinet-bar">
+          <span>Cabinet · 12 titles</span>
+          <span class="cab-right">
+            <button id="btn-fill" class="cab-toggle" type="button">FILL SCREEN</button>
+            <button id="btn-crt" class="cab-toggle" type="button">CRT · ON</button>
+            <button id="btn-mute" class="cab-toggle" type="button">SOUND · ON</button>
+            <span class="live">Canvas · 60fps</span>
+          </span>
+        </div>
+        <div class="screen">
+          <canvas id="gameCanvas" width="800" height="500"></canvas>
+          <div class="crt-overlay"></div>
+          <div class="crt-vignette"></div>
+        </div>
+
+        <div id="arcade-menu">
+          <h2>Select a game</h2>
+          <p class="menu-sub">Tap a game, or press its number · amber = an AI you watch or play against</p>
+          <div class="menu-buttons">
+            <div class="tile">
+              <button id="btn-pacman" class="arcade-btn tile-main" type="button" data-icon="PACMAN">
+                <span class="tile-icon"></span>
+                <span class="num">01</span>
+                <span class="title">Pac-Man</span>
+                <span class="tile-tag">The original ghost AI</span>
+                <span class="hi" data-game="PACMAN">PB · –</span>
+              </button>
+              <button id="btn-pacmanai" class="arcade-btn tile-ai" type="button" title="Pac-Man, played by an AI that shows its reasoning">Watch the AI <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="tile">
+              <button id="btn-snake" class="arcade-btn tile-main" type="button" data-icon="SNAKE">
+                <span class="tile-icon"></span>
+                <span class="num">02</span>
+                <span class="title">Neon Snake</span>
+                <span class="tile-tag">A grid and a clock</span>
+                <span class="hi" data-game="SNAKE">PB · –</span>
+              </button>
+            </div>
+            <div class="tile">
+              <button id="btn-flappy" class="arcade-btn tile-main" type="button" data-icon="FLAPPY">
+                <span class="tile-icon"></span>
+                <span class="num">03</span>
+                <span class="title">Flappy UFO</span>
+                <span class="tile-tag">Gravity and one button</span>
+                <span class="hi" data-game="FLAPPY">PB · –</span>
+              </button>
+            </div>
+            <div class="tile">
+              <button id="btn-breakout" class="arcade-btn tile-main" type="button" data-icon="BREAKOUT">
+                <span class="tile-icon"></span>
+                <span class="num">04</span>
+                <span class="title">Breakout</span>
+                <span class="tile-tag">Aim with the paddle</span>
+                <span class="hi" data-game="BREAKOUT">PB · –</span>
+              </button>
+            </div>
+            <div class="tile">
+              <button id="btn-asteroids" class="arcade-btn tile-main" type="button" data-icon="ASTEROIDS">
+                <span class="tile-icon"></span>
+                <span class="num">05</span>
+                <span class="title">Asteroids</span>
+                <span class="tile-tag">A wraparound sky</span>
+                <span class="hi" data-game="ASTEROIDS">PB · –</span>
+              </button>
+            </div>
+            <div class="tile">
+              <button id="btn-four" class="arcade-btn tile-main ai" type="button" data-icon="FOUR" title="Play an AI that shows its thinking">
+                <span class="tile-icon"></span>
+                <span class="num">06</span>
+                <span class="title">Four in a Row</span>
+                <span class="tile-tag">Play an AI, see its search</span>
+                <span class="hi" data-game="FOUR">PB · –</span>
+              </button>
+            </div>
+            <div class="tile">
+              <button id="btn-evolve" class="arcade-btn tile-main ai" type="button" data-icon="EVOLVE" title="Watch a flock of UFOs learn to fly">
+                <span class="tile-icon"></span>
+                <span class="num">07</span>
+                <span class="title">UFO Evolution</span>
+                <span class="tile-tag">Watch a flock learn to fly</span>
+                <span class="hi" data-game="EVOLVE">PB · –</span>
+              </button>
+            </div>
+            <div class="tile">
+              <button id="btn-crossing" class="arcade-btn tile-main" type="button" data-icon="CROSSING" title="Roadrunner Crossing">
+                <span class="tile-icon"></span>
+                <span class="num">08</span>
+                <span class="title">Roadrunner</span>
+                <span class="tile-tag">Lanes on a loop</span>
+                <span class="hi" data-game="CROSSING">PB · –</span>
+              </button>
+            </div>
+            <div class="tile">
+              <button id="btn-swarm" class="arcade-btn tile-main" type="button" data-icon="SWARM">
+                <span class="tile-icon"></span>
+                <span class="num">09</span>
+                <span class="title">Swarm</span>
+                <span class="tile-tag">Choreography, then chaos</span>
+                <span class="hi" data-game="SWARM">PB · –</span>
+              </button>
+            </div>
+            <div class="tile">
+              <button id="btn-quadra" class="arcade-btn tile-main" type="button" data-icon="QUADRA">
+                <span class="tile-icon"></span>
+                <span class="num">10</span>
+                <span class="title">QUADRA</span>
+                <span class="tile-tag">Modern rules, its own name</span>
+                <span class="hi" data-game="QUADRA">PB · –</span>
+              </button>
+            </div>
+            <div class="tile">
+              <button id="btn-pinball" class="arcade-btn tile-main" type="button" data-icon="PINBALL" title="Dust Devil Pinball">
+                <span class="tile-icon"></span>
+                <span class="num">11</span>
+                <span class="title">Pinball</span>
+                <span class="tile-tag">Tiny steps, honest walls</span>
+                <span class="hi" data-game="PINBALL">PB · –</span>
+              </button>
+            </div>
+            <div class="tile">
+              <button id="btn-mesa" class="arcade-btn tile-main" type="button" data-icon="MESA" title="Mesa Lander">
+                <span class="tile-icon"></span>
+                <span class="num">12</span>
+                <span class="title">Mesa Lander</span>
+                <span class="tile-tag">Point first, then push</span>
+                <span class="hi" data-game="MESA">PB · –</span>
+              </button>
+              <button id="btn-mesaai" class="arcade-btn tile-ai" type="button" title="Watch a lander learn to land, from scratch">Watch it learn <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="game-over-screen">
+          <h2>Game over.</h2>
+          <p id="final-score">Score: 0</p>
+          <div class="gameover-buttons">
+            <button id="btn-restart" class="game-btn">Play again</button>
+            <button id="btn-menu" class="game-btn">Main menu</button>
+          </div>
+        </div>
+
+        <div id="hud-score">Score · <span id="current-score">0</span></div>
+      </div>
+
+      <nav class="room game-deck" id="game-deck" aria-label="Games">
+        <button class="deck-side deck-prev" id="deck-prev" type="button">
+          <span class="deck-arrow" aria-hidden="true">‹</span>
+          <span class="deck-side-text"><small>Previous</small><span id="deck-prev-name">–</span></span>
+        </button>
+        <div class="deck-now" aria-live="polite">
+          <span class="deck-now-icon" id="deck-now-icon" aria-hidden="true"></span>
+          <span class="deck-now-text">
+            <span class="deck-now-meta" id="deck-now-meta">12 games</span>
+            <span class="deck-now-name" id="deck-now-name">Pick a game</span>
+          </span>
+        </div>
+        <button class="deck-side deck-next" id="deck-next" type="button">
+          <span class="deck-side-text"><small>Next</small><span id="deck-next-name">–</span></span>
+          <span class="deck-arrow" aria-hidden="true">›</span>
+        </button>
+        <div class="deck-actions">
+          <button id="deck-mode" class="deck-btn deck-btn-ai" type="button" hidden>Watch the AI</button>
+          <button id="deck-menu" class="deck-btn" type="button" hidden>All games</button>
+        </div>
+        <p class="deck-keys"><kbd>[</kbd> <kbd>]</kbd> switch games</p>
+      </nav>
+      </div>
+
+      <section class="play-notes how" id="how" aria-labelledby="how-title">
+        <p class="label">How it works<span class="how-name" id="how-name">The cabinet</span></p>
+        <div>
+          <h2 class="how-title" id="how-title">One small engine, twelve games</h2>
+          <p id="how-body"></p>
+          <dl class="how-rows" id="how-rows"></dl>
+          <p class="how-foot">Personal bests stay on this device.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p class="footer-copy">© 2026 Samuel Bates. Built in Phoenix with HTML, CSS, and a little JavaScript. No framework.</p>
+      <nav class="side-quests" aria-label="Side quests">
+        <span>Side quests:</span>
+        <a href="starship.html">Starship</a>
+        <a href="arcade.html" aria-current="page">Arcade</a>
+        <a href="blog/index.html">Hill Money Watch</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="arcade/main.js"></script>
+</body>
+</html>

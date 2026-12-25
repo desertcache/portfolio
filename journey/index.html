@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en" data-dawn="fixed" data-sky="morning" data-mode="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#80c8d1">
+<title>Samuel Bates · AI Solutions Manager in Phoenix</title>
+<meta name="description" content="From emergency response to production AI at DoorDash. Explore Sam Bates’s work, walk through a procedural starship, and try a model that runs on your device.">
+<link rel="canonical" href="https://desertcache.github.io/portfolio/journey/">
+<!-- Link previews (LinkedIn, Slack, iMessage). og:image must be an absolute URL. -->
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Samuel Bates">
+<meta property="og:title" content="Samuel Bates · AI Solutions Manager in Phoenix">
+<meta property="og:description" content="From emergency response to production AI at DoorDash: a day in the Arizona desert, one chapter at a time.">
+<meta property="og:url" content="https://desertcache.github.io/portfolio/journey/">
+<meta property="og:image" content="https://desertcache.github.io/portfolio/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A painted sunrise over Camelback Mountain in Phoenix. Hey, I’m Sam. I build AI at DoorDash. And the occasional spaceship.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/journey/day/icon-64.png" type="image/png" sizes="64x64">
+<link rel="icon" href="assets/journey/day/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="assets/journey/day/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Sam Bates">
+<style>:root{--svh:1vh;--vh:1vh;--grown:0px}@supports(height:1svh){:root{--svh:1svh}}html{background:#80c8d1}html.ownbar{scrollbar-width:none}html.ownbar::-webkit-scrollbar{display:none}#veil{position:fixed;inset:0;z-index:90;pointer-events:none}html[data-mode=home][data-dawn=fixed]{--p9-x:61.4%;--p9-y:62.6%;--p9-sky:linear-gradient(#7fc7d0,#c3e4dd 27%,#fbf1dc 49%,#fbcd92 71%,#f6dcb4 84%,#f3d3a6)}@media(max-width:760px) and (orientation:portrait){html[data-mode=home][data-dawn=fixed]{--p9-x:73%;--p9-y:calc(74.6% - 12vw)}}html[data-mode=home][data-dawn=fixed]:not([data-picked]):not([data-flat]):not(.terrainReady) #painting{background:radial-gradient(circle at var(--p9-x) var(--p9-y),#fffdf2 0,#fff1cf calc(7*var(--svh)),#ffe2a299 calc(18*var(--svh)),#ffe2a200 calc(46*var(--svh))),var(--p9-sky)}html[data-mode=home][data-dawn=fixed] #veil{background:var(--p9-sky);overflow:hidden}html[data-mode=home][data-dawn=fixed] #veil::before{content:"";position:absolute;left:var(--p9-x);top:var(--p9-y);width:calc(92*var(--svh));height:calc(92*var(--svh));translate:-50% -50%;background:radial-gradient(closest-side,#fffdf2 0,#fff1cf 15.2%,#ffe2a299 39.1%,#ffe2a200);animation:p9-dawn 2.8s cubic-bezier(.22,.6,.3,1) both}@keyframes p9-dawn{from{opacity:.5;transform:scale(.62)}}@media(prefers-reduced-motion:reduce){html[data-mode=home][data-dawn=fixed] #veil::before{animation:none}}</style>
+<noscript><style>#veil{display:none!important}</style></noscript>
+<script>
+requestAnimationFrame(()=>requestAnimationFrame(t=>{window.Dawn=t}));   // when the waiting sky was first seen
+// The window. A phone's browser keeps room for its address bar and folds it away as the page moves. Everything here is set in the window that has the
+// bar and stays as it is when the bar goes: small() is that window's height, large() the tallest the window gets. innerHeight is one or the other, so
+// it says nothing about the picture. Safari, and Chrome on Android, have a unit for the small window (svh). In a browser inside an app that unit can grow
+// with the window (WebKit bugs 255708 and 279998). So on a touch screen the height is held here from the first touch until the phone is turned: the
+// styles measure in it (--svh and --vh), and what they ask about the height is answered with it (rules(), once more when every style is here).
+// grown() is how much taller the window became than it said at first: the journey gets that much longer, at its end.
+window.Pane=(()=>{
+ const root=document.documentElement,touch=matchMedia('(pointer:coarse)').matches,told={},
+  rise=e=>{const h=e.getBoundingClientRect().height,n=Math.round(h);return Math.abs(h-n)<.1?n:h};      // Safari counts in 64ths: its 844 can be 843.98
+ const probe=(unit,into)=>{const e=document.createElement('i');e.setAttribute('aria-hidden','true');e.style.cssText='position:'+(into?'absolute':'fixed')+';left:0;top:0;width:0;height:100'+unit+';visibility:hidden;pointer-events:none';(into||root).append(e);return e},a=probe('svh'),b=probe('lvh',a),c=probe('vh',a);
+ let s=0,l=0,first=0,w=0,used=false;
+ const look=()=>[rise(a)||innerHeight,Math.max(innerHeight,rise(b))],read=()=>{if(!s)[s,l]=look()};
+ const tell=(k,v)=>{if(told[k]!==v)root.style.setProperty(k,(told[k]=v)+'px')};
+ const hold=()=>{[s,l]=look();first=l;w=root.clientWidth;tell('--svh',s/100);tell('--vh',(rise(c)||innerHeight)/100);tell('--grown',0);rules()};
+ const asked=new Map(),rules=()=>{      // (max-height:722px) and the like, answered with the held height
+  if(!touch)return;
+  const walk=list=>{for(const r of list)if(r.type===4||r.type===12){if(r.type===4&&!asked.has(r)&&/-height/.test(r.media.mediaText))asked.set(r,r.media.mediaText);walk(r.cssRules)}};
+  for(const sheet of document.styleSheets)try{walk(sheet.cssRules)}catch(e){}      // a page opened from disk may not read its own style sheets
+  for(const [r,text] of asked)r.media.mediaText=text.split(',').map(q=>{let no=false;const rest=q.replace(/\((max|min)-height:\s*([\d.]+)px\)/g,(_,k,n)=>{no=no||(k==='max'?s>+n:s<+n);return '(min-width:0px)'});return no?'not all':rest}).join(',');
+ };
+ const typing=()=>{const e=document.activeElement;return !!e&&e.matches('input:not([type=range]),textarea')};      // a keyboard is not another window
+ addEventListener('resize',()=>{
+  if(!touch){s=0;return}
+  const [h,t]=look();if(root.clientWidth!==w)used=false;      // a phone being turned tells its size in steps
+  if(!used||!typing()&&(h<s-1||h>s*1.3))hold();else if(t>l){l=t;tell('--grown',l-first)}
+ });
+ if(touch){hold();document.addEventListener('readystatechange',()=>{if(used)rules();else hold()});addEventListener('touchstart',()=>{used=true},{capture:true,passive:true})}
+ return{small:()=>{read();return s},large:()=>{read();return l},grown:()=>touch?l-first:0,rules}})();
+{ // a scroll bar that takes room would stand beside the picture: the page then draws its own over it (pigment-rail.js)
+ const root=document.documentElement,d=document.createElement('div');d.style.cssText='position:absolute;top:-99px;width:60px;height:60px;overflow:scroll';root.append(d);
+ if(d.offsetWidth>d.clientWidth&&!matchMedia('(forced-colors:active)').matches)root.classList.add('ownbar');d.remove();
+}
+addEventListener('beforeprint',()=>{const e=document.querySelector('#printed span+span');if(e)e.textContent=(location.host+location.pathname).replace(/index\.html$/,'')+location.hash});
+if(location.protocol==='file:')document.documentElement.dataset.disk='';else{
+ const l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.fetchPriority='high';l.href='assets/fonts/archivo-latin.woff2';document.head.append(l);
+ // the land, asked for now and handed to relief.js when it runs (a preload of this kind is fetched twice by Safari)
+ const land='assets/journey/day/land-rest-'+(Math.min(screen.width,screen.height)<600?1600:2560)+'.webp';window.Early={[land]:fetch(land,{priority:'low'})};Early[land].catch(()=>{});
+}
+</script>
+<script defer src="pigment-score.js"></script>
+<script defer src="pigment-route.js"></script>
+<script defer src="pigment-relief.js"></script>
+<script defer src="ambient.js"></script>
+<script defer src="guide.js"></script>
+<script defer src="pigment-meridian.js"></script>
+<script defer src="pigment-sky.js"></script>
+<script defer src="pigment-glide.js"></script>
+<script defer src="pigment-cue.js"></script>
+<script defer src="palette.js"></script>
+<script defer src="pigment-engine.js"></script>
+<script defer src="pigment-figures.js"></script>
+<script defer src="paintings.js"></script>
+<script defer src="motifs.js"></script>
+<script defer src="cadence.js"></script>
+<script defer src="stamp.js"></script>
+<script defer src="pigment-thread.js"></script>
+<script defer src="pigment-routing.js"></script>
+<script defer src="pigment-rail.js"></script>
+<script defer src="pigment-playback.js"></script>
+<link rel="prefetch" href="pigment-land.js">
+<script defer src="facts.js"></script>
+<script defer src="pigment-features.js"></script>
+</head>
+<body>
+<div id="veil" aria-hidden="true"></div>
+<link rel="stylesheet" href="pigment-world.css">
+<link rel="stylesheet" href="pigment-interior.css">
+<link rel="stylesheet" href="pigment-pocket.css">
+<link rel="stylesheet" href="pigment-passage.css">
+<link rel="stylesheet" href="pigment-form.css">
+<link rel="stylesheet" href="pigment-features.css">
+<link rel="stylesheet" href="pigment-lumen.css">
+<link rel="stylesheet" href="pigment.css">
+<script>/* waits for the style sheets */Pane.rules()</script>
+<div id="printed" aria-hidden="true"><span>Sam Bates</span><span></span></div>
+<a class="skip" href="#work">Skip to selected work</a>
+<div id="atmos" aria-hidden="true">
+  <div id="painting"><img id="original" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><canvas id="glow"></canvas></div>
+  <div id="firmament"><canvas id="heaven"></canvas><div class="corona"></div><div class="disc"></div><div class="cloud"></div></div><div class="wash"></div><div class="lightwash"></div>
+</div>
+<canvas id="relief" aria-hidden="true"></canvas><canvas id="path" aria-hidden="true"></canvas>
+<img id="height" hidden src="assets/journey/day/height.webp" alt="">
+<script>if(location.protocol==='file:')document.write('<script src="pigment-height.js"><\/script>')</script>
+<header class="mast">
+  <a class="brand" href="#home" aria-label="Samuel Bates, home"><svg viewBox="0 0 39 32" aria-hidden="true" class="sigil">
+  <circle cx="23.9" cy="9" r="6.4" fill="currentColor"/>
+  <path d="M2 22C8 22 9 12 16 12S27 26 37 24 M3 27C10 27 11 18 17 18S26 28 34 28 M12 28C17 23 18 23 24 28" fill="none" stroke-width="2.35" stroke-linecap="round" stroke="currentColor"/>
+</svg><span>Sam Bates</span></a>
+  <nav class="nav" aria-label="Portfolio"><a href="#work">Work</a><a href="#lab">Lab</a><a href="#story">About</a><a href="#contact">Contact</a></nav>
+  <div class="utilities">
+    <a class="ask-key p7-ask" href="#ask" aria-label="Ask about Sam"><span class="ember"></span><span class="p7-asktext">Ask about Sam</span></a>
+    <button class="listen" aria-pressed="false" aria-label="Play ambient score" data-act="sound"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="soundlabel">Sound off</span></button>
+    <a class="cv" href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button class="menukey" aria-label="Open navigation" data-act="menu"><svg aria-hidden="true" class="icon menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+  </div>
+</header>
+<main id="storyworld">
+<div id="expedition"><div id="pinned"><section class="scene home" id="home" data-title="Samuel Bates · AI Solutions Manager">
+  <div class="opening">
+   <h1>Hey, I’m Sam.</h1>
+   <p>I build AI at DoorDash.<br class="shortbreak"> And the occasional spaceship.</p>
+  </div>
+  <div class="launch actions">
+    <button class="primary" id="watch" aria-label="Play the journey with sound, 1 minute 52 seconds"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z"/></svg> Play the journey<span class="p7-len" aria-hidden="true">1:52</span></button>
+    <a class="textlink" href="#work">See my work <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+  </div>
+  <small class="firststamp" aria-hidden="true"></small>
+  <a class="lightpoint secret" href="#ship" aria-label="The spaceship"><span class="star"></span><span class="hint">The spaceship</span></a>
+  <a class="formation secret" href="#invention" aria-label="The Last Invention talk"><svg viewBox="0 0 120 58" fill="currentColor" aria-hidden="true"><path d="M4 24 24 9 50 27 69 31 80 50 103 44 114 21 69 31" fill="none" stroke="currentColor" stroke-width=".85"/><circle cx="4" cy="24" r="2"/><circle cx="24" cy="9" r="1.7"/><circle cx="50" cy="27" r="2"/><circle cx="69" cy="31" r="2.5"/><circle cx="80" cy="50" r="1.5"/><circle cx="103" cy="44" r="1.8"/><circle cx="114" cy="21" r="2.6"/></svg><span class="hint">The Last Invention talk</span></a>
+  <a class="roadrunner painted secret" href="#arcade" aria-label="Follow the roadrunner to the Arcade"><svg viewBox="0 0 176 115" aria-hidden="true"><g transform="translate(0 13)"><g style="opacity:clamp(0,calc(6 - var(--frame,6)),1)"><g style="opacity:calc(1 - max(var(--frame,6) - 0,0 - var(--frame,6)))"><path d="M94 56L75.4 65.7L77.5 94.6M77.5 94.6l-5.5 2.2M77.5 94.6l-3 4M77.5 94.6l1.5 4.5" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;opacity:var(--illo-far,.5)"/></g><g style="opacity:calc(1 - max(var(--frame,6) - 1,1 - var(--frame,6)))"><path d="M94 56L73.9 62.2L88.1 87.5M88.1 87.5l-5.5 2.2M88.1 87.5l-3 4M88.1 87.5l1.5 4.5" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;opacity:var(--illo-far,.5)"/></g><g style="opacity:calc(1 - max(var(--frame,6) - 2,2 - var(--frame,6)))"><path d="M94 56L79.8 71.4L103.3 88.4M103.3 88.4l-5.5 2.2M103.3 88.4l-3 4M103.3 88.4l1.5 4.5" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;opacity:var(--illo-far,.5)"/></g><g style="opacity:calc(1 - max(var(--frame,6) - 3,3 - var(--frame,6)))"><path d="M94 56L93.3 77L111 100M111 100l9 0M111 100l7.5 -1.6M111 100l-6 .3" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;opacity:var(--illo-far,.5)"/></g><g style="opacity:calc(1 - max(var(--frame,6) - 4,4 - var(--frame,6)))"><path d="M94 56L84.5 74.7L98.7 100M98.7 100l9 0M98.7 100l7.5 -1.6M98.7 100l-6 .3" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;opacity:var(--illo-far,.5)"/></g><g style="opacity:calc(1 - max(var(--frame,6) - 5,5 - var(--frame,6)))"><path d="M94 56L80 71.7L86.4 100M86.4 100l9 0M86.4 100l7.5 -1.6M86.4 100l-6 .3" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;opacity:var(--illo-far,.5)"/></g><path d="M42.8 40.5C34.7 39.8 24.5 38.7 18.6 38.2C12.7 37.7 10.1 37 7.5 37.5C4.9 38 3.4 39.9 3.3 41.3C3.1 42.7 3.9 45 6.6 46.1C9.3 47.1 13.1 47 19.2 47.7C25.4 48.4 35.4 49.2 43.5 50C51.5 50.9 63.8 54 67.7 52.8C71.6 51.6 71.2 44.9 67 42.9C62.9 40.8 50.9 41.3 42.8 40.5Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M61.3 47.2L19.1 43M14.1 37.9L14.2 47" pathLength="1" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M146 11.8C144.9 10.7 141.4 9.5 140.4 9.7C139.3 9.8 139.2 12.9 138.1 12.6C136.9 12.4 132.7 7.8 131.7 7.8C130.7 7.7 131.7 12.3 130.6 12.5C129.4 12.8 123.7 9.4 122.8 9.7C122 9.9 125.3 13.8 124.4 14.6C123.4 15.4 116.1 15 115.8 15.9C115.4 16.8 118.7 20.8 121.7 21.5C124.6 22.2 134 21.4 137.7 20.9C141.3 20.3 147.8 18.8 149 17.6C150.1 16.4 147.2 12.8 146 11.8Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M76.7 38.7C83 36.6 90.5 35.2 96.5 33.8C102.4 32.4 107.7 31.5 112.2 30.2C116.8 28.8 120.6 27.5 124 25.8C127.4 24.2 129.9 21.8 132.6 20.2C135.3 18.6 137.8 16.9 140.3 16.2C142.9 15.4 145.6 15.2 147.8 15.6C150 16.1 152.3 17.3 153.5 18.8C154.8 20.2 155.7 22.4 155.4 24.1C155.1 25.9 153.8 27.8 151.8 29.4C149.8 31 146.5 32.1 143.6 33.5C140.6 34.9 137.2 36 133.8 37.7C130.4 39.3 127.2 41.1 123.2 43.4C119.2 45.7 114.2 49.2 109.7 51.4C105.2 53.6 100.7 55.7 96.1 56.9C91.5 58 86.5 58.4 82.1 58.3C77.8 58.2 73.5 57.3 70 56.2C66.4 55 62.4 52.9 60.6 51.3C58.8 49.7 56.6 48.5 59.2 46.4C61.9 44.3 70.5 40.8 76.7 38.7Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M102.6 35.8C97.6 36.2 92 37.6 86.8 39C81.5 40.3 75.7 42.3 71.1 44.1C66.6 45.8 59.1 48.4 59.5 49.4C59.9 50.4 68.2 50 73.5 49.9C78.9 49.9 85.9 49.9 91.5 49.2C97.1 48.4 103.1 47.6 107.3 45.5C111.5 43.5 117.5 38.5 116.7 36.9C115.9 35.3 107.6 35.5 102.6 35.8Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M85.7 40.5L92.1 41.2M98.6 38.3L105 38.5M76 44L82.3 45.1M110.3 34.3L116.7 33.9M120.2 31L126.3 28.8M128.7 27L134.2 23.6M93 44.6L99.4 45M82.2 47.7L88.6 48.4" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:calc(var(--illo-w,1.6) * 1.15);stroke-linecap:round"/><path d="M136.4 31.5h0M129.2 36h0M122 40.5h0M130.8 30.9h0M116.3 45.4h0" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:calc(var(--illo-w,1.6) * 1.35);stroke-linecap:round;opacity:clamp(0,calc(var(--draw,1) * 2 - .6),1)"/><path d="M160.7 20.1C163.1 20.5 165.8 21.2 167.8 22C169.8 22.8 172.3 24.3 172.5 24.8C172.8 25.4 171.2 25.3 169.3 25.5C167.3 25.7 163.5 25.8 161.1 26.1C158.7 26.5 156 28.9 154.7 27.7C153.3 26.5 152.1 20.4 153.1 19.1C154.1 17.8 158.2 19.6 160.7 20.1Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M137.6 21.6a2.6 1.2 4.5 1 0 5.2 0.4a2.6 1.2 4.5 1 0 -5.2 -0.4Z" style="fill:var(--illo-ember,#d4452a);stroke:none;opacity:clamp(0,calc(var(--draw,1) * 3 - 2),1)"/><path d="M142 21.6a2.2 1.2 4.5 1 0 4.4 0.3a2.2 1.2 4.5 1 0 -4.4 -0.3Z" style="fill:var(--illo-lupine,#6a4fc4);stroke:none;opacity:clamp(0,calc(var(--draw,1) * 3 - 2),1)"/><path d="M145.4 21.8a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0Z" style="fill:var(--illo-eye,var(--illo-line,currentColor));stroke:none"/><g style="opacity:calc(1 - max(var(--frame,6) - 0,0 - var(--frame,6)))"><path d="M94 56L93.3 77L111 100M111 100l9 0M111 100l7.5 -1.6M111 100l-6 .3" pathLength="1" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/></g><g style="opacity:calc(1 - max(var(--frame,6) - 1,1 - var(--frame,6)))"><path d="M94 56L84.5 74.7L98.7 100M98.7 100l9 0M98.7 100l7.5 -1.6M98.7 100l-6 .3" pathLength="1" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/></g><g style="opacity:calc(1 - max(var(--frame,6) - 2,2 - var(--frame,6)))"><path d="M94 56L80 71.7L86.4 100M86.4 100l9 0M86.4 100l7.5 -1.6M86.4 100l-6 .3" pathLength="1" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/></g><g style="opacity:calc(1 - max(var(--frame,6) - 3,3 - var(--frame,6)))"><path d="M94 56L75.4 65.7L77.5 94.6M77.5 94.6l-5.5 2.2M77.5 94.6l-3 4M77.5 94.6l1.5 4.5" pathLength="1" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/></g><g style="opacity:calc(1 - max(var(--frame,6) - 4,4 - var(--frame,6)))"><path d="M94 56L73.9 62.2L88.1 87.5M88.1 87.5l-5.5 2.2M88.1 87.5l-3 4M88.1 87.5l1.5 4.5" pathLength="1" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/></g><g style="opacity:calc(1 - max(var(--frame,6) - 5,5 - var(--frame,6)))"><path d="M94 56L79.8 71.4L103.3 88.4M103.3 88.4l-5.5 2.2M103.3 88.4l-3 4M103.3 88.4l1.5 4.5" pathLength="1" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/></g></g><g style="opacity:calc(1 - max(var(--frame,6) - 6,6 - var(--frame,6)))"><path d="M94 56L80.7 72.2L89 100M89 100l9 0M89 100l7.5 -1.6M89 100l-6 .3" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;opacity:var(--illo-far,.5)"/><path d="M47.6 37.7C40.7 33.4 32 27.8 27 24.7C22 21.6 20 19.7 17.5 19C15 18.3 12.8 19.3 12 20.5C11.2 21.7 10.9 24.1 12.8 26.2C14.7 28.4 18.1 30.1 23.3 33.4C28.5 36.8 37 42.1 43.9 46.5C50.7 50.9 60.1 59.3 64.2 60C68.2 60.7 70.9 54.5 68.1 50.8C65.3 47.1 54.4 42.1 47.6 37.7Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M61 52.1L25.3 29.2M23.2 22.4L19.1 30.6" pathLength="1" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M131.6 -7.8C130 -8.9 122.8 -9.8 120.9 -9.4C119 -9 119 -5.2 117.6 -5.1C116.3 -5 111.6 -9 110.6 -8.9C109.6 -8.7 111.2 -4.4 110.4 -4C109.5 -3.6 104.5 -6.4 104 -6C103.5 -5.7 106.7 -2.1 106.4 -1.4C106.1 -0.7 101.7 -1.6 101.7 -0.7C101.7 0.2 104.1 4.8 106.4 5.3C108.6 5.8 114.9 4 118.5 3.1C122 2.3 131.2 0.5 133 -1C134.7 -2.4 133.3 -6.6 131.6 -7.8Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M73.3 43C78.9 39.5 86 36.5 91.4 33.8C96.8 31.1 102.1 29.4 105.9 26.9C109.7 24.4 112.3 21.9 114.2 19C116.2 16.1 116.2 12.3 117.3 9.4C118.5 6.4 118.9 3.4 121.3 1.3C123.6 -0.8 128.6 -3 131.3 -3.1C134.1 -3.2 136.3 -0.9 137.6 0.6C138.9 2.2 139.6 4.4 139.1 6.1C138.7 7.9 137.1 9.7 135.1 11.1C133.2 12.6 128.6 12.7 127.3 14.8C125.9 16.8 128.1 20.1 127 23.5C125.9 27 123.9 31.5 120.8 35.6C117.7 39.7 112.4 44.5 108.3 48C104.3 51.4 100.4 54.2 96.2 56.4C92 58.5 87.2 60.1 83 60.9C78.7 61.8 74.4 61.9 70.6 61.6C66.8 61.3 62.5 60.1 60.4 59C58.3 57.8 55.8 57.1 58 54.5C60.1 51.8 67.7 46.4 73.3 43Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M97.9 34.4C93.1 35.9 88 38.5 83.1 41C78.3 43.5 73.1 46.8 69 49.5C65 52.2 58.2 56.5 58.9 57.3C59.5 58.2 67.5 55.9 72.7 54.7C77.9 53.4 84.7 51.9 90 49.9C95.4 47.9 101 45.8 104.6 42.8C108.2 39.9 113 33.6 111.8 32.2C110.7 30.8 102.6 33 97.9 34.4Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M82.5 42.7L88.8 42M94.5 37.7L100.8 36.5M73.8 48.3L80.2 48M105 31.3L111.2 29.4M112.7 24.8L118.1 21.3M117 16.7L121.5 12.2M90.5 45.1L96.8 44.1M80.7 50.6L87 49.8" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:calc(var(--illo-w,1.6) * 1.15);stroke-linecap:round"/><path d="M125.5 16.4h0M123 25.2h0M118.5 33.5h0M121.7 19.6h0M114.1 40.5h0" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:calc(var(--illo-w,1.6) * 1.35);stroke-linecap:round;opacity:clamp(0,calc(var(--draw,1) * 2 - .6),1)"/><path d="M144.6 2.4C147.1 3.1 149.7 3.9 151.6 4.8C153.6 5.7 155.9 7.4 156.1 8C156.3 8.6 154.8 8.3 152.8 8.4C150.9 8.5 147.1 8.3 144.6 8.5C142.2 8.7 139.4 10.9 138.1 9.6C136.9 8.3 136.1 2.1 137.1 0.9C138.2 -0.3 142.2 1.8 144.6 2.4Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M121.5 2.3a2.6 1.2 8.5 1 0 5.1 0.8a2.6 1.2 8.5 1 0 -5.1 -0.8Z" style="fill:var(--illo-ember,#d4452a);stroke:none;opacity:clamp(0,calc(var(--draw,1) * 3 - 2),1)"/><path d="M125.9 2.6a2.2 1.2 8.5 1 0 4.4 0.6a2.2 1.2 8.5 1 0 -4.4 -0.6Z" style="fill:var(--illo-lupine,#6a4fc4);stroke:none;opacity:clamp(0,calc(var(--draw,1) * 3 - 2),1)"/><path d="M129.3 3.2a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0Z" style="fill:var(--illo-eye,var(--illo-line,currentColor));stroke:none"/><path d="M94 56L84.6 74.8L99 100M99 100l9 0M99 100l7.5 -1.6M99 100l-6 .3" pathLength="1" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/></g><g style="opacity:calc(1 - max(var(--frame,6) - 7,7 - var(--frame,6)))"><path d="M94 56L80.7 72.2L89 100M89 100l9 0M89 100l7.5 -1.6M89 100l-6 .3" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;opacity:var(--illo-far,.5)"/><path d="M55.1 32.7C50.4 26.1 44.4 17.7 41 12.9C37.5 8.1 36.3 5.7 34.2 4.1C32.2 2.5 29.8 2.5 28.6 3.4C27.4 4.2 26.2 6.3 27.2 9C28.1 11.7 30.7 14.6 34.2 19.6C37.8 24.7 43.7 32.8 48.4 39.4C53 46.1 58.7 57.4 62.2 59.6C65.7 61.8 70.4 57 69.2 52.5C68.1 48 59.8 39.3 55.1 32.7Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M62.2 51.1L37.7 16.4M38.3 9.4L31.4 15.4" pathLength="1" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M131.6 -7.8C130 -8.9 122.8 -9.8 120.9 -9.4C119 -9 119 -5.2 117.6 -5.1C116.3 -5 111.6 -9 110.6 -8.9C109.6 -8.7 111.2 -4.4 110.4 -4C109.5 -3.6 104.5 -6.4 104 -6C103.5 -5.7 106.7 -2.1 106.4 -1.4C106.1 -0.7 101.7 -1.6 101.7 -0.7C101.7 0.2 104.1 4.8 106.4 5.3C108.6 5.8 114.9 4 118.5 3.1C122 2.3 131.2 0.5 133 -1C134.7 -2.4 133.3 -6.6 131.6 -7.8Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M73.3 43C78.9 39.5 86 36.5 91.4 33.8C96.8 31.1 102.1 29.4 105.9 26.9C109.7 24.4 112.3 21.9 114.2 19C116.2 16.1 116.2 12.3 117.3 9.4C118.5 6.4 118.9 3.4 121.3 1.3C123.6 -0.8 128.6 -3 131.3 -3.1C134.1 -3.2 136.3 -0.9 137.6 0.6C138.9 2.2 139.6 4.4 139.1 6.1C138.7 7.9 137.1 9.7 135.1 11.1C133.2 12.6 128.6 12.7 127.3 14.8C125.9 16.8 128.1 20.1 127 23.5C125.9 27 123.9 31.5 120.8 35.6C117.7 39.7 112.4 44.5 108.3 48C104.3 51.4 100.4 54.2 96.2 56.4C92 58.5 87.2 60.1 83 60.9C78.7 61.8 74.4 61.9 70.6 61.6C66.8 61.3 62.5 60.1 60.4 59C58.3 57.8 55.8 57.1 58 54.5C60.1 51.8 67.7 46.4 73.3 43Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M97.9 34.4C93.1 35.9 88 38.5 83.1 41C78.3 43.5 73.1 46.8 69 49.5C65 52.2 58.2 56.5 58.9 57.3C59.5 58.2 67.5 55.9 72.7 54.7C77.9 53.4 84.7 51.9 90 49.9C95.4 47.9 101 45.8 104.6 42.8C108.2 39.9 113 33.6 111.8 32.2C110.7 30.8 102.6 33 97.9 34.4Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M82.5 42.7L88.8 42M94.5 37.7L100.8 36.5M73.8 48.3L80.2 48M105 31.3L111.2 29.4M112.7 24.8L118.1 21.3M117 16.7L121.5 12.2M90.5 45.1L96.8 44.1M80.7 50.6L87 49.8" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:calc(var(--illo-w,1.6) * 1.15);stroke-linecap:round"/><path d="M125.5 16.4h0M123 25.2h0M118.5 33.5h0M121.7 19.6h0M114.1 40.5h0" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:calc(var(--illo-w,1.6) * 1.35);stroke-linecap:round;opacity:clamp(0,calc(var(--draw,1) * 2 - .6),1)"/><path d="M144.6 2.4C147.1 3.1 149.7 3.9 151.6 4.8C153.6 5.7 155.9 7.4 156.1 8C156.3 8.6 154.8 8.3 152.8 8.4C150.9 8.5 147.1 8.3 144.6 8.5C142.2 8.7 139.4 10.9 138.1 9.6C136.9 8.3 136.1 2.1 137.1 0.9C138.2 -0.3 142.2 1.8 144.6 2.4Z" pathLength="1" style="fill:var(--illo-paper,none);stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/><path d="M121.5 2.3a2.6 1.2 8.5 1 0 5.1 0.8a2.6 1.2 8.5 1 0 -5.1 -0.8Z" style="fill:var(--illo-ember,#d4452a);stroke:none;opacity:clamp(0,calc(var(--draw,1) * 3 - 2),1)"/><path d="M125.9 2.6a2.2 1.2 8.5 1 0 4.4 0.6a2.2 1.2 8.5 1 0 -4.4 -0.6Z" style="fill:var(--illo-lupine,#6a4fc4);stroke:none;opacity:clamp(0,calc(var(--draw,1) * 3 - 2),1)"/><path d="M129.3 3.2a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0Z" style="fill:var(--illo-eye,var(--illo-line,currentColor));stroke:none"/><path d="M94 56L84.6 74.8L99 100M99 100l9 0M99 100l7.5 -1.6M99 100l-6 .3" pathLength="1" style="fill:none;stroke:var(--illo-line,currentColor);stroke-width:var(--illo-w,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))"/></g></g></svg><span class="hint">Race to the arcade</span></a>
+  <button class="sunkey secret" type="button" data-act="light" aria-label="Change the light over Camelback"><span class="hint">Change the light</span></button>
+  <button class="slideHint" data-stop="1" aria-label="Scroll to explore">Scroll to explore <svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="lower">
+    <a class="where" href="#painted-skyline"><svg aria-hidden="true" class="icon mountain" viewBox="0 0 24 24"><path d="M1 19 8.5 5l4 7L16 8l7 11ZM6.4 9l2.3 1.6L11 9.5"/></svg> <span>Camelback Mountain<span class="phx">, Phoenix</span></span></a>
+    <button class="skykey" data-act="sky" aria-haspopup="dialog"><svg aria-hidden="true" class="icon sunset" viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M12 2v3M2 9l2 1.4M22 9l-2 1.4M6 17a6 6 0 0 1 12 0"/></svg> <svg aria-hidden="true" class="icon moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3a9 9 0 1 0 10.8 11Z"/></svg> <svg aria-hidden="true" class="icon sun" viewBox="0 0 24 24"><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg> <svg aria-hidden="true" class="icon rain" viewBox="0 0 24 24"><path d="M6 16a5 5 0 1 1 .5-10A6 6 0 0 1 18 8a4 4 0 1 1 0 8M12 11l-3 5h5l-3 6"/></svg> <span>Last light</span> <svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+  </div>
+</section>
+<div id="sequence" aria-hidden="true">
+  <div class="inkFill"></div>
+  <div class="backdrop" id="mountFade"></div>
+  <div class="backdrop" id="portraitArt"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-late="assets/pigment/P8/sam-morning.webp" data-lateset="assets/journey/day/page-portrait-720.webp 720w, assets/pigment/P8/sam-morning.webp 1254w" sizes="(max-width:760px) and (orientation:portrait) 240px, min(36.6vw,57svh,728px)" width="1254" height="1254" decoding="async" fetchpriority="low" alt=""></div>
+  <div class="backdrop" id="deskArt">
+    <div class="desk-ground desk-pic"></div>
+    <div class="stillLife">
+      <div class="paperUnder desk-pic"></div>
+      <div id="printout"><img alt="A dog intake form, filled in by hand in blue-black pen: Archie, male, English bulldog, about 7 years old, 48 pounds. The vaccination rows are empty and circled in red pencil." src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-wide="assets/journey/day/desk-form.webp" data-small="assets/journey/day/desk-form-s.webp"><svg viewBox="0 0 1000 1493"><defs><pattern id="desk-red" width="260" height="260" patternUnits="userSpaceOnUse"><image href="assets/journey/day/desk-red.webp" width="260" height="260"/></pattern></defs><path stroke="url(#desk-red)" pathLength="1" d="M905 992C700 1062 170 1070 62 916C-10 780 190 634 520 628C800 624 968 684 962 836C957 968 770 1040 560 1051" data-small="M905 1004C700 1080 170 1088 60 916C-14 764 190 604 520 594C800 588 972 658 966 830C960 976 760 1058 452 1066"/><g class="desk-strikes" stroke="url(#desk-red)"><path pathLength="1" d="M64 762C240 754 420 768 640 756" data-small="M60 742C200 730 400 752 640 736"/><path pathLength="1" d="M60 800C250 808 470 794 690 806" data-small="M54 824C240 836 440 812 660 830"/><path pathLength="1" d="M66 848C230 838 450 852 660 842" data-small="M62 918C230 904 420 926 610 910"/><path pathLength="1" d="M62 888C260 896 440 882 700 892" data-small="M56 1000C260 1012 470 988 690 1006"/><path pathLength="1" d="M64 936C280 926 480 940 720 928"/><path pathLength="1" d="M62 976C240 984 460 970 690 982"/><path pathLength="1" d="M66 1024C260 1014 420 1028 640 1016"/></g></svg></div>
+      <div class="desk-bars desk-pic"></div>
+      <div class="desk-tag desk-pic"></div>
+      <div class="desk-paw"><b class="desk-pic"></b></div>
+      <div id="glass"><div class="desk-frame desk-pic"></div><span class="glisten"></span><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-late="assets/journey/day/form-first.webp" alt=""><img id="rebuilt" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-late="assets/shelter/intake-v2.webp" alt=""><div class="desk-site"><div class="sheet"><img class="page" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" sizes="(max-width:760px) and (orientation:portrait) 15.9svh, min(34.9svh, 22vw)" data-late="assets/journey/day/desk-site-640.webp" data-lateset="assets/journey/day/desk-site-320.webp 320w, assets/journey/day/desk-site-480.webp 480w, assets/journey/day/desk-site-640.webp 640w, assets/journey/day/desk-site-880.webp 880w" alt=""><div class="bar"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" sizes="(max-width:760px) and (orientation:portrait) 15.9svh, min(34.9svh, 22vw)" data-late="assets/journey/day/desk-site-640.webp" data-lateset="assets/journey/day/desk-site-320.webp 320w, assets/journey/day/desk-site-480.webp 480w, assets/journey/day/desk-site-640.webp 640w, assets/journey/day/desk-site-880.webp 880w" alt=""></div></div></div></div>
+      <div class="pencil"><span></span></div>
+      <div class="desk-dog"><div class="up desk-pic"><i class="half desk-pic"></i><i class="shut desk-pic"></i><i class="blink"></i></div><div class="down desk-pic"></div></div>
+    </div>
+  </div>
+  <div class="backdrop" id="amber"></div>
+  <div class="backdrop" id="spaceDust"></div>
+  <canvas id="transit" aria-hidden="true"></canvas>
+  <div class="backdrop" id="hallway"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-late="assets/starship-poster.webp" alt=""></div>
+  <div class="backdrop" id="horizon"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><div class="flock"><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i></div></div>
+  <canvas id="current"></canvas>
+  <canvas id="lumen" aria-hidden="true"></canvas>
+</div>
+<div id="stamp" class="stamp" aria-hidden="true"></div>
+<div id="passages">
+  <section class="beat routeMap" aria-label="Map of the journey">
+    <div class="legend"><a data-n="01" href="#painted-skyline" class="making" aria-label="Phoenix to Snowbowl in Flagstaff: how the mountain was drawn"><span>Phoenix to <span class="roomy">Flagstaff’s </span>Snowbowl</span> <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><h2>From the ER<br> to orbit.</h2><p class="zones nofilm">From Phoenix to Snowbowl, the land climbs through six life zones. My climb went from ER scribe to EMT to operations to production code.</p></div>
+    <nav class="stops" aria-label="Jump to a chapter">
+      <a href="#story"><svg aria-hidden="true" class="icon wave" viewBox="0 0 24 24"><path d="M1 12h5l3-8 5 16 3-8h6"/></svg> My story</a><a href="#shelter"><svg aria-hidden="true" class="icon paw" viewBox="0 0 24 24"><path d="M5 18q0-2 4-6 3-3 6 0 4 4 4 6 0 3-3 3-4-2-8 0-3 0-3-3M2 9a1.6 2 0 1 0 3 0 1.6 2 0 1 0-3 0M7 5a1.6 2 0 1 0 3 0 1.6 2 0 1 0-3 0M14 5a1.6 2 0 1 0 3 0 1.6 2 0 1 0-3 0M19 9a1.6 2 0 1 0 3 0 1.6 2 0 1 0-3 0"/></svg> The shelter</a><a href="#copilot"><svg aria-hidden="true" class="icon case" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 4 18 0M12 12v3"/></svg> DoorDash</a><a href="#lab"><svg aria-hidden="true" class="icon lab" viewBox="0 0 24 24"><path d="M9 2h6m-5 0v8L3.6 19Q3 21 5 21h14q2 0 1.4-2L14 10V2M7 14h10"/></svg> The lab</a><a href="#ship"><svg aria-hidden="true" class="icon ship" viewBox="0 0 24 24"><path d="M13 5c2-2 5-2.5 8-2-.1 4-1 7-3 9l-6 6-6-6ZM7 11l-4 1 2-5 6-.2M13 17l-1 4 5-2 .1-6M4 17l-2 5 5-2M16 7a1.4 1.4 0 1 1-2 2 1.4 1.4 0 0 1 2-2Z"/></svg> Starship</a>
+    </nav>
+  </section>
+  <section class="beat" aria-label="Emergency response"><div class="words">
+    <span data-n="02">ER scribe, then EMT</span>
+    <h2>I started in<br> the ER.</h2>
+    <p>I took notes for doctors.<span class="nofilm"> Later, as a volunteer, I led a 12‑person crisis team<span class="spare"> with the Phoenix Fire Department</span>.</span></p>
+    <p class="credo">I build for the person who needs an answer while someone else is waiting.</p>
+    <a href="#about">How I work <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+  </div></section>
+  <section class="beat" aria-label="The shelter’s paper form"><div class="words">
+    <span data-n="03">Sun Valley Animal Shelter</span>
+    <h2>One dog.<br> Two entries.</h2>
+    <p>At a shelter in Glendale, staff wrote down each dog’s details, then typed them all again<span class="nofilm"> before that dog could be listed for adoption</span>.</p>
+    <p><span class="nofilm">I’d volunteered to help, so I sat down with the people who ran it. </span>We found three problems and started with this one.</p>
+  </div></section>
+  <section class="beat" aria-label="Rebuilding intake"><div class="words">
+    <span data-n="04">A 22-minute screen share</span>
+    <h2>I asked<br> to watch.</h2>
+    <p class="nofilm">My first form followed the paper one. Watching the real job showed me what the paper left out, so I rebuilt it<span class="roomy"> around the way they worked</span>.</p>
+    <div class="tally"><div><b><span data-count="7">7</span> days</b><small>from that call to a new form at the shelter</small></div><div><b><i>about</i><span data-count="20">20</span> min</b><small>saved per animal in early tests</small></div></div>
+    <p class="coda nofilm"><span class="long">I rebuilt their website too<span class="roomy">, with their real dogs and cats live on the homepage</span>. In March 2026 the shelter closed for lack of funding.</span><span class="short"><span class="site">I rebuilt their website too. </span>The shelter has since closed<span class="site"> for lack of funding</span>.</span> I’d do it again.</p>
+    <a href="#animal-shelter-intake">See the whole project <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+  </div></section>
+  <section class="beat" aria-label="Support at DoorDash"><div class="words">
+    <span data-n="05">DoorDash · AI Solutions Manager</span>
+    <h2>Too many tabs.<br> One copilot.</h2>
+    <p><span class="roomy tall nofilm">Support agents had to dig through one tool after another. </span>Now the copilot pulls live data, from store status to menu syncs<span class="roomy nofilm">, and an outsourced team works in it too</span>.</p>
+    <div class="tally"><div><b><span data-count="4">4</span> bugs</b><small>the real playbook exposed and my test data missed</small></div><div><b><i>about</i><span data-count="4">4</span> weeks</b><small>to pilot</small></div></div>
+    <p class="coda nofilm snug">After a training, I <span class="roomy">went through the transcript and </span>listed what tripped people up. The first fixes were in by the next day.</p>
+    <a href="#ai-copilot-rollout">Inside the rollout <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+  </div></section>
+  <section class="beat" aria-label="Teaching AI at DoorDash"><div class="words">
+    <span data-n="06">AI workshops at DoorDash</span>
+    <h2>Then I taught<br> the teams.</h2>
+    <p class="nofilm">In April, DoorDash sent me to Mexico City to teach AI in person.</p><p class="nofilm roomy slim">The first person through our GitHub class got stuck. I’d tested it with my access, not theirs. I fixed it that afternoon.</p><p>In 2026 I’ve reviewed 379 pull requests from 37 people. Most of them aren’t engineers.</p>
+    <div class="pLinks"><a href="#ai-adoption-program">Inside the program <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a href="#work">All work <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a></div>
+  </div><p class="counted" aria-hidden="true">pull requests reviewed in 2026</p></section>
+  <section class="beat" aria-label="The lab"><div class="words">
+    <span data-n="07">The lab</span>
+    <h2>After hours.</h2>
+    <p>How far can I get with code, a few AI agents, and a spare evening?</p>
+    <div class="portal">
+      <a href="#arcade">The Arcade <small>12 games</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+      <a href="#invention">The Last Invention <small>Watch the talk</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+      <a href="#ask">Answer Finder <small>Try the model</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+      <a href="#experiments">Open projects <small>Code &amp; evals</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+    </div>
+  </div></section>
+  <section class="beat" aria-label="Starship Explorer"><div class="words">
+    <span data-n="08">Starship Explorer</span>
+    <h2>About that<br> spaceship.</h2>
+    <p>Before the first room, I had the agents build test cameras, so I could compare the same shot after every change.<span class="nofilm spare"> Then we built a whole ship.<span class="snug"> You can take the helm and land it right here.</span></span></p>
+    <div class="pLinks shiplinks"><a class="boardLink primary" href="#board"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z"/></svg> Walk the ship</a><button class="tourLink" data-act="tour">Take the tour <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></button><a href="#starship-agent-fleet">How I built it <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a></div>
+    <button class="viewShots" data-act="tour">See five views from the game</button>
+    <small class="handset">Play on desktop with a mouse and keyboard.</small>
+  </div></section>
+  <section class="beat" aria-label="Contact Sam"><div class="words">
+    <span data-n="09">Get in touch</span>
+    <h2>Learn the<br> ground first.</h2>
+    <p>I learned to snowboard on this mountain, one green run at a time. <span class="spare wide">I build the same way: I watch the work first.</span> What’s the first thing you’d fix about your workday?</p>
+    <div class="mailrow"><a href="mailto:batessambates@gmail.com">batessambates@gmail.com</a><button data-act="copy" aria-label="Copy email"><svg aria-hidden="true" class="icon copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 15V3h11"/></svg></button></div>
+    <div class="outlinks"><a href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/desertcache" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.linkedin.com/in/samuel-b-343205133" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <small class="localtime">In Phoenix it’s <time class="clock"></time>.</small>
+  </div></section>
+</div>
+<nav id="rail" aria-label="Journey controls">
+  <button class="prev-cue" aria-label="Previous chapter"><svg aria-hidden="true" class="icon back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="sectionPicker" aria-label="Choose chapter" aria-haspopup="dialog" data-act="selectChapter">
+    <svg class="sweep" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"/><circle cx="13" cy="13" r="10" pathLength="1"/></svg>
+    <span>Start</span><svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>
+  </button>
+  <button class="next-cue" aria-label="Next chapter"><svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="restart" aria-label="Start again"><svg aria-hidden="true" class="icon undo" viewBox="0 0 24 24"><path d="M3 8V2M3 8h6M3 8a9 9 0 1 1 .2 8"/></svg></button>
+</nav>
+<dialog id="chapters" aria-label="Choose a chapter">
+  <div class="dialogtitle"><h2>The journey</h2><button data-act="dismiss" aria-label="Close chapters"><svg aria-hidden="true" class="icon x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="carriage">
+    <button data-stop="0"><svg aria-hidden="true" class="icon home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-7v-7h-4v7H3Z"/></svg> Home</button><button data-stop="1"><svg aria-hidden="true" class="icon map" viewBox="0 0 24 24"><path d="M2 5.5 8.5 3 15.5 5.5 22 3v15.5L15.5 21l-7-2.5L2 21zM8.5 3v15.5m7-13V21"/></svg> Phoenix</button>
+    <button data-stop="2"><svg aria-hidden="true" class="icon wave" viewBox="0 0 24 24"><path d="M1 12h5l3-8 5 16 3-8h6"/></svg> The ER</button><button data-stop="3"><svg aria-hidden="true" class="icon paw" viewBox="0 0 24 24"><path d="M5 18q0-2 4-6 3-3 6 0 4 4 4 6 0 3-3 3-4-2-8 0-3 0-3-3M2 9a1.6 2 0 1 0 3 0 1.6 2 0 1 0-3 0M7 5a1.6 2 0 1 0 3 0 1.6 2 0 1 0-3 0M14 5a1.6 2 0 1 0 3 0 1.6 2 0 1 0-3 0M19 9a1.6 2 0 1 0 3 0 1.6 2 0 1 0-3 0"/></svg> The shelter</button>
+    <button data-stop="4"><svg aria-hidden="true" class="icon copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 15V3h11"/></svg> The rebuild</button><button data-stop="5"><svg aria-hidden="true" class="icon case" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 4 18 0M12 12v3"/></svg> The copilot</button>
+    <button data-stop="6"><svg aria-hidden="true" class="icon person" viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 1 1 9 0 4.5 4.5 0 1 1-9 0ZM4 21a8 6 0 0 1 16 0"/></svg> Workshops</button><button data-stop="7"><svg aria-hidden="true" class="icon lab" viewBox="0 0 24 24"><path d="M9 2h6m-5 0v8L3.6 19Q3 21 5 21h14q2 0 1.4-2L14 10V2M7 14h10"/></svg> The lab</button>
+    <button data-stop="8"><svg aria-hidden="true" class="icon ship" viewBox="0 0 24 24"><path d="M13 5c2-2 5-2.5 8-2-.1 4-1 7-3 9l-6 6-6-6ZM7 11l-4 1 2-5 6-.2M13 17l-1 4 5-2 .1-6M4 17l-2 5 5-2M16 7a1.4 1.4 0 1 1-2 2 1.4 1.4 0 0 1 2-2Z"/></svg> Starship</button><button data-stop="9"><svg aria-hidden="true" class="icon mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg> Contact</button>
+  </div>
+</dialog>
+
+<div id="railTop"></div>
+
+</div></div>
+<section id="map" class="scene map" hidden data-title="Trail map">
+  <div class="mapTitle"><a href="#home" class="quiet"><svg aria-hidden="true" class="icon left" viewBox="0 0 24 24"><path d="M20 12H4m6.5-6.5L4 12l6.5 6.5"/></svg> Back to the ridge</a><h1>Where to?</h1></div>
+  <nav class="trail" aria-label="Places to explore">
+    <a href="#story"><svg aria-hidden="true" class="icon wave" viewBox="0 0 24 24"><path d="M1 12h5l3-8 5 16 3-8h6"/></svg> My story</a><a href="#shelter"><svg aria-hidden="true" class="icon paw" viewBox="0 0 24 24"><path d="M5 18q0-2 4-6 3-3 6 0 4 4 4 6 0 3-3 3-4-2-8 0-3 0-3-3M2 9a1.6 2 0 1 0 3 0 1.6 2 0 1 0-3 0M7 5a1.6 2 0 1 0 3 0 1.6 2 0 1 0-3 0M14 5a1.6 2 0 1 0 3 0 1.6 2 0 1 0-3 0M19 9a1.6 2 0 1 0 3 0 1.6 2 0 1 0-3 0"/></svg> The shelter</a>
+    <a href="#copilot"><svg aria-hidden="true" class="icon case" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 4 18 0M12 12v3"/></svg> DoorDash</a><a href="#lab"><svg aria-hidden="true" class="icon lab" viewBox="0 0 24 24"><path d="M9 2h6m-5 0v8L3.6 19Q3 21 5 21h14q2 0 1.4-2L14 10V2M7 14h10"/></svg> The lab</a><a href="#ship"><svg aria-hidden="true" class="icon ship" viewBox="0 0 24 24"><path d="M13 5c2-2 5-2.5 8-2-.1 4-1 7-3 9l-6 6-6-6ZM7 11l-4 1 2-5 6-.2M13 17l-1 4 5-2 .1-6M4 17l-2 5 5-2M16 7a1.4 1.4 0 1 1-2 2 1.4 1.4 0 0 1 2-2Z"/></svg> Starship</a>
+  </nav>
+  <div class="mapBase"><a href="#painted-skyline" class="quiet"><svg aria-hidden="true" class="icon mountain" viewBox="0 0 24 24"><path d="M1 19 8.5 5l4 7L16 8l7 11ZM6.4 9l2.3 1.6L11 9.5"/></svg> How this mountain was made</a><span> Camelback Mountain &nbsp; · &nbsp; 2,704 ft</span></div>
+</section>
+<section class="scene chapter" id="story" hidden data-title="My story">
+  <div class="visual portrait"><img loading="lazy" src="assets/pigment/P8/sam-morning.webp" srcset="assets/journey/day/page-portrait-720.webp 720w, assets/pigment/P8/sam-morning.webp 1254w" sizes="(max-width:760px) and (orientation:portrait) 240px, min(36.6vw,57svh,728px)" width="1254" height="1254" alt="Illustration of Sam wearing his hat, early in the morning"></div>
+  <div class="storytext">
+    <p class="kicker">Before software</p>
+    <h1>I started in the ER.</h1>
+    <p>I was an ER scribe lead, then a volunteer EMT leading a crisis team with the Phoenix Fire Department. Today I build tools for people who have to make decisions while someone is waiting.</p>
+    <div class="actions"><a class="primary" href="#shelter">Meet the shelter <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a class="textlink" href="#about">How I work <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+</section>
+<section class="scene chapter" id="shelter" hidden data-title="Sun Valley Animal Shelter">
+  <div class="visual paper">
+    <div class="folio">
+      <button class="leaf" data-act="page" aria-label="Turn to the next version of the form"><img loading="lazy" src="assets/shelter/paper-form.webp" alt="Original blank dog intake form"></button>
+      <div class="versions"><button data-show="0" aria-pressed="true">Paper</button><button data-show="1" aria-pressed="false">First build</button><button data-show="2" aria-pressed="false">Rebuild</button></div>
+    </div>
+  </div>
+  <div class="storytext">
+    <p class="kicker">Sun Valley Animal Shelter</p>
+    <h1>I asked to watch.</h1>
+    <p id="form-note" aria-live="polite">Staff wrote every animal down on a form like this, then typed it all again. We found three problems at this shelter, and started with this one.</p>
+    <div class="actions"><a href="#animal-shelter-intake" class="primary">Read the story <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><button class="textlink" id="flip" data-act="page">See the first build <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></button></div>
+  </div>
+</section>
+<section class="scene chapter" id="copilot" hidden data-title="AI copilot at DoorDash">
+  <div class="visual stream"><button data-act="signal" class="signal" aria-label="Replay the streams of light"><svg aria-hidden="true" class="icon undo" viewBox="0 0 24 24"><path d="M3 8V2M3 8h6M3 8a9 9 0 1 1 .2 8"/></svg></button></div>
+  <div class="storytext">
+    <p class="kicker">DoorDash · AI Solutions Manager</p>
+    <h1>Too many tabs.<br> One copilot.</h1>
+    <p>Support agents had to dig through one tool after another. I built a workspace that brings live data and the right page of the playbook to them. An outsourced team works in it too.</p>
+    <div class="actions"><a class="primary" href="#ai-copilot-rollout">Inside the rollout <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a class="textlink" href="#work">All work <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+</section>
+<section class="scene chapter" id="ship" hidden data-title="Starship Explorer">
+  <div class="visual passage"><img loading="lazy" src="assets/starship-poster.webp" alt="A steel corridor and round portholes on the ship"></div>
+  <div class="storytext">
+    <p class="kicker">Starship Explorer</p>
+    <h1>About that<br> spaceship.</h1>
+    <p>I directed a team of AI coding agents to build a ship you can walk through. The walls, the sound, even the planets outside the windows are made by code.</p>
+    <div class="actions"><a class="primary boardLink" href="#board"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z"/></svg> Walk the ship</a><button data-act="tour" class="tourLink"><svg aria-hidden="true" class="icon stars" viewBox="0 0 24 24"><path d="M10 2C9 10 8.5 11 2 12c6.5 1 7 2 8 10 1-8 2-9 8-10-6-1-7-2-8-10ZM19 2v6M16 5h6"/></svg> Take the tour</button><a href="#starship-agent-fleet" class="textlink">How I built it <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a></div>
+    <div class="shipnote"><button class="quiet" data-act="tour">See five views from the game <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></button><span class="touchNote">The playable ship uses a mouse and keyboard.</span></div>
+  </div>
+</section>
+<section class="scene chapter" id="lab" hidden data-title="The lab">
+  <div class="visual cosmos"></div>
+  <div class="storytext">
+    <p class="kicker">The lab</p><h1>After hours.</h1>
+    <p>How much can you build out of code alone?</p>
+    <div class="experiments">
+      <a href="#ship"><span>Starship Explorer</span><small>Walk the ship</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+      <a href="#arcade"><span>The Arcade</span><small>Play 12 games</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+      <a href="#invention"><span>The Last Invention</span><small>Watch the talk</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+      <a href="#ask"><span>Answer Finder</span><small>Try the model</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+      <a href="#experiments"><span>Open projects</span><small>Code &amp; evals</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="scene chapter" id="contact" hidden data-title="Get in touch">
+  <div class="visual farewell"><img loading="lazy" src="assets/painted/camelback-morning-2400.webp" alt="First light on Camelback"></div>
+  <div class="storytext"><p class="kicker">Phoenix, Arizona &nbsp; · &nbsp; <time class="clock"></time></p><h1>Let’s talk.</h1>
+    <p>Tell me about the part of your work that takes longer than it should.</p>
+    <div class="mailrow"><a href="mailto:batessambates@gmail.com">batessambates@gmail.com</a><button data-act="copy" aria-label="Copy email address"><svg aria-hidden="true" class="icon copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 15V3h11"/></svg></button></div>
+    <div class="outlinks"><a href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/desertcache" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.linkedin.com/in/samuel-b-343205133" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+</section>
+<section class="scene scrollpage" id="work" hidden data-title="Selected work">
+  <div class="wide">
+    <div class="workintro">
+      <div><p class="kicker">Samuel Bates · AI Solutions Manager at DoorDash</p><h1>I stay for<br> the rollout.</h1>
+        <p>At DoorDash I built a support copilot, got an outsourced team through its first live cases, and handed the operation to the people who run it today.</p>
+        <div class="actions"><a class="primary" href="#ai-copilot-rollout">Read the copilot case study <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a class="textlink" href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+      <a href="#copilot" class="featureart" aria-label="Explore the DoorDash copilot"><img class="sheet" src="assets/journey/day/storm-wide-1024.webp" srcset="assets/journey/day/storm-wide-1024.webp 1024w, assets/journey/day/storm-wide-2048.webp 2048w" sizes="(max-width:760px) 130vw, max(58vw, 120vh)" width="2048" height="1152" loading="lazy" decoding="async" alt=""><canvas id="ribbons" aria-hidden="true"></canvas></a>
+    </div>
+    <div class="proof">
+      <a href="#ai-copilot-rollout"><strong>4 weeks</strong><span>From prototype to internal pilot <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></span></a>
+      <a href="#ai-adoption-program"><strong>379</strong><span>Pull requests I reviewed in 2026, from 37 people <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></span></a>
+      <a href="#about"><strong>360</strong><span>Pull requests I merged in 2026, across 16 repositories <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></span></a>
+    </div>
+    <div class="feature-split"><a class="print" href="#shelter"><img src="assets/journey/day/page-card-desk-pair-1640.webp" srcset="assets/journey/day/page-card-desk-pair-460.webp 460w, assets/journey/day/page-card-desk-pair-1180.webp 1180w, assets/journey/day/page-card-desk-pair-1640.webp 1640w" sizes="(max-width:760px) 100vw, 56vw" width="1640" height="1375" loading="lazy" decoding="async" alt="The shelter’s paper intake form beside the rebuilt form on a tablet, with sample data"></a><div><p class="kicker">Volunteer work · Glendale, Arizona</p><h2>Eleven weeks with an animal shelter.</h2><p>I sat down with the people who ran it, worked out what to fix first, and built a tablet intake form and a new website. In early tests with staff, the form saved about 20 minutes per animal.</p><a class="textlink" href="#animal-shelter-intake">See the whole project <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a></div></div>
+    <div class="catalog"><h2>More work at DoorDash</h2><a href="#twelve-tools" class="shelf"><img src="assets/journey/day/page-card-chairs-920.webp" srcset="assets/journey/day/page-card-chairs-460.webp 460w, assets/journey/day/page-card-chairs-920.webp 920w" sizes="(max-width:760px) 34vw, 30vw" width="920" height="690" loading="lazy" decoding="async" alt=""><span>Twelve tools, one year</span><small>2026 · What runs, and what I let go</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a href="#three-numbers" class="shelf"><img src="assets/journey/day/page-card-crowd-920.webp" srcset="assets/journey/day/page-card-crowd-460.webp 460w, assets/journey/day/page-card-crowd-920.webp 920w" sizes="(max-width:760px) 34vw, 30vw" width="920" height="690" loading="lazy" decoding="async" alt=""><span>Three numbers I took back</span><small>2026 · When the measurement was wrong</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a href="#cs-migration" class="shelf"><img src="assets/journey/day/page-card-line-920.webp" srcset="assets/journey/day/page-card-line-460.webp 460w, assets/journey/day/page-card-line-920.webp 920w" sizes="(max-width:760px) 34vw, 30vw" width="920" height="690" loading="lazy" decoding="async" alt=""><span>Partner API Migration</span><small>2025 · Program + business case</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a href="#cs-enablement" class="shelf"><img src="assets/journey/day/page-card-bark-920.webp" srcset="assets/journey/day/page-card-bark-460.webp 460w, assets/journey/day/page-card-bark-920.webp 920w" sizes="(max-width:760px) 34vw, 30vw" width="920" height="690" loading="lazy" decoding="async" alt=""><span>AI workshops at DoorDash</span><small>2025–26 · Program + live workshops</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a href="#cs-mapping" class="shelf"><img src="assets/journey/day/page-card-map-live-920.webp" srcset="assets/journey/day/page-card-map-live-460.webp 423w, assets/journey/day/page-card-map-live-920.webp 782w" sizes="(max-width:760px) 34vw, 30vw" width="782" height="586" loading="lazy" decoding="async" alt=""><span>Merchant Mapping Engine</span><small>2025–26 · Full-stack product</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a href="#cs-workforce" class="shelf"><img src="assets/journey/day/page-card-bow-920.webp" srcset="assets/journey/day/page-card-bow-460.webp 460w, assets/journey/day/page-card-bow-920.webp 920w" sizes="(max-width:760px) 34vw, 30vw" width="920" height="690" loading="lazy" decoding="async" alt=""><span>Workforce Operations Platform</span><small>2025–26 · Production platform</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a href="#cs-chatbot" class="shelf"><img src="assets/journey/day/page-card-six-920.webp" srcset="assets/journey/day/page-card-six-460.webp 460w, assets/journey/day/page-card-six-920.webp 920w" sizes="(max-width:760px) 34vw, 30vw" width="920" height="690" loading="lazy" decoding="async" alt=""><span>Specialist Support Chatbot</span><small>2025–26 · Production AI agent · Tech lead</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a href="#cs-cost" class="shelf"><img src="assets/journey/day/page-card-drop-920.webp" srcset="assets/journey/day/page-card-drop-460.webp 460w, assets/journey/day/page-card-drop-920.webp 920w" sizes="(max-width:760px) 34vw, 30vw" width="920" height="690" loading="lazy" decoding="async" alt=""><span>Cost-Per-Task Model</span><small>2026 · Financial model + dashboard</small><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a></div>
+    <footer><a href="#about">How I build <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a href="#lab">Visit the lab <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a href="#contact">Get in touch <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a></footer>
+  </div>
+</section>
+<section class="scene guide" id="ask" hidden data-title="Ask about Sam">
+  <div class="question-intro">
+    <h1>Ask about Sam.</h1>
+    <p>A model on your device searches 67 approved answers. Your question stays here.</p>
+    <form id="askform"><input id="question" type="text" autocomplete="off" aria-label="Question about Sam" placeholder="What has Sam built?" maxlength="400" required><button aria-label="Ask" type="submit"><svg aria-hidden="true" class="icon send" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></form>
+    <div id="response" aria-live="polite"></div>
+    <div id="prompts">
+      <button>How does he test AI before it ships?</button><button>What did he build at DoorDash?</button><button>Was he really an EMT?</button>
+    </div>
+    <div class="asklinks"><a class="quiet" href="#answer-finder">How this works <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><button class="quiet" id="fresh" hidden><svg aria-hidden="true" class="icon undo" viewBox="0 0 24 24"><path d="M3 8V2M3 8h6M3 8a9 9 0 1 1 .2 8"/></svg> Start over</button></div>
+  </div>
+  <div id="mind">
+    <canvas id="atlas" aria-label="The 67 lights represent the answer bank. A question brings its nearest matches toward the center."></canvas>
+    <div class="insights" id="insights"><p>Each light holds an answer.</p><small>67 answers · 538 phrasings · 3.9 MB</small></div>
+  </div>
+</section>
+<section class="scene reader" id="read" hidden data-title="Field notes">
+  <div class="reading">
+    <button class="quiet" data-act="close"><svg aria-hidden="true" class="icon left" viewBox="0 0 24 24"><path d="M20 12H4m6.5-6.5L4 12l6.5 6.5"/></svg> <span id="backLabel">Back</span></button>
+    <article data-paper="ai-adoption-program" hidden><h1>What happened after the workshop</h1><p class="lead">A good afternoon is easy to measure. I wanted to know who went on to contribute code. I run enablement like a product instead: a framework leaders reuse, sessions that end with something people keep using, a redesign when the real blocker shows up, and adoption counted instead of attendance.</p><div class="post-body">
+<h2>Start with a framework people can reuse</h2>
+<p>The first workshop was for senior leaders at an internal leadership summit. I built it around a simple <span class="whole">four-step</span> framework, so the takeaway was a way of working rather than a list of prompts. It grew into an <span class="whole">org-wide</span> series, and it generated <span class="whole">follow-on</span> AI projects in several of the teams that attended.</p>
+<h2>Mexico City, in person</h2>
+<p>In April 2026, DoorDash sent me to Mexico City to teach AI to the team there. A teammate and I ran a workshop for directors and managers. We talked for five minutes. Then everyone spent the next fifty building an AI assistant of their own, and we finished by showing each other what we had made. The day after, a colleague and I sat down with the leaders there to talk about where AI in their work was heading.</p>
+<h2>Every session ends with something people keep using</h2>
+<p>The <span class="whole">org-wide</span> series for an operations organization runs sessions of roughly 70 to 100+ practitioners. Each one ships a reusable artifact, such as a skill, a template or a shared team setup, that people keep using after the call ends. Session four was a builder showcase: people from the business demoed production work they had shipped themselves, and I checked each merge record before describing their work to their executives. It is the same check I run for 5 builders: their consultative partner since September 2025, and their primary PR approver since February 2026.</p>
+<h2>Redesign around the real blocker</h2>
+<p>Midway through, a domain owner who had onboarded a group of <span class="whole">non-engineers</span> showed me that access and <span class="whole">hands-on</span> work in the same session deliver neither. One planned session became a <span class="whole">four-part</span> plan:</p>
+<ul>
+<li><strong>Part 1:</strong> get access, and learn five words: repository, branch, commit, pull request, merge.</li>
+<li><strong>Part 2:</strong> work inside a team repository.</li>
+<li><strong>Part 3:</strong> read an existing repository.</li>
+<li><strong>Part 4:</strong> contribute code, <span class="whole">opt-in</span> and with a sponsor.</li>
+</ul>
+<p>The line that unlocks a <span class="whole">non-technical</span> room turned out to be reversibility, not sophistication: everything here can be undone, and you are not an admin.</p>
+<h2>Recover in front of the room</h2>
+<p>Minutes after Part 1, the first attendee hit a wall in the access flow. I had tested it as a member with elevated access, which hid a step every newcomer needs. By that afternoon the path was corrected to seven steps with screenshots, and the recap led with the correction and asked everyone to reply with the step they reached. Every access request that day was granted by the next morning.</p>
+<h2>Count adoption, not attendance</h2>
+<ul>
+<li><strong>A binary conversion artifact per part:</strong> Part 1 counts who reached the last access step. The series became two parts. I <span class="whole">co-taught</span> Part 2, a live session on working in a team code repository.</li>
+<li><strong>A survey the leaders run themselves,</strong> so the program is steered by the people who own the outcome.</li>
+<li><strong>A builder showcase,</strong> because the strongest adoption signal is someone outside engineering shipping work to production.</li>
+</ul>
+</div></article><article data-paper="ai-copilot-rollout" hidden><h1>A copilot for the support desk</h1><p class="lead">I built a workspace for <span class="whole">point-of-sale</span> support at DoorDash. The project took me from retrieval tests to onboarding an outsourced team, measuring the pilot, and handing over operations.</p><div class="post-body">
+<h2>The problem</h2>
+<p>Support agents who handle <span class="whole">point-of-sale</span> integration cases diagnose problems across many internal systems: store status, menu sync jobs, integration health, account history and past cases. The knowledge of what to do next lived in a long troubleshooting playbook, and agents are audited against that playbook. The goal was one workspace that gathers the context for a case and a copilot that answers from the same playbook the agent is graded on.</p>
+<h2>How it is built</h2>
+<figure aria-labelledby="arch-cap" class="arch">
+<div class="arch-tier">
+<p class="arch-where">In the browser</p>
+<div class="arch-box">
+<p class="arch-name">Support workspace <span>React + TypeScript</span></p>
+<ul class="arch-parts"><li>Case context</li><li>Copilot</li></ul>
+</div>
+</div>
+<p aria-hidden="true" class="arch-link">model calls go through the backend</p>
+<div class="arch-tier">
+<p class="arch-where">On the server</p>
+<div class="arch-box">
+<p class="arch-name">Backend-for-frontend <span>Node</span></p>
+<p class="arch-what">One service between the workspace and everything it needs.</p>
+</div>
+</div>
+<p aria-hidden="true" class="arch-link">model calls and case data</p>
+<div class="arch-tier arch-tier-3">
+<div class="arch-box">
+<p class="arch-name">Company AI gateway</p>
+<p class="arch-what">Keys, logging and model changes in one place, with a frontier model behind it.</p>
+</div>
+<div class="arch-box">
+<p class="arch-name">Store and integration data</p>
+<p class="arch-what">Store status, menu sync jobs, integration health.</p>
+</div>
+<div class="arch-box">
+<p class="arch-name">Account and case history</p>
+<p class="arch-what">Account history and past cases.</p>
+</div>
+</div>
+<figcaption id="arch-cap"><span class="fig">Fig. 1</span> How the pieces fit. The browser never calls the model directly: model calls go through the backend. The copilot’s keyword retrieval over the support playbook returns each section with its source.</figcaption>
+</figure>
+<ul>
+<li><strong>A browser app and a backend-for-frontend.</strong> The workspace is a React and TypeScript app. A small Node service sits between it and everything else: the company’s AI gateway and the internal data services.</li>
+<li><strong>Keyword retrieval over the support playbook.</strong> Each question is matched against the playbook, and retrieval returns the matching sections with their provenance.</li>
+<li><strong>Provenance comes from retrieval, not from the model.</strong> Every grounded answer cites the playbook sections that retrieval returned, so the model never gets to invent a citation.</li>
+<li><strong>The model runs through the company gateway.</strong> One place for keys, logging and model changes. Before switching models I prove the route with a few matched requests through the real gateway: a control, the new setting, and one that should fail.</li>
+</ul>
+<h2>How I measured it</h2>
+<ul>
+<li><strong>Measure retrieval on the real corpus, never a fixture.</strong> Running it against the actual playbook surfaced four defects a test fixture had hidden, including a <span class="whole">rare-term</span> scoring rule that is backwards for a support corpus (the valuable terms are frequent precisely because they matter) and a size cutoff tuned for a large document that pruned everything in a small one.</li>
+<li><strong>Displacement as the regression metric.</strong> I tuned the next retrieval change against it: the change had to rescue questions that used to return nothing without pushing the right answer down for the questions that already worked.</li>
+<li><strong>Usage against the <span class="whole">pre-pilot</span> baseline.</strong> Activity per active day and the number of people with access both grew well past it.</li>
+</ul>
+<h2>Rolling it out to an outsourced team</h2>
+<p>The first outsourced support team to work inside the tool could not get in, and every failure looked like the same generic error. I proved access one layer at a time: identity, device and network trust, application permissions, and finally an internal call that was blocked and rendered as a network error. Each layer got its own check so the next cohort would not repeat the hunt.</p>
+<p>Training came from one content module that generates the slide deck, the guides and the reference docs, plus a verifier that checks every generated copy. One rule came out of it: a fix is done only when every copy has been fetched back from where people actually read it and checked. I built the measurement that scored the pilot. When the team took over a queue’s full web volume, I handed operations to the <span class="whole">in-house</span> team.</p>
+<p>I took that team live, the second outsourced support team I have stood up. The first carried a partner API migration.</p>
+<h2>What broke, and the fix</h2>
+<table class="fix-table">
+<thead><tr><th>What we saw</th><th>Cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td data-label="What we saw">The copilot vanished after a refactor</td><td data-label="Cause">Its panel’s wiring went out with an export that looked unused</td><td data-label="Fix">Mounted it again and added a test</td></tr>
+<tr><td data-label="What we saw">The outsourced team saw a “network error”</td><td data-label="Cause">An internal call was blocked, and the app rendered the block as a network failure</td><td data-label="Fix">Traced it layer by layer; the real error now shows</td></tr>
+<tr><td data-label="What we saw">An AI code reviewer cited a test file that doesn’t exist</td><td data-label="Cause">Two AI reviewers invented the same fixture</td><td data-label="Fix">Checked all 21 review threads against the code: 20 were real, 1 was invented</td></tr>
+<tr><td data-label="What we saw">Long answers relayed from another team’s agent died at exactly 60 seconds</td><td data-label="Cause">Three separate <span class="whole">one-minute</span> limits in three layers, found months apart. My tests missed the first because they faked the library it lived in</td><td data-label="Fix">I fixed two, and another engineer raised the third. The last check was a long question through the real front door</td></tr>
+<tr><td data-label="What we saw">The copilot leaned on playbook pages that had nothing to do with the case</td><td data-label="Cause">Text generated automatically on every case was drowning out the real question</td><td data-label="Fix">Left that text out of the search, then replayed real cases. Far fewer searches came back empty</td></tr>
+<tr><td data-label="What we saw">A sync I’d written was about to delete a teammate’s files</td><td data-label="Cause">It treated the whole folder as its own</td><td data-label="Fix">A practice run caught it before it ever ran for real. The sync now skips files made by hand</td></tr>
+</tbody>
+</table>
+<h2>What I would change at ten times the load</h2>
+<ul>
+<li><strong>Move prompt assembly to the server.</strong> Today the browser builds the prompt and the backend passes it on. At scale the prompts belong on the server, versioned, with an eval harness: <span class="whole">held-out</span> questions scored before any change ships.</li>
+<li><strong>Trace before you store.</strong> Tag every request with a trace ID and its metadata at the gateway, which already keeps the requests and responses, before building any new store for them.</li>
+<li><strong>Degrade on purpose.</strong> <span class="whole">Per-tenant</span> quotas, a retrieval cache, and a ladder for bad days: a grounded answer, then an ungrounded one with a warning, then playbook search alone.</li>
+</ul>
+<h2>What I would tell the next team</h2>
+<ul>
+<li><strong>“The mutation exists” is not “the agent can do it.”</strong> Before promising what a copilot can resolve, list the writes it can actually reach from the UI.</li>
+<li><strong>Two agreeing documents are one source.</strong> When the runbook and the official guide agree, load the live page before trusting either.</li>
+<li><strong>Make retrieval return its sources.</strong> Retrieval that returns the sections it used is what made honest measurement and honest citations possible.</li>
+</ul>
+<h2>Since then (December 2026)</h2>
+<p>The <span class="whole">step-by-step</span> case view is now every agent’s default. The outsourced team took over a queue’s full web volume, and operations moved to the <span class="whole">in-house</span> team.</p>
+<p><strong>It looks things up itself.</strong> The copilot can call <span class="whole">read-only</span> tools against live data. It’s capped on rounds, calls and time, with time held back to write the answer. The tools run with the access the person asking already has, so nobody sees more through the copilot than they could on their own.</p>
+<p><strong>Its permission check ran quietly first.</strong> For more than three weeks the backend only logged who it would have turned away, on real traffic. In the last week that was nobody. Then I turned it on. If the permission service is down, the copilot stays shut.</p>
+<p><strong>What’s still open.</strong> There’s no standing test set and no backup model yet, and I still release and deploy it myself.</p>
+</div></article><article data-paper="animal-shelter-intake" hidden><h1>Eleven weeks with an animal shelter</h1><p class="lead">Sun Valley Animal Shelter was a small nonprofit in Glendale, Arizona, that took in dogs and cats for more than 30 years. In January 2026 I sat down with the people who ran it and asked what was getting in their way. We came away with three problems: intake paperwork, donations scattered across several places, and a website that was out of date.</p><div class="post-body">
+<p>We started with intake. Staff wrote every animal down on paper, then typed it all again into PetPoint, their records system, and an animal couldn’t be listed for adoption until they had. Over 11 weeks, on nights and weekends, I built them a tablet form and a new website as a volunteer, with the same care I bring to my day job. In early testing with staff, the form saved about 20 minutes per animal.</p>
+<figure aria-labelledby="built-cap" class="duo">
+<div class="duo-pair duo-lead">
+<div class="duo-item">
+<img loading="lazy" alt="The new homepage: Every Pet Deserves a Loving Home, with a featured dog, a pug in a striped shirt, and a featured cat, a tabby." decoding="async" height="612" src="assets/shelter/website-poster.jpg" width="1260"/>
+<p class="duo-label"><b>The new homepage</b></p>
+</div>
+<div class="duo-item">
+<picture>
+<source srcset="assets/shelter/intake-v2.webp" type="image/webp">
+<img loading="lazy" alt="The rebuilt form with sample data: a Person / Surrenderer section with first and last name, ID type, number and issuer, phone, street address, city and jurisdiction." decoding="async" height="1746" src="assets/shelter/intake-v2.jpg" width="1170"/>
+</source></picture>
+<p class="duo-label"><b>The rebuilt form</b></p>
+</div>
+</div>
+<figcaption id="built-cap"><span class="fig">Fig. 1</span> What went in: the new homepage and the rebuilt form. Sample data in the form.</figcaption>
+</figure>
+<h2>What I checked before building</h2>
+<p>We put intake first because that’s where the most time went. The adoption listings depended on it too: PetPoint fed Petfinder, and Petfinder fed the shelter’s own adoption pages. Replacing PetPoint would have broken those listings, so it had to stay.</p>
+<p>PetPoint has no API for adding records. I asked its support team to be sure. So I wrote up three options: a better form with a quick way to copy it across, software that types into PetPoint’s web pages, or waiting for PetPoint’s next product. I recommended the first now and the second later. The first would help right away, and it would still work if the second ever broke. I never finished the second.</p>
+<p>It also had to cost nothing to run, on the PC they already had.</p>
+<h2>Version one, then 22 minutes of watching</h2>
+<p>My first form followed the paper on purpose, so staff could pick it up without much training. One question was on my list for our second meeting: do vaccines get entered at intake, or later?</p>
+<p>Later, by someone else. At that meeting I learned that intake happens in stages, so I asked to watch. A week later, on a call, the operations manager shared her screen and walked me through the three kinds of intake she handled (strays, owner surrenders and returns) in 22 minutes. I had read the paper form as the whole job. That was my mistake:</p>
+<ul>
+<li>About 60% of my form was medical sections. Another staff member entered those later, on a different screen.</li>
+<li>Surrenders and returns also needed a person, the one bringing the animal in. That lived on separate surrender forms I hadn’t seen, so my form had no place for them.</li>
+<li>Six details she entered every time were missing: size, bite status, declawed, condition, medical status and temperament.</li>
+</ul>
+<p>I rebuilt it that week: medical out, the person in, and at least 15 fields added. Seven days after that call, it was running at the shelter.</p>
+<figure aria-labelledby="forms-cap" class="duo">
+<div class="duo-pair duo-three">
+<div class="duo-item">
+<picture>
+<source srcset="assets/shelter/paper-form.webp" type="image/webp">
+<img loading="lazy" alt="A photo of one of the shelter’s blank paper forms, the Dog Intake Form: boxes for name, sex, tag, date in, birth date, microchip, breed, description, source, status and weight, a vaccination history grid, and ruled lines for exam notes." decoding="async" height="736" src="assets/shelter/paper-form.jpg" width="493"/>
+</source></picture>
+<p class="duo-label"><b>A paper form</b></p>
+</div>
+<div class="duo-item">
+<picture>
+<source srcset="assets/shelter/intake-v1.webp" type="image/webp">
+<img loading="lazy" alt="The first version on a phone: the end of its basic information section, then a Vaccinations section asking for DHPP dose dates, as on the paper form, and lot numbers." decoding="async" height="582" src="assets/shelter/intake-v1.jpg" width="390"/>
+</source></picture>
+<p class="duo-label"><b>Version one</b></p>
+</div>
+<div class="duo-item">
+<picture>
+<source srcset="assets/shelter/intake-v2.webp" type="image/webp">
+<img loading="lazy" alt="The second version on a phone with sample data: a Person / Surrenderer section, which the paper form had no place for." decoding="async" height="1746" src="assets/shelter/intake-v2.jpg" width="1170"/>
+</source></picture>
+<p class="duo-label"><b>Version two</b></p>
+</div>
+</div>
+<figcaption id="forms-cap"><span class="fig">Fig. 2</span> One of the shelter’s paper forms, the first version, which followed it, and the version rebuilt after watching the work. Sample data.</figcaption>
+</figure>
+<h2>What went in at the shelter</h2>
+<p>The form ran on the shelter’s own PC, and tablets reached it over the building’s WiFi. No subscription, no monthly bill. Staff could start it by <span class="whole">double-clicking</span> a <span class="whole">paw-print</span> icon on the desktop.</p>
+<p>A finished intake opened in a copy helper that grouped the fields in the order of PetPoint’s screens, so staff could copy it across field by field.</p>
+<figure aria-labelledby="helper-cap" class="duo duo-narrow">
+<div class="duo-pair duo-one">
+<div class="duo-item">
+<picture>
+<source srcset="assets/shelter/copy-helper.webp" type="image/webp">
+<img loading="lazy" alt="The copy helper for a sample intake, a dog named Archie: a Copy All Fields button, then one row per field to tap and copy, grouped under Intake Record and then Person / Surrenderer." decoding="async" height="1551" src="assets/shelter/copy-helper.jpg" width="1200"/>
+</source></picture>
+</div>
+</div>
+<figcaption id="helper-cap"><span class="fig">Fig. 3</span> The copy helper, in PetPoint’s screen order. Sample data.</figcaption>
+</figure>
+<p>It went in on Sunday, February 15, 2026.</p>
+<h2>The new website</h2>
+<p>The operations manager sent me her wish list: the pages, the colors, and lots of photos of adopted pets. I mocked it up first, then built it as a new WordPress theme, so staff could keep editing its pages the way they already knew.</p>
+<p>On the old site it was hard to see which animals were up for adoption. The new homepage showed the shelter’s real dogs and cats, live, from the records staff already kept. It worked on phones. When the donate button got stuck at $25, I fixed it so donors could choose an amount.</p>
+<p>They loved it.</p>
+<figure aria-labelledby="site-cap" class="duo">
+<div class="duo-pair duo-one">
+<div class="duo-item">
+<video controls="" height="612" muted="" playsinline="" data-poster="assets/shelter/website-poster.jpg" preload="none" width="1260">
+<source src="assets/shelter/website-walkthrough.mp4" type="video/mp4">
+</source></video>
+</div>
+</div>
+<figcaption id="site-cap"><span class="fig">Fig. 4</span> A look around the new homepage, with the shelter’s adoptable dogs and cats.</figcaption>
+</figure>
+<h2>The donation tool that never went in</h2>
+<p>For the second problem I built a donation tool: a page to give, a record of every donor, and receipts by email. I showed it at our second meeting, then reworked it around PayPal, which the shelter already used. It was nearly ready in February, but it never went into use.</p>
+<h2>How it ended</h2>
+<p>About six weeks after the form went in, Sun Valley closed for lack of funding. That was too soon to know how much any of it would have helped. The director asked for a closing notice on March 28. I posted it the next day, and every old page on the site led to it. Another rescue was stepping in to continue the work.</p>
+<p>I’d do it again.</p>
+<h2>What I took from it</h2>
+<ul>
+<li><strong>Start with the problem.</strong> The first meeting settled what to work on, before I built anything.</li>
+<li><strong>Watch the work before building.</strong> The paper form showed me what staff wrote down, not what they did.</li>
+<li><strong>Fit what they already use.</strong> PetPoint and WordPress were staying, so what I built had to work with both.</li>
+</ul>
+<p>I built all of it myself, as a volunteer, with AI coding tools.</p>
+</div></article><article data-paper="answer-finder" hidden><h1>A search engine for one person</h1><p class="lead">Ask about Sam uses a model that runs entirely on your device. Every answer comes from a bank of text I approved. Here’s how I chose the model and how I test it.</p><div class="post-body">
+<h2>Two constraints decided the design</h2>
+<p><strong>A download budget.</strong> Visitors arrive on phones and slow connections, so I set a ceiling of about 30 MB. The smallest generative models that write usable answers run to hundreds of megabytes, and the useful ones further still. That ruled out a chatbot before any code was written.</p>
+<p><strong>A portfolio can’t invent facts.</strong> A model that confidently states a wrong title or a <span class="whole">made-up</span> number about the person it represents is worse than no model at all. So the box never generates text. It finds the best answer among ones I wrote and approved, and when nothing fits well enough it says so and points to my email.</p>
+<p>Together those make it an <em>answer finder</em>: a small model that understands what a question means, matched against a fixed bank of approved answers.</p>
+<h2>How it works</h2>
+<ul>
+<li><strong>A static embedding model, not a neural network at question time.</strong> The model is <a href="https://huggingface.co/minishlab/potion-base-4M" rel="noopener noreferrer" target="_blank"><span class="whole">potion-base-4M</span></a>, a <a href="https://github.com/MinishLab/model2vec" rel="noopener noreferrer" target="_blank">model2vec</a> model distilled from <span class="whole">bge-base-en-v1.5</span>. Every word piece maps to one <span class="whole">128-number</span> vector, and a sentence is the normalized average of its pieces. There is no inference engine to download.</li>
+<li><strong>Quantized to 3.9 MB.</strong> I converted the 15 MB float table to <span class="whole">8-bit</span> integers with one scale per row. The whole box, page and model together, transfers about 4 MB.</li>
+<li><strong>A <span class="whole">hand-written</span> tokenizer, checked id for id.</strong> The tokenizer is about 100 lines of plain JavaScript. A test runs it against the reference tokenizer on every string in the bank plus edge cases (accents, emoji, punctuation, very long words) and fails on any difference, because a silent mismatch would quietly corrupt every vector.</li>
+<li><strong>Matching is a dot product.</strong> Each of the 67 answers has several sample phrasings, 538 in all. A question scores against every phrasing and takes the best. Below a threshold of 0.45, the box declines rather than guess. A full search takes under a millisecond.</li>
+<li><strong>Answers are shaped like a conversation.</strong> A simple fact gets a sentence, a story gets a short paragraph or two, and a list gets a list only when the content really is one. Each leads with the direct answer, links into the site, and offers two <span class="whole">follow-up</span> questions I picked for it.</li>
+</ul>
+<h2>Choosing the model</h2>
+<p>I compared the static models against two small transformer models, MiniLM and <span class="whole">bge-small</span>, which run through a WebAssembly inference engine in the browser, scoring every model on the same <span class="whole">held-out</span> questions:</p>
+<table>
+<thead><tr><th>Model</th><th>Download</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td data-label="Model"><span class="whole">potion-base-4M</span></td><td data-label="Download">3.9 MB</td><td data-label="Result">Shipped: the best accuracy for its size</td></tr>
+<tr><td data-label="Model"><span class="whole">potion-base-8M</span></td><td data-label="Download">7.7 MB</td><td data-label="Result">No better than 4M once the answer bank improved, at twice the size</td></tr>
+<tr><td data-label="Model"><span class="whole">MiniLM-L6</span></td><td data-label="Download">about 37 MB</td><td data-label="Result">Better at picking the first answer, and much better at declining <span class="whole">off-topic</span> questions</td></tr>
+<tr><td data-label="Model"><span class="whole">bge-small</span></td><td data-label="Download">about 48 MB</td><td data-label="Result">The most accurate, at twelve times the download</td></tr>
+</tbody>
+</table>
+<p>The transformers were better, but not by enough to justify a download nine to twelve times larger on every phone that opens the page. Their main advantage was declining <span class="whole">off-topic</span> questions, and that matters less here than it would in a chatbot: a wrong match can only ever show an answer I approved, never an invented one.</p>
+<h2>Not grading my own homework</h2>
+<p>The easiest way to make an answer finder look good is to tune its phrasings until the test questions pass. Then the score measures nothing. Three rules kept it honest:</p>
+<ul>
+<li><strong>Write the test before the run.</strong> Each <span class="whole">held-out</span> set was written before any model was scored on it: recruiter-style questions, fragments, typos, and <span class="whole">off-topic</span> questions the box should decline.</li>
+<li><strong>Once you’ve looked, write another.</strong> After I used one set’s misses to fix two phrasings, that set was no longer held out. I wrote a third set before scoring the final bank on it, and that third set is the only number I quote.</li>
+<li><strong>Make copying impossible.</strong> A test fails if any phrasing in the bank copies, or nearly copies, a test question: the same words in any order, with at most one word different. It caught me twice: once when new phrasings came too close to test questions, and once when new test questions came too close to phrasings already in the bank.</li>
+</ul>
+<p>On that third set the box puts the right answer first 81% of the time and in its top three 93% of the time, and it declines all ten <span class="whole">off-topic</span> questions. Each score is also a floor: a test fails if a future edit to the answers pushes any of them lower.</p>
+<h2>Inside a match</h2>
+<p>Each point of light stands for one answer. Ask a question and the nearest matches move toward the center. Select Inspect the match to see the word pieces the model recognized, the 128 numbers it used, and the closest phrasings with their scores. The score measures similarity, not the probability that the answer is correct.</p>
+
+<h2>Following a conversation</h2>
+<p>People rarely ask one tidy question. The box now reads each message in the light of the last answer, and it still never writes a word of its own: every reply is an answer I approved or a sentence copied from one, and every step shows in the trace.</p>
+<ul>
+<li><strong><span class="whole">Follow-ups</span>.</strong> After the copilot answer, “how long did that take?” gets the one sentence that fits: four weeks from first prototype to internal pilot. A <span class="whole">follow-up</span> that names a linked answer, like “does it use RAG?”, goes to that answer instead.</li>
+<li><strong>Two questions at once.</strong> “Can he code, and where is he based?” is split and answered in order, but only when each half confidently matches a different answer.</li>
+<li><strong>Typos and names.</strong> “wher is he baesd” is repaired against the bank’s own words, and “Sam” is read as “he”. Both are kept only when they improve the match.</li>
+<li><strong>“Did you mean” instead of a flat no,</strong> only when a question comes close to an answer and shares a telling word with it.</li>
+</ul>
+<p>On a fresh set of test conversations, written blind from the answers’ text and scored once, it answers 16 of 18 misspelled questions (was 8), both halves of 10 of 15 <span class="whole">two-part</span> messages (was none), and splits just one of eight questions that only look like two. <span class="whole">Follow-ups</span> are the honest weak spot: 6 of 15 about the answer just shown land (was 1), but now and then it reads a new question as a <span class="whole">follow-up</span>, and when nothing covers a <span class="whole">follow-up</span> it can offer the closest sentence where the old box declined. So the trace says “the line that fits best”, never “the answer”.</p>
+<h2>What I’d tell the next person</h2>
+<ul>
+<li><strong>Let the constraints pick the architecture.</strong> A download budget and a rule against invented facts pointed to retrieval over approved text before any model was chosen.</li>
+<li><strong>A <span class="whole">held-out</span> set you’ve tuned against isn’t held out.</strong> Track which sets you have looked at, and quote only the one you haven’t.</li>
+<li><strong>Show the real work.</strong> People trust a system more when they can watch what it did than when it performs effort it isn’t making.</li>
+</ul>
+<h2>Links</h2>
+<ul>
+<li><a href="https://github.com/desertcache/ask" rel="noopener noreferrer" target="_blank">Source, answer bank and evaluation sets</a> (desertcache/ask)</li>
+<li><a href="https://desertcache.github.io/ask/" rel="noopener noreferrer" target="_blank">The box on its own page</a></li>
+<li><a href="https://huggingface.co/minishlab/potion-base-4M" rel="noopener noreferrer" target="_blank"><span class="whole">potion-base-4M</span></a> and <a href="https://github.com/MinishLab/model2vec" rel="noopener noreferrer" target="_blank">model2vec</a> by Minish Lab</li>
+<li><a href="https://huggingface.co/BAAI/bge-base-en-v1.5" rel="noopener noreferrer" target="_blank"><span class="whole">bge-base-en-v1.5</span></a> by BAAI, the source of the vocabulary</li>
+</ul>
+</div></article><article data-paper="painted-skyline" hidden><h1>A mountain drawn by code, one stroke at a time</h1><p class="lead">The mountain on the first screen is a painting. Claude wrote a renderer that lays pastel on simulated paper. The same ridge took five very different sittings, and one more so it could fold.</p><div class="post-body">
+<figure aria-labelledby="pair-cap" class="duo">
+<div class="duo-pair">
+<div class="duo-item">
+<picture>
+<source srcset="assets/painted/camelback-morning-1200.webp" type="image/webp">
+<img loading="lazy" alt="Camelback Mountain at first light in pastel: three hot-air balloons, saguaros, a palo verde in bloom, a quail and her chicks." decoding="async" height="600" src="assets/painted/camelback-morning-1200.jpg" width="1200"/>
+</source></picture>
+<p class="duo-label"><b>First light</b> the light theme · 113,529 strokes</p>
+</div>
+<div class="duo-item">
+<picture>
+<source srcset="assets/painted/camelback-dusk-1200.webp" type="image/webp">
+<img loading="lazy" alt="The same view at last light: the valley’s lights on, headlamps on the trail, a young moon." decoding="async" height="600" src="assets/painted/camelback-dusk-1200.jpg" width="1200"/>
+</source></picture>
+<p class="duo-label"><b>Last light</b> the dark theme · 104,931 strokes</p>
+</div>
+</div>
+<figcaption id="pair-cap"><span class="fig">Fig. 1</span> One place, drawn twice. The mountain, the saguaros, the palms and every patch of scrub stand in the same spot in both. Only the hour changes, and who is out.</figcaption>
+</figure>
+<h2>Who did what</h2>
+<p>I would rather be exact about this than flattering. <strong>Claude did the making.</strong> In one working session in Claude Code, Anthropic’s Claude (the Fable 5.2 model) wrote the renderer, chose what to draw, drew every picture here but the newest, and corrected its own mistakes after looking at the results.</p>
+<p><strong>My part was the asking, and the setup it ran in.</strong> I asked for a painting like ones I had seen in a post on X, then passed along the prompt behind that post, which asked for dry art tools, a <span class="whole">hand-drawn</span> feel and no headless browser. I asked for a pair to match this site’s two themes, and I asked for the renderer to be packaged as a skill, so the next painting starts from a working engine instead of from nothing.</p>
+<p>The session ran inside the setup described under <a href="#about">How I build</a>: skills, hooks and memory. A hook refused one command pattern that has cost earlier sessions time, a retro wrote two lessons into shared memory, and the engine became a skill with its failures listed beside their fixes.</p>
+<h2>How the paper works</h2>
+<p>The picture is a grid of numbers. Before any color goes down, the program builds the paper: a height map of its tooth, every pixel a peak or a valley. Each stroke carries a pressure. Where the pressure beats the tooth, pigment sticks. Where it doesn’t, the layer underneath shows through. A light touch catches only the peaks, and a heavy one fills in.</p>
+<p>That one rule is the whole look. Block in a shape heavily, go back over it lightly in a slightly different color, and the second color sits on the grain while the first shows in the valleys. As pigment builds up the tooth fills, so later layers cover more evenly, the way they do on real paper.</p>
+<figure aria-labelledby="detail-cap" class="duo">
+<div class="duo-pair duo-one">
+<div class="duo-item">
+<picture>
+<source srcset="assets/painted/camelback-detail.webp" type="image/webp">
+<img alt="A close view of the mountain’s head and saddle in the morning drawing: broken color, slanted hatching, short level strokes for rock layers, and thin dark gully lines." decoding="async" height="675" loading="lazy" src="assets/painted/camelback-detail.jpg" width="1200"/>
+</source></picture>
+</div>
+</div>
+<figcaption id="detail-cap"><span class="fig">Fig. 2</span> A piece of the morning drawing at full size: the mountain’s head and the saddle behind it. The speckle in the sky is the paper showing through a light layer. The level strokes are the head’s rock layers, and the thin dark lines are gullies.</figcaption>
+</figure>
+<p>There are five tools, and they are the same code with different settings:</p>
+<table>
+<thead><tr><th>Tool</th><th>How it behaves</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td data-label="Tool">Soft pastel</td><td data-label="How it behaves">Wide, <span class="whole">soft-edged</span>, opaque, streaky</td><td data-label="Used for">Sky, haze, anything large</td></tr>
+<tr><td data-label="Tool">Pastel pencil</td><td data-label="How it behaves">Opaque, with a firmer edge</td><td data-label="Used for">Solid things: rock, cactus, roofs</td></tr>
+<tr><td data-label="Tool">Color pencil</td><td data-label="How it behaves">A hard point that glazes, so it darkens what is under it</td><td data-label="Used for">Shadows, hatching, outlines</td></tr>
+<tr><td data-label="Tool">Chalk</td><td data-label="How it behaves">Opaque and bright</td><td data-label="Used for">Stars, lamps, highlights</td></tr>
+<tr><td data-label="Tool">Wax crayon</td><td data-label="How it behaves">Skips the valleys hard</td><td data-label="Used for">Not on the mountain. It colored the rocket in Fig. 7</td></tr>
+</tbody>
+</table>
+<h2>Nothing is filled</h2>
+<p>A shape is never flooded with color. It is hatched: rows of short strokes that start, stop, overlap, overshoot the edge and drift a little in angle, each picking a slightly different shade. Straight lines are bowed and wander on purpose, and outlines are drawn in several goes with the pencil lifted between them.</p>
+<p>The code that describes the scene is short. The mountain is one function that shades the spurs running down from its crest. A saguaro is a center line thickened into a limb. The valley’s trees are one function called a few hundred times. The strokes come from loops: 104,931 of them in the dusk drawing and 113,529 in the morning one, each drawing taking about 15 seconds at 4800 by 2400 pixels. It needs only Node to run, with nothing installed, and it writes the PNG file itself.</p>
+<h2>The ridge is real</h2>
+<p>The first attempt used a couple of dozen points drawn from memory. It looked plausible, but the ridge was wrong. Claude found the site’s elevation data, threw away its invented ridge, and redrew the real one. The trail map and the painting show the same ground from two different angles.</p>
+<h2>One place, five hours</h2>
+<p>The original site had a light theme and a dark one, so the drawing began as two times of day. Every position is decided once, before any paint, so every version shares one place: the same saguaros, the same palms, the same patches of scrub. Then the light changes sides.</p>
+<p>In the morning the sun is in the east. Three <span class="whole">hot-air</span> balloons are up, a palo verde is in bloom, and a quail leads her chicks across the gravel. At dusk the light comes from the west. The valley’s lights are on, headlamps climb the trail to the summit, and a scorpion glows on a rock, the way the one that walks this site does after dark.</p>
+<p>From golden hour to night, shadows change direction, lights come on in the valley and the Milky Way appears behind the summit. The fifth painting imagines a summer monsoon. It’s a painting of the season, not a weather report.</p>
+<figure aria-labelledby="hours-cap" class="duo">
+<div class="duo-pair duo-three">
+<div class="duo-item">
+<picture>
+<source srcset="assets/painted/camelback-golden-1200.webp" type="image/webp">
+<img alt="The same view at golden hour: a low sun in the west, two gold clouds, and long shadows falling east." decoding="async" height="600" loading="lazy" src="assets/painted/camelback-golden-1200.jpg" width="1200"/>
+</source></picture>
+<p class="duo-label"><b>Golden hour</b> light, after 1 PM · 120,648 strokes</p>
+</div>
+<div class="duo-item">
+<picture>
+<source srcset="assets/painted/camelback-night-1200.webp" type="image/webp">
+<img alt="The same view in the small hours: no moon, the Milky Way behind the summit, a meteor, half the windows dark." decoding="async" height="600" loading="lazy" src="assets/painted/camelback-night-1200.jpg" width="1200"/>
+</source></picture>
+<p class="duo-label"><b>The small hours</b> dark, 10 PM to 5 AM · 109,738 strokes</p>
+</div>
+<div class="duo-item">
+<picture>
+<source srcset="assets/painted/camelback-monsoon-1200.webp" type="image/webp">
+<img alt="The same view under a monsoon storm: a thunderhead behind the ridge, rain to the east, two bolts of lightning." decoding="async" height="600" loading="lazy" src="assets/painted/camelback-monsoon-1200.jpg" width="1200"/>
+</source></picture>
+<p class="duo-label"><b>Monsoon</b> dark, summer evenings · 185,209 strokes</p>
+</div>
+</div>
+<figcaption id="hours-cap"><span class="fig">Fig. 3</span> The three hours added later. Nothing in the layout moved. The storm is the busiest of the five, and most of its strokes are cloud.</figcaption>
+</figure>
+<p>The new hours are less three new drawings than the same drawing told a different time. Every color in the scene passes through one small function that leans it toward the hour: warmer, with violet in the shadows, for the afternoon; blue and dim for starlight; cold and pale for a sky lit by lightning. Then each hour paints its own sky and decides who is out. At golden hour the quail are still crossing the gravel. After midnight the headlamps are off the trail.</p>
+<h2>Then it had to fold</h2>
+<p>The first screen is a sixth painting, made later by Claude Opus 5.6 for one move. As you scroll, the land bends up around you and closes into a ring. A flat picture can’t do that, so this one is painted onto the ground itself.</p>
+<p>The ground is a USGS elevation grid, 662 by 679 points. Before each stroke goes down, the program asks the grid how high that spot is, how steep it is and which way it faces. The strokes run two ways only, as the rock does: along its layers and down its gullies. The land was painted twice, once as you first see it and once from straight above, for everything the first view hides. Both sheets are pinned to the grid. When the ground bends, every stroke stays on its rock.</p>
+<figure aria-labelledby="fold-cap" class="duo">
+<div class="duo-pair duo-three">
+<div class="duo-item"><img loading="lazy" decoding="async" src="assets/journey/day/fold-rest.webp" alt="Camelback painted in pastel on a clear morning: red layered rock, the sun in the saddle, saguaros on pale sand, a tall white cloud." width="1600" height="800"><p class="duo-label"><b>At rest</b></p></div>
+<div class="duo-item"><img loading="lazy" decoding="async" src="assets/journey/day/fold-bend.webp" alt="The same painting partway through the fold: the valley curves up on both sides like a bowl, and the sun stands over the middle." width="1200" height="600"><p class="duo-label"><b>Bending</b></p></div>
+<div class="duo-item"><img loading="lazy" decoding="async" src="assets/journey/day/fold-ring.webp" alt="The painting closed into a ring: seven copies of the mountain point inward at the sun, with cactuses standing all the way round." width="1200" height="600"><p class="duo-label"><b>Closed</b></p></div>
+</div>
+<figcaption id="fold-cap"><span class="fig">Fig. 4</span> The same paint in all three. More than 400,000 strokes went into the land, the plants and the clouds.</figcaption>
+</figure>
+<p>The saguaros, the clouds and the roadrunner are <span class="whole">cut-outs</span>, painted one at a time and stood up on the same ground. Around the ring the valley repeats seven times, and every other copy is a mirror image, so neighbors meet at the same height.</p>
+<p>The light is kept apart from the paint. <strong>The sun is a button.</strong> Press it and it goes down, and the next hour comes up behind the saddle. Each light is only a few numbers that say what it does to rock, to cloud and to sky.</p>
+<figure aria-labelledby="light-cap" class="p9-five">
+<div class="p9-lights"><a href="#home" data-hour="morning"><img loading="lazy" decoding="async" src="assets/journey/day/light-morning.webp" alt="" width="400" height="325"><span>First light</span></a><a href="#home" data-hour="golden"><img loading="lazy" decoding="async" src="assets/journey/day/light-golden.webp" alt="" width="400" height="325"><span>Golden hour</span></a><a href="#home" data-hour="dusk"><img loading="lazy" decoding="async" src="assets/journey/day/light-dusk.webp" alt="" width="400" height="325"><span>Last light</span></a><a href="#home" data-hour="night"><img loading="lazy" decoding="async" src="assets/journey/day/light-night.webp" alt="" width="400" height="325"><span>After dark</span></a><a href="#home" data-hour="monsoon"><img loading="lazy" decoding="async" src="assets/journey/day/light-monsoon.webp" alt="" width="400" height="325"><span>Monsoon</span></a></div>
+<figcaption id="light-cap"><span class="fig">Fig. 5</span> One painting, five lights. Press one to stand in it.</figcaption>
+</figure>
+<p>The picker has one more choice, <a data-open-sky="yes" href="#home">Follow Phoenix time</a>. The page works out when the sun rises and sets over Camelback today, and lights the mountain to match.</p>
+<h2>What went wrong</h2>
+<p>The first picture of the session was made a different way, with the browser’s canvas. Its sky and its storm cloud worked. Its foreground looked like clip art, because a clean filled shape is exactly what canvas is good at. The renderer above exists because of that failure.</p>
+<figure aria-labelledby="tries-cap" class="duo">
+<div class="duo-pair">
+<div class="duo-item">
+<picture>
+<source srcset="assets/painted/first-attempt-canvas.webp" type="image/webp">
+<img alt="The first attempt’s foreground: flat, evenly colored flowers and a striped cactus, clean as vector art." decoding="async" height="600" loading="lazy" src="assets/painted/first-attempt-canvas.jpg" width="800"/>
+</source></picture>
+<p class="duo-label"><b>First try</b> browser canvas</p>
+</div>
+<div class="duo-item">
+<picture>
+<source srcset="assets/painted/second-attempt-paper.webp" type="image/webp">
+<img alt="The second attempt’s foreground: sunflowers, washing on a line and grass, every edge broken by the grain of the paper." decoding="async" height="600" loading="lazy" src="assets/painted/second-attempt-paper.jpg" width="800"/>
+</source></picture>
+<p class="duo-label"><b>Second try</b> pigment on simulated paper</p>
+</div>
+</div>
+<figcaption id="tries-cap"><span class="fig">Fig. 6</span> Two foregrounds from the same afternoon. On canvas every flower is a flat sticker. On simulated paper the grain breaks every edge, and the picture reads as drawn.</figcaption>
+</figure>
+<p>After that, most mistakes were found the same way: render, look at the whole sheet and then at <span class="whole">close-ups</span>, and name what the wrong part resembles. The name usually points at the cause.</p>
+<table>
+<thead><tr><th>It looked like</th><th>Cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td data-label="It looked like">A gravel beach where the sea should be</td><td data-label="Cause">Hundreds of short dark pencil strokes</td><td data-label="Fix">Rub the color in first, then a few long strokes and chalk glints</td></tr>
+<tr><td data-label="It looked like">A furry cloud</td><td data-label="Cause">Long thin strokes on every billow</td><td data-label="Fix">Short fat presses of the stick</td></tr>
+<tr><td data-label="It looked like">A pair of eyes on a door curtain</td><td data-label="Cause">Two matching circles side by side</td><td data-label="Fix">Lines instead</td></tr>
+<tr><td data-label="It looked like">A <span class="whole">folded-paper</span> pyramid</td><td data-label="Cause">The mountain shaded by which side of the summit a point was on</td><td data-label="Fix">Shade by the spurs running down from the crest</td></tr>
+<tr><td data-label="It looked like">Polka dots</td><td data-label="Cause">Round shrubs of one size, spread evenly</td><td data-label="Fix">Clump them, and leave bare ground between patches</td></tr>
+<tr><td data-label="It looked like">Flags on poles</td><td data-label="Cause">Palm fronds fanned over only the top half</td><td data-label="Fix">Fan them all the way round and droop the tips</td></tr>
+<tr><td data-label="It looked like">A mountain that was not Camelback</td><td data-label="Cause">Drawn from memory</td><td data-label="Fix">Redrawn from the site’s elevation data</td></tr>
+</tbody>
+</table>
+<h2>How it was checked</h2>
+<p>A picture can’t be <span class="whole">unit-tested</span> for beauty, but the machinery can be held still. Every random choice comes from one seeded generator, so a render repeats down to the byte. When the engine was packaged as a skill, the first paper drawing was rendered again from the packaged copy: 205,179 strokes later, the file’s <span class="whole">SHA-256</span> matched the original. The same check ran when the two mountain drawings moved into this site’s repository.</p>
+<p>It earned its keep when the three later hours were added. The scene was reworked to take five modes, and afterwards the morning drawing came out byte for byte the same and the dusk one did not: 104,854 strokes where there had been 104,931. A helper inside the mountain function had the same <span class="whole">one-letter</span> name as the new mode variable and hid it, so dusk had quietly lost the ember line under its ridge and the headlamps on the trail. Nobody would have caught that by eye. The stroke count caught it in one run, and a count taken after each stage pointed at the function.</p>
+<figure aria-labelledby="liftoff-cap" class="duo">
+<div class="duo-pair duo-one">
+<div class="duo-item">
+<picture>
+<source srcset="assets/painted/liftoff-1600.webp" type="image/webp">
+<img alt="A pastel drawing of a cardboard rocket leaving a backyard at dusk: a trail of pink smoke, a lit doorway, a cat on the deck, washing on a line, a town and a bay behind." decoding="async" height="900" loading="lazy" src="assets/painted/liftoff-1600.jpg" width="1600"/>
+</source></picture>
+</div>
+</div>
+<figcaption id="liftoff-cap"><span class="fig">Fig. 7</span> The first drawing made on the simulated paper, and the one used for that check: a cardboard rocket that actually flew. Soft pastel, pencil, chalk and crayon, 205,179 strokes.</figcaption>
+</figure>
+<h2>What I’d tell the next person</h2>
+<ul>
+<li><strong>Plausible is not the same as real.</strong> The first mountain looked right. A drawing of a real thing deserves the same check against data that a number gets.</li>
+<li><strong>Ask what the wrong thing looks like.</strong> “It looks off” fixes nothing. “The sea looks like gravel” says which strokes to change.</li>
+<li><strong>Turn the <span class="whole">one-off</span> into a skill while the lessons are fresh.</strong> The list of what went wrong is worth more than the code, and it is now the first thing the next session reads.</li>
+</ul>
+<h2>Links</h2>
+<ul>
+<li><a href="https://github.com/desertcache/portfolio/tree/main/scripts/paint" rel="noopener noreferrer" target="_blank">The renderer, its helpers and the scene</a> (scripts/paint in this site’s repository)</li>
+<li><a href="#home">The painting that folds</a>, at the top of the homepage</li>
+<li><a href="#about">How I build</a>: the skills, hooks and memory the session ran in</li>
+</ul>
+</div></article><article data-paper="starship-agent-fleet" hidden><h1>Building a ship with AI agents</h1><p class="lead">Starship Explorer is a <span class="whole">first-person</span> starship you can walk, fly and land on a procedural planet, built in Three.js with zero asset files. I built it by directing AI coding agents working in parallel. This is the system that made that work: a written constitution, typed contracts, and gates nothing could merge past.</p><div class="post-body">
+<h2>What it is</h2>
+<p>Every panel texture, grime overlay, console screen and planet is generated at runtime, and every sound is synthesized with the Web Audio API. You can walk the decks, sleep, eat and work the consoles. You can also take the helm, fly the ship through a seeded field of named planets, and press L to ride an atmospheric entry down to a streamed desert planet, walk out, and board again. The project ran from June 11 to September 29, 2026: 120 commits, tagged v0.1 through v1.2.1, all <a href="https://github.com/desertcache/starship" rel="noopener noreferrer" target="_blank">public</a>.</p>
+<h2>The constitution comes first</h2>
+<p>Agents work best with the same things people do: clear rules and a clear order of work. Two files carry them. <code>CLAUDE.md</code> is the constitution, which every agent reads first, and <code>KICKOFF.md</code> is the build order, phase by phase, each ending in a gate.</p>
+<ul>
+<li><strong>One file per room, 300 lines at most.</strong> If a file grows past that, it gets split before work continues. Small files are what let several agents work at once without touching each other’s code.</li>
+<li><strong>Typed contracts between parts.</strong> Every room exposes the same interface (its geometry, its colliders, its interactive objects and its cameras), and the code that assembles the ship consumes only that interface. An agent building the galley never needs to read the engine room.</li>
+<li><strong>No shortcuts in the code.</strong> No <code>any</code>, explicit return types on everything exported, and anything replaced gets disposed: leaks count as bugs.</li>
+</ul>
+<h2>The harness before the ship</h2>
+<p>Phase 0 built the eyes before anything worth looking at existed. The game registers named cameras that a test can jump to and reports its own frame times, and one command builds the game, screenshots every camera and writes a performance report. Only then did the first room get built. Functional tests joined the same command as soon as there was something to interact with.</p>
+<p>That ordering is the point. An agent can’t be trusted to say a room looks right; it can be required to produce a screenshot and a passing report.</p>
+<h2>Gates nothing merges past</h2>
+<ul>
+<li><strong>Typecheck clean, then every functional test green.</strong> A phase never starts on an uncommitted or failing baseline.</li>
+<li><strong>A binding frame budget.</strong> An average of at least 60 frames per second, and a <span class="whole">95th-percentile</span> frame time of at most 18 ms, measured on a real GPU from the most expensive camera. If performance fails three times in a row, simplify the geometry rather than <span class="whole">micro-optimize</span> shaders to rescue it.</li>
+<li><strong>Art judged by eye, on a real GPU.</strong> Every headed screenshot gets read, and the rule is written down: do not rationalize a bad screenshot.</li>
+<li><strong>A reviewer before any merge.</strong> On the big builds, an orchestrator wrote the design contracts, Sonnet and Opus agents built in parallel lanes on separate files, and nothing merged until a reviewer signed off on types, functional tests, <span class="whole">real-GPU</span> screenshots and the frame budget.</li>
+</ul>
+<h2>The expensive lesson</h2>
+<p>The headless browser in the test harness quietly falls back to software rendering, and software lighting looks different from a real GPU. For about 20 days, art was graded on the wrong renderer: changes that looked right in the harness looked wrong on a real screen. The fix became a rule in the constitution. Headless runs prove behavior; only headed runs on a real GPU are allowed to judge how anything looks, and only they produce <span class="whole">frame-rate</span> numbers that count.</p>
+<figure aria-labelledby="duo-cap" class="duo">
+<div class="duo-pair">
+<div class="duo-item">
+<picture>
+<source srcset="assets/starship-corridor-headless.webp" type="image/webp">
+<img alt="The starship’s corridor drawn by the headless test browser’s software renderer: the floor is nearly black and the trim is dull." decoding="async" height="450" loading="lazy" src="assets/starship-corridor-headless.jpg" width="800"/>
+</source></picture>
+<p class="duo-label"><b>Headless</b> software renderer · 1.9 frames a second</p>
+</div>
+<div class="duo-item">
+<picture>
+<source srcset="assets/starship-corridor-headed.webp" type="image/webp">
+<img alt="The same corridor from the same camera drawn by a real GPU: the floor’s texture and the orange door frames show clearly." decoding="async" height="450" loading="lazy" src="assets/starship-corridor-headed.jpg" width="800"/>
+</source></picture>
+<p class="duo-label"><b>Headed</b> real GPU · 141 frames a second</p>
+</div>
+</div>
+<figcaption id="duo-cap"><span class="fig">Fig. 1</span> One named camera, one build of the game, one machine, drawn both ways. The rule it produced: headless runs prove behavior; only headed runs on a real GPU judge how anything looks or count frame rates. What it cost to learn: about 20 days of art graded on the wrong renderer.</figcaption>
+</figure>
+<p>A second lesson came from the last hardening pass. A test that calls a game’s update function directly can pass while the real game loop never runs that code. So the door tests now have to watch a door actually move in rendered frames before anything is <span class="whole">fast-forwarded</span>.</p>
+<h2>Where it landed</h2>
+<p>The final hardening pass ran as parallel lanes again, each agent owning a separate set of files, with an independent code review that found three guard gaps, fixed before release. Verified on September 29, 2026, on a real GPU: all 16 functional tests and every <span class="whole">real-input</span> suite passing, and <strong>131 frames per second with a <span class="whole">95th-percentile</span> frame time of 8.2 ms</strong>, against the 18 ms budget, from the most expensive camera.</p>
+<h2>What I’d tell the next team</h2>
+<ul>
+<li><strong>Build the eyes before the thing.</strong> If the harness doesn’t exist, nobody, human or agent, can prove anything works.</li>
+<li><strong>Contracts are what make parallel agents safe.</strong> Separate files and typed interfaces turn a fleet of agents into a team instead of a pile of merge conflicts.</li>
+<li><strong>Judge on the real thing.</strong> A green test on the wrong renderer, or on a hook that skips the real loop, is a false sense of safety.</li>
+<li><strong>Write the rules down.</strong> Every mistake that cost real time became a line in the constitution, so no agent repeats it.</li>
+</ul>
+<h2>Links</h2>
+<ul>
+<li><a href="#ship">Walk the ship</a> (desktop browser)</li>
+<li><a href="https://github.com/desertcache/starship" rel="noopener noreferrer" target="_blank">Source, constitution and build order</a> (desertcache/starship)</li>
+</ul>
+</div></article><article data-paper="keeping-track" hidden><h1>One session that keeps track of twenty</h1><p class="lead">By December I had about twenty AI coding sessions going, and I was clicking through all of them to see where things stood. So I built one more whose whole job is to keep track.</p><div class="post-body">
+<h2>What it does</h2>
+<p>It reads the others’ reports, checks the live state for itself, and brings me decisions with a number on each. I answer by number and it passes the answer along.</p>
+<h2>It can’t act for me</h2>
+<p>A hook stops it from sending, posting, merging or pushing. An instruction in a prompt is advice. A hook runs every time.</p>
+<h2>I tested it in pairs</h2>
+<p>The coordinator tries something off limits and gets stopped. A working session tries the same thing and goes through. Both halves have to come out right.</p>
+<h2>What it misses</h2>
+<p>A script that calls an API directly gets past it.</p>
+<h2>What I can’t tell you</h2>
+<p>Whether it makes my decisions better. I know it saves the clicking. I haven’t measured the rest.</p>
+</div></article><article data-paper="twelve-tools" hidden><h1>Twelve tools, one year</h1><p class="lead">Twelve internal tools I built were live at DoorDash in 2026. Eight are still running. I’ve handed two off. I’m winding down the other two, because the need moved.</p><div class="post-body">
+<h2>All twelve</h2>
+<table class="fix-table">
+<thead><tr><th>Tool</th><th>What it does</th><th>Now</th></tr></thead>
+<tbody>
+<tr><td data-label="Tool">Case workspace</td><td data-label="Does">Puts a whole support case on one screen, step by step. It used to be spread across many systems.</td><td data-label="Now">Running</td></tr>
+<tr><td data-label="Tool">Copilot</td><td data-label="Does">Answers from the support playbook and shows its sources. Looks up live data itself.</td><td data-label="Now">Running</td></tr>
+<tr><td data-label="Tool">Playbook search</td><td data-label="Does">Ask the playbook a question and it opens the section behind each claim. If nothing matches, it says so.</td><td data-label="Now">Running</td></tr>
+<tr><td data-label="Tool">First responder, built with a teammate</td><td data-label="Does">Picks up integration questions in a support channel once the ticket’s details arrive.</td><td data-label="Now">Running</td></tr>
+<tr><td data-label="Tool">Playbook loader</td><td data-label="Does">Publishes that same playbook to another team’s AI agent. A person approves every source.</td><td data-label="Now">Running</td></tr>
+<tr><td data-label="Tool">Training-content finder</td><td data-label="Does">Reads a training request and lists the courses, slides and articles it touches, for a person to check.</td><td data-label="Now">Running, in a pilot</td></tr>
+<tr><td data-label="Tool">Pilot scorekeeping</td><td data-label="Does">Daily numbers, an automatic quality check, and the scoring rules for a shared AI grader.</td><td data-label="Now">Running</td></tr>
+<tr><td data-label="Tool">Exceptions report, built with a teammate</td><td data-label="Does">Flags what needs a look, every morning.</td><td data-label="Now">Running</td></tr>
+<tr><td data-label="Tool">Guide publishing</td><td data-label="Does">A request in chat becomes a before and after. When the right person says “approve”, it goes live. The model suggests the edit. Code does the writing.</td><td data-label="Now">Handed off</td></tr>
+<tr><td data-label="Tool">Cost model</td><td data-label="Does">What a unit of support work costs.</td><td data-label="Now">Handed off to the finance team</td></tr>
+<tr><td data-label="Tool">Account mapping</td><td data-label="Does">Moved merchant-to-account mapping out of spreadsheets and onto live data.</td><td data-label="Now">Parked: another team took the problem on</td></tr>
+<tr><td data-label="Tool">Workforce dashboard</td><td data-label="Does">Queues, service levels and staffing in one view.</td><td data-label="Now">Winding down: the need moved</td></tr>
+</tbody>
+</table>
+<h2>How they got built</h2>
+<p>I write the spec and the checks. AI agents draft most of the code. I test it, release it and run it.</p>
+<h2>What I’d fix first</h2>
+<p>Too much still runs through me. I do the releases for the workspace and its copilot, and a team should.</p>
+</div></article><article data-paper="three-numbers" hidden><h1>Three numbers I took back</h1><p class="lead">I measure what I build. Three times in late 2026 the measurement was the thing that was broken, and people were already using the number. All three came down.</p><div class="post-body">
+<h2>The climb that was partly me</h2>
+<p>A cost dashboard I’d built showed a climb. Its owner asked a simple question: is the cost side static? It was. I’d priced the same list of people every week while people joined and left.</p>
+<p>I rebuilt it on who was there each week, and checked the new list person by person against a date I knew. Part of the climb disappeared. Part of it was real, and I said so.</p>
+<h2>The score that was too good</h2>
+<p>A quality check I run posted a great score one Monday. The code behind it stopped reading at a fixed row, so it had scored a slice of the week and logged some cases twice.</p>
+<p>I fixed the read, backed up the log, removed the repeats, checked the new figure against a separate count, and posted the lower one.</p>
+<h2>The rule that never fired</h2>
+<p>I wrote the scoring rules an AI grader uses on support cases. One rule was meant to send doubtful cases to a person. Across every case I checked, it never had.</p>
+<p>My first fix sent too many, the second settled it, and the pass rate dropped. I’d already tested the grader against human reviewers and found it much stricter than they are, so I only use it to compare teams graded the same way.</p>
+<h2>The target I wouldn’t claim</h2>
+<p>An outsourced team’s pilot had a headline target whose clock started before that team ever saw a case. It couldn’t say much about them either way. I reported both measures next to each other and put both teams on one scorecard.</p>
+<h2>What I do now</h2>
+<ul>
+<li>I <span class="whole">re-run</span> every measurement on a stretch where I already know the answer.</li>
+<li>I count the rows that came back against the rows that exist.</li>
+<li>I give every check a case that should fail.</li>
+<li>I post the correction where I posted the mistake.</li>
+</ul>
+<h2>What’s still missing</h2>
+<p>The copilot has no standing test set yet, and I can show that people use it, not that it saves them time. Those are next.</p>
+</div></article><article data-paper="cs-migration" hidden><h1>Partner API Migration</h1><p class="lead">A POS partner sunset its API. I sized the loss, wrote the funding case, and ran the program that kept nearly all of the revenue, under budget.</p><div class="cs-art"><svg aria-hidden="true" class="glyph" data-glyph="migration" focusable="false" viewbox="0 0 480 240"><path class="g-ink g-faint" d="M36 196 H444"></path><path class="g-ink g-dash" d="M372 44 V196"></path><text class="g-txt" text-anchor="middle" x="372" y="32">sunset</text><path class="g-ink g-flow g-faint2" d="M36 66 C150 70 252 134 372 194"></path><path class="g-acc g-draw" d="M36 194 C150 190 252 96 372 72 L444 70" pathlength="1"></path><circle class="g-node g-node-acc" cx="444" cy="70" r="6.5"></circle><text class="g-txt" x="36" y="226">old api · sunsetting</text><text class="g-txt g-txt-acc" text-anchor="end" x="444" y="226">moved in time</text></svg></div><dl class="cs-stats"><div><dt>Timeline</dt><dd>8 months</dd></div><div><dt>Revenue retained</dt><dd>Nearly all</dd></div><div><dt>Budget</dt><dd>Under</dd></div><div><dt>Escalations</dt><dd>Daily, now a few a week</dd></div></dl><div class="cs-body"><section><h4 aria-level="2">Context</h4><p>A major POS partner deprecated its v1 API with a large base of active stores still on it, and significant monthly merchant revenue exposed if they didn’t move in time. Organic outreach was moving a small fraction of them each week, nowhere near the deadline.</p></section><section><h4 aria-level="2">What I built</h4><p>I <span class="whole">co-authored</span> the funding request: sized the risk, modeled four investment options, and recommended <span class="whole">white-glove</span> vendor support for the highest-revenue stores. Then I designed the operating model end to end (<span class="whole">CRM-routed</span> queues, a fixed <span class="whole">follow-up</span> cadence, daily outreach targets, training and escalation paths) and built the dashboard that ran the program, with the full funnel and the revenue at every stage in one view.</p></section><section><h4 aria-level="2">The hard part</h4><p>Deciding where not to spend. <span class="whole">White-glove</span> help for every store would have cost far more for little extra revenue, so the plan put the vendor pod on the highest-revenue stores and left the long tail to lighter-touch outreach. Then the pod had to handle a tricky migration without flooding the team with escalations, so I built its training (guides, screenshots, videos, an FAQ) and coached its lead.</p></section><section><h4 aria-level="2">Outcome</h4><p>Nearly all of the <span class="whole">at-risk</span> revenue kept, delivered under budget. Escalations fell from daily to a few a week, and the training behind the migration earned a Merchant Services Excellence Award.</p></section></div><ul aria-label="Stack" class="tags"><li>Business case</li><li>Operating model</li><li>Snowflake</li><li>Sigma</li><li>Salesforce</li><li>Vendor pod</li></ul></article><article data-paper="cs-enablement" hidden><h1>AI workshops at DoorDash</h1><p class="lead">From a leadership-summit workshop to an <span class="whole">org-wide</span> series where people from the business demo production work they shipped.</p><div class="cs-art"><svg aria-hidden="true" class="glyph" data-glyph="enablement" focusable="false" viewbox="0 0 480 240"><circle class="g-ink g-faint g-dash" cx="240" cy="116" r="76"></circle><g class="g-arcs"><path class="g-acc g-arc" d="M262.2 43.3 A76 76 0 0 1 312.7 93.8" pathlength="1"></path><path class="g-acc g-head" d="M314.5 85.9 L312.7 93.8 L306.8 88.3"></path><path class="g-acc g-arc" d="M312.7 138.2 A76 76 0 0 1 262.2 188.7" pathlength="1"></path><path class="g-acc g-head" d="M270.1 190.5 L262.2 188.7 L267.7 182.8"></path><path class="g-acc g-arc" d="M217.8 188.7 A76 76 0 0 1 167.3 138.2" pathlength="1"></path><path class="g-acc g-head" d="M165.5 146.1 L167.3 138.2 L173.2 143.7"></path><path class="g-acc g-arc" d="M167.3 93.8 A76 76 0 0 1 217.8 43.3" pathlength="1"></path><path class="g-acc g-head" d="M209.9 41.5 L217.8 43.3 L212.3 49.2"></path></g><circle class="g-node g-node-acc" cx="240" cy="40" r="6.5"></circle><text class="g-txt" text-anchor="middle" x="240" y="24">01</text><circle class="g-node g-node-acc" cx="316" cy="116" r="6.5"></circle><text class="g-txt" text-anchor="start" x="332" y="120">02</text><circle class="g-node g-node-acc" cx="240" cy="192" r="6.5"></circle><text class="g-txt" text-anchor="middle" x="240" y="218">03</text><circle class="g-node g-node-acc" cx="164" cy="116" r="6.5"></circle><text class="g-txt" text-anchor="end" x="148" y="120">04</text><text class="g-num" text-anchor="middle" x="240" y="124">379</text><text class="g-txt" text-anchor="middle" x="240" y="144">reviewed</text></svg></div><dl class="cs-stats"><div><dt>Pull requests reviewed</dt><dd>379</dd></div><div><dt>Session size</dt><dd>70 to 100+</dd></div><div><dt>Recognition</dt><dd>Excellence Award</dd></div><div><dt>Measured by</dt><dd>Who reaches each step</dd></div></dl><div class="cs-body"><section><h4 aria-level="2">Context</h4><p>A good afternoon is easy to measure. I wanted to know who went on to contribute code. I <span class="whole">co-designed</span> and <span class="whole">co-facilitated</span> the first workshop, for senior leaders at the org’s leadership summit, then built an <span class="whole">org-wide</span> series for an operations organization.</p></section><section><h4 aria-level="2">What I built</h4><p>A <span class="whole">four-phase</span> framework leaders reuse, with a <span class="whole">hands-on</span> lab where each leader shipped a working AI solution in the room. Then a series where every session ships something people keep using: a skill, a template, a shared team setup. Session four was a builder showcase: people from the business demoed production work they had shipped, and I checked each merge record before describing their work to their executives.</p></section><section><h4 aria-level="2">The hard part</h4><p>Access and <span class="whole">hands-on</span> work in the same session deliver neither. A domain owner showed me that midway through, so one planned session became two parts, starting with access and five words: repository, branch, commit, pull request, merge. The line that unlocks a <span class="whole">non-technical</span> room is reversibility: everything can be undone, and you’re not an admin. When the first attendee hit a wall in the access flow, the path was corrected with screenshots that afternoon, and every access request was granted by the next morning.</p></section><section><h4 aria-level="2">Outcome</h4><div><p>Sessions of 70 to 100+ people, a Merchant Services Excellence Award for the leadership workshop, <span class="whole">follow-on</span> AI projects in several of the teams that attended, and a series built to count who gets through each step.</p><p class="cs-more"><a class="link-arrow" href="#ai-adoption-program">Read the full <span class="whole">write-up</span> <span aria-hidden="true">→</span></a></p></div></section></div><ul aria-label="Stack" class="tags"><li>Curriculum design</li><li>Live facilitation</li><li>AI coding agents</li><li>GitHub</li><li>Adoption metrics</li></ul></article><article data-paper="cs-mapping" hidden><h1>Merchant Mapping Engine</h1><p class="lead">Turned a <span class="whole">multi-day</span> spreadsheet workflow into a <span class="whole">real-time</span> product, and fixed the <span class="whole">driver-level</span> bugs that stall teams for weeks.</p><div class="cs-art"><svg aria-hidden="true" class="glyph" data-glyph="mapping" focusable="false" viewbox="0 0 480 240"><g class="g-rows"><rect class="g-soft" height="9" rx="2" width="22" x="44" y="26"></rect><rect class="g-soft" height="9" rx="2" width="38" x="70" y="26"></rect><rect class="g-soft" height="9" rx="2" width="22" x="44" y="44.6"></rect><rect class="g-soft" height="9" rx="2" width="38" x="70" y="44.6"></rect><rect class="g-soft" height="9" rx="2" width="22" x="44" y="63.2"></rect><rect class="g-soft" height="9" rx="2" width="38" x="70" y="63.2"></rect><rect class="g-soft" height="9" rx="2" width="22" x="44" y="81.8"></rect><rect class="g-soft" height="9" rx="2" width="38" x="70" y="81.8"></rect><rect class="g-soft" height="9" rx="2" width="22" x="44" y="100.4"></rect><rect class="g-soft" height="9" rx="2" width="38" x="70" y="100.4"></rect><rect class="g-soft" height="9" rx="2" width="22" x="44" y="119"></rect><rect class="g-soft" height="9" rx="2" width="38" x="70" y="119"></rect><rect class="g-soft" height="9" rx="2" width="22" x="44" y="137.6"></rect><rect class="g-soft" height="9" rx="2" width="38" x="70" y="137.6"></rect><rect class="g-soft" height="9" rx="2" width="22" x="44" y="156.2"></rect><rect class="g-soft" height="9" rx="2" width="38" x="70" y="156.2"></rect><rect class="g-soft" height="9" rx="2" width="22" x="44" y="174.8"></rect><rect class="g-soft" height="9" rx="2" width="38" x="70" y="174.8"></rect><rect class="g-soft" height="9" rx="2" width="22" x="44" y="193.4"></rect><rect class="g-soft" height="9" rx="2" width="38" x="70" y="193.4"></rect></g><g class="g-links"><path class="g-ink g-faint" d="M114 30.5 C250 30.5 290 50 416 50"></path><path class="g-acc g-flow" d="M114 49.1 C250 49.1 290 50 416 50"></path><path class="g-ink g-faint" d="M114 67.7 C250 67.7 290 94 416 94"></path><path class="g-ink g-faint" d="M114 86.3 C250 86.3 290 50 416 50"></path><path class="g-acc g-flow" d="M114 104.9 C250 104.9 290 94 416 94"></path><path class="g-ink g-faint" d="M114 123.5 C250 123.5 290 94 416 94"></path><path class="g-ink g-faint" d="M114 142.1 C250 142.1 290 138 416 138"></path><path class="g-ink g-faint" d="M114 160.7 C250 160.7 290 138 416 138"></path><path class="g-acc g-flow" d="M114 179.3 C250 179.3 290 182 416 182"></path><path class="g-ink g-faint" d="M114 197.9 C250 197.9 290 182 416 182"></path></g><g class="g-nodes"><circle class="g-node" cx="428" cy="50" r="9"></circle><circle class="g-node" cx="428" cy="94" r="9"></circle><circle class="g-node" cx="428" cy="138" r="9"></circle><circle class="g-node" cx="428" cy="182" r="9"></circle></g><text class="g-txt" x="44" y="226">spreadsheets · days</text><text class="g-txt g-txt-acc" text-anchor="end" x="444" y="226">live</text></svg></div><dl class="cs-stats"><div><dt>Turnaround</dt><dd>Days, now real time</dd></div><div><dt>Stack</dt><dd>React + Fastify + Snowflake</dd></div><div><dt>Ownership</dt><dd>Declared package owner</dd></div><div><dt>Now</dt><dd>Parked. Another team took the problem on</dd></div></dl><div class="cs-body"><section><h4 aria-level="2">Context</h4><p>Merchant-to-account mapping lived in spreadsheets, with turnaround measured in days.</p></section><section><h4 aria-level="2">What I built</h4><p>A <span class="whole">dual-stack</span> product: a React frontend, a Fastify backend-for-frontend, and Snowflake underneath. I was the declared package owner, and it moved inside the broader workforce platform.</p></section><section><h4 aria-level="2">The hard part</h4><p>The bugs a team loses weeks to, fixed at the driver level: a snowflake-sdk browser-auth race that looped and opened multiple tabs (solved with promise-based connection locking), a typed callback that silently terminated the warehouse connection, and a silent row cap on the AI query service (solved with split queries and a truncation banner).</p></section><section><h4 aria-level="2">Outcome</h4><p>It ran in production across the merchant programs it maps, with most <span class="whole">phase-1</span> features live. In October 2026 another team took the problem on, so I parked it.</p></section></div><ul aria-label="Stack" class="tags"><li>React</li><li>Fastify</li><li>snowflake-sdk</li><li>Prometheus</li><li>GraphQL</li></ul></article><article data-paper="cs-workforce" hidden><h1>Workforce Operations Platform</h1><p class="lead">One <span class="whole">real-time</span> view of queues, service levels and staffing across outsourced vendors.</p><div class="cs-art"><svg aria-hidden="true" class="glyph" data-glyph="workforce" focusable="false" viewbox="0 0 480 240"><g class="g-bars"><rect class="g-soft" height="28.1" rx="1.5" width="6" x="32" y="175.9"></rect><rect class="g-soft" height="25.9" rx="1.5" width="6" x="42.4" y="178.1"></rect><rect class="g-soft" height="34.8" rx="1.5" width="6" x="52.8" y="169.2"></rect><rect class="g-soft" height="26.5" rx="1.5" width="6" x="63.2" y="177.5"></rect><rect class="g-soft" height="36.3" rx="1.5" width="6" x="73.6" y="167.7"></rect><rect class="g-soft" height="35.8" rx="1.5" width="6" x="84" y="168.2"></rect><rect class="g-soft" height="32.6" rx="1.5" width="6" x="94.4" y="171.4"></rect><rect class="g-soft" height="46.7" rx="1.5" width="6" x="104.8" y="157.3"></rect><rect class="g-soft" height="40" rx="1.5" width="6" x="115.2" y="164"></rect><rect class="g-soft" height="56.7" rx="1.5" width="6" x="125.6" y="147.3"></rect><rect class="g-soft" height="51.7" rx="1.5" width="6" x="136" y="152.3"></rect><rect class="g-soft" height="58.5" rx="1.5" width="6" x="146.4" y="145.5"></rect><rect class="g-soft" height="78" rx="1.5" width="6" x="156.8" y="126"></rect><rect class="g-soft" height="102.4" rx="1.5" width="6" x="167.2" y="101.6"></rect><rect class="g-soft" height="76.1" rx="1.5" width="6" x="177.6" y="127.9"></rect><rect class="g-soft" height="84.3" rx="1.5" width="6" x="188" y="119.7"></rect><rect class="g-soft" height="106.2" rx="1.5" width="6" x="198.4" y="97.8"></rect><rect class="g-soft" height="121.8" rx="1.5" width="6" x="208.8" y="82.2"></rect><rect class="g-soft" height="100.8" rx="1.5" width="6" x="219.2" y="103.2"></rect><rect class="g-soft" height="87.8" rx="1.5" width="6" x="229.6" y="116.2"></rect><rect class="g-soft" height="107" rx="1.5" width="6" x="240" y="97"></rect><rect class="g-soft" height="61.3" rx="1.5" width="6" x="250.4" y="142.7"></rect><rect class="g-soft" height="84.5" rx="1.5" width="6" x="260.8" y="119.5"></rect><rect class="g-soft" height="57.5" rx="1.5" width="6" x="271.2" y="146.5"></rect><rect class="g-soft" height="47.3" rx="1.5" width="6" x="281.6" y="156.7"></rect><rect class="g-soft" height="42.4" rx="1.5" width="6" x="292" y="161.6"></rect><rect class="g-soft" height="45" rx="1.5" width="6" x="302.4" y="159"></rect><rect class="g-soft" height="58.5" rx="1.5" width="6" x="312.8" y="145.5"></rect><rect class="g-soft" height="46.2" rx="1.5" width="6" x="323.2" y="157.8"></rect><rect class="g-soft" height="64.6" rx="1.5" width="6" x="333.6" y="139.4"></rect><rect class="g-soft" height="73.7" rx="1.5" width="6" x="344" y="130.3"></rect><rect class="g-soft" height="67.4" rx="1.5" width="6" x="354.4" y="136.6"></rect><rect class="g-soft" height="70.9" rx="1.5" width="6" x="364.8" y="133.1"></rect><rect class="g-soft" height="48.1" rx="1.5" width="6" x="375.2" y="155.9"></rect><rect class="g-soft" height="40.2" rx="1.5" width="6" x="385.6" y="163.8"></rect><rect class="g-soft" height="36.4" rx="1.5" width="6" x="396" y="167.6"></rect><rect class="g-soft" height="39.6" rx="1.5" width="6" x="406.4" y="164.4"></rect><rect class="g-soft" height="31.5" rx="1.5" width="6" x="416.8" y="172.5"></rect><rect class="g-soft" height="28.1" rx="1.5" width="6" x="427.2" y="175.9"></rect><rect class="g-soft" height="31.6" rx="1.5" width="6" x="437.6" y="172.4"></rect></g><path class="g-ink g-dash" d="M32 160.9 L38.9 161.4 L45.9 160.9 L52.8 159.6 L59.7 159.1 L66.7 158 L73.6 156.8 L80.5 155.2 L87.5 152.1 L94.4 149.2 L101.3 146.9 L108.3 142.4 L115.2 138.2 L122.1 132.1 L129.1 126.9 L136 121 L142.9 113.7 L149.9 107.7 L156.8 100.7 L163.7 93 L170.7 86.7 L177.6 81.7 L184.5 77.5 L191.5 73.2 L198.4 70.7 L205.3 69.9 L212.3 69.9 L219.2 71.9 L226.1 75.3 L233.1 79.7 L240 84.6 L246.9 90.7 L253.9 97.2 L260.8 104.3 L267.7 111 L274.7 117.4 L281.6 124.7 L288.5 130.1 L295.5 135 L302.4 138.1 L309.3 141.1 L316.3 141.1 L323.2 138 L330.1 133.9 L337.1 128.1 L344 121 L350.9 114.6 L357.9 109.5 L364.8 108.7 L371.7 111 L378.7 116.4 L385.6 124.8 L392.5 134 L399.5 142.3 L406.4 148.8 L413.3 154.1 L420.3 156.9 L427.2 159.3 L434.1 161.2 L441.1 161.4 L448 161.4"></path><path class="g-acc g-draw" d="M32 163.5 L38.9 163.1 L45.9 161.6 L52.8 161 L59.7 161.1 L66.7 159.9 L73.6 158.4 L80.5 156.2 L87.5 154.3 L94.4 151.5 L101.3 148.1 L108.3 143.7 L115.2 139.4 L122.1 134.2 L129.1 128.8 L136 122.9 L142.9 116.2 L149.9 108.8 L156.8 101.8 L163.7 94.9 L170.7 88.3 L177.6 82.7 L184.5 78.5 L191.5 74.7 L198.4 72.5 L205.3 72.1 L212.3 72.1 L219.2 73.9 L226.1 76.7 L233.1 80.7 L240 86.3 L246.9 92.1 L253.9 99.2 L260.8 106.6 L267.7 113.1 L274.7 119.2 L281.6 126.4 L288.5 131.9 L295.5 136.7 L302.4 140.5 L309.3 142.4 L316.3 142.6 L323.2 139.9 L330.1 136.3 L337.1 130 L344 121.9 L350.9 116 L357.9 111.4 L364.8 109.9 L371.7 112.4 L378.7 118.2 L385.6 126.8 L392.5 135.1 L399.5 143.9 L406.4 150.2 L413.3 156.1 L420.3 159.6 L427.2 161.2 L434.1 162.5 L441.1 163.6 L448 163.7" pathlength="1"></path><g class="g-callout"><path class="g-ink" d="M204 44 V70"></path><text class="g-txt g-txt-acc" x="210" y="40">Erlang C staffing</text></g></svg></div><dl class="cs-stats"><div><dt>Data</dt><dd>Live Snowflake</dd></div><div><dt>Staffing math</dt><dd>Erlang C</dd></div><div><dt>Used by</dt><dd>Workforce and vendor-operations teams</dd></div><div><dt>Now</dt><dd>Winding down. The need moved</dd></div></dl><div class="cs-body"><section><h4 aria-level="2">Context</h4><p>Support ran many queues across multiple outsourced vendors on a legacy SaaS tool, and the numbers that mattered were spread across systems that didn’t agree with each other.</p></section><section><h4 aria-level="2">What I built</h4><p>A production workforce platform that pulls those sources into one operating surface: dashboard pages covering queue health, SLA, and Erlang C staffing on live Snowflake data. <span class="whole">Micro-frontend</span> architecture, plus a typed component library published to the internal registry.</p></section><section><h4 aria-level="2">The hard part</h4><p>Numbers people trust. The upstream systems didn’t agree on names, so exact matches were rare; fuzzy matching closed nearly all of the gap. Later, a “fresher” copy of a source table turned out to drop the column one metric depended on, and a <span class="whole">drop-in</span> swap would have silently pushed that metric to 100%. A <span class="whole">column-by-column</span> parity check caught it, and it now runs before any table swap.</p></section><section><h4 aria-level="2">Outcome</h4><p>Workforce and vendor-operations teams used it. By late 2026 the need had moved, so I’m winding it down.</p></section></div><ul aria-label="Stack" class="tags"><li>React 18</li><li>TypeScript</li><li>Zustand</li><li>Snowflake</li><li>Recharts</li><li>Erlang C</li></ul></article><article data-paper="cs-chatbot" hidden><h1>Specialist Support Chatbot</h1><p class="lead">Agents said “wall of text, then abandon.” I rebuilt the answers into a format they act on, and other agents adopted the template.</p><div class="cs-art"><svg aria-hidden="true" class="glyph" data-glyph="chatbot" focusable="false" viewbox="0 0 480 240"><g class="g-wall"><rect class="g-soft" height="4.4" rx="2.2" width="128" x="36" y="26"></rect><rect class="g-soft" height="4.4" rx="2.2" width="140.9" x="36" y="37.2"></rect><rect class="g-soft" height="4.4" rx="2.2" width="133.5" x="36" y="48.4"></rect><rect class="g-soft" height="4.4" rx="2.2" width="143.4" x="36" y="59.6"></rect><rect class="g-soft" height="4.4" rx="2.2" width="144.3" x="36" y="70.8"></rect><rect class="g-soft" height="4.4" rx="2.2" width="120.8" x="36" y="82"></rect><rect class="g-soft" height="4.4" rx="2.2" width="118.6" x="36" y="93.2"></rect><rect class="g-soft" height="4.4" rx="2.2" width="153.2" x="36" y="104.4"></rect><rect class="g-soft" height="4.4" rx="2.2" width="128.9" x="36" y="115.6"></rect><rect class="g-soft" height="4.4" rx="2.2" width="127.8" x="36" y="126.8"></rect><rect class="g-soft" height="4.4" rx="2.2" width="159.8" x="36" y="138"></rect><rect class="g-soft" height="4.4" rx="2.2" width="137.8" x="36" y="149.2"></rect><rect class="g-soft" height="4.4" rx="2.2" width="153.1" x="36" y="160.4"></rect><rect class="g-soft" height="4.4" rx="2.2" width="138" x="36" y="171.6"></rect><rect class="g-soft" height="4.4" rx="2.2" width="144.8" x="36" y="182.8"></rect><rect class="g-soft" height="4.4" rx="2.2" width="70" x="36" y="194"></rect></g><path class="g-ink" d="M214 118 H262 M254 111 L262 118 L254 125"></path><g class="g-sections"><rect class="g-accf" height="8" rx="2" width="8" x="284" y="54.2"></rect><rect class="g-soft2" height="4.4" rx="2.2" width="45.1" x="300" y="56"></rect><rect class="g-accf" height="8" rx="2" width="8" x="284" y="76.2"></rect><rect class="g-soft2" height="4.4" rx="2.2" width="61.6" x="300" y="78"></rect><rect class="g-accf" height="8" rx="2" width="8" x="284" y="98.2"></rect><rect class="g-soft2" height="4.4" rx="2.2" width="69.5" x="300" y="100"></rect><rect class="g-accf" height="8" rx="2" width="8" x="284" y="120.2"></rect><rect class="g-soft2" height="4.4" rx="2.2" width="57.8" x="300" y="122"></rect><rect class="g-accf" height="8" rx="2" width="8" x="284" y="142.2"></rect><rect class="g-soft2" height="4.4" rx="2.2" width="65.2" x="300" y="144"></rect><rect class="g-accf" height="8" rx="2" width="8" x="284" y="164.2"></rect><rect class="g-soft2" height="4.4" rx="2.2" width="62.8" x="300" y="166"></rect></g><text class="g-txt" x="36" y="226">walls of text</text><text class="g-txt g-txt-acc" text-anchor="end" x="444" y="226">short answers · 6 sections</text></svg></div><dl class="cs-stats"><div><dt>Answer format</dt><dd>Six fixed sections</dd></div><div><dt>Answer length</dt><dd>Cut by design</dd></div><div><dt>Tested with</dt><dd>A live support team</dd></div><div><dt>Template</dt><dd>Reused by other agents</dd></div></dl><div class="cs-body"><section><h4 aria-level="2">Context</h4><p>A production AI agent for merchant support specialists had an adoption problem, and I took on the fix. The feedback from the floor: “wall of text, then abandon.”</p></section><section><h4 aria-level="2">What I built</h4><p>Rebuilt the prompt architecture around an enforced <span class="whole">six-section</span> answer: What This Means, Diagnostic Checklist, Action Matrix, Outreach Script, Still Stuck?, and CRM Reminder. Prose became something an agent can scan and act on.</p></section><section><h4 aria-level="2">The hard part</h4><p>Format is the feature. Agents read under time pressure, so every answer leads with what to do next and keeps the same six sections, every time.</p></section><section><h4 aria-level="2">Outcome</h4><p>The new format keeps answers to a fraction of their old length by design, and I tested it with a live support team. Other agents reuse the template.</p></section></div><ul aria-label="Stack" class="tags"><li>Enterprise AI agent platform</li><li>Prompt architecture</li><li>Adoption metrics</li></ul></article><article data-paper="cs-cost" hidden><h1><span class="whole">Cost-Per-Task</span> Model</h1><p class="lead">The org’s first model of what a unit of support work costs, <span class="whole">in-house</span> and at vendors, so automation gets judged against real money.</p><div class="cs-art"><svg aria-hidden="true" class="glyph" data-glyph="cost" focusable="false" viewbox="0 0 480 240"><g class="g-bars"><rect class="g-soft" height="40" rx="2" width="22" x="40" y="124"></rect><rect class="g-soft" height="70" rx="2" width="22" x="68" y="94"></rect><rect class="g-soft" height="56" rx="2" width="22" x="96" y="108"></rect><rect class="g-soft" height="88" rx="2" width="22" x="124" y="76"></rect></g><path class="g-ink" d="M170 120 H196"></path><circle class="g-ink" cx="183" cy="110" r="2"></circle><circle class="g-ink" cx="183" cy="130" r="2"></circle><g class="g-sections"><rect class="g-soft2" height="14" rx="3" width="14" x="220" y="76"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="242" y="76"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="264" y="76"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="286" y="76"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="220" y="98"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="242" y="98"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="264" y="98"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="286" y="98"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="220" y="120"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="242" y="120"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="264" y="120"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="286" y="120"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="220" y="142"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="242" y="142"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="264" y="142"></rect><rect class="g-soft2" height="14" rx="3" width="14" x="286" y="142"></rect></g><path class="g-ink" d="M330 112 H354 M330 128 H354"></path><circle class="g-ring" cx="404" cy="120" r="26"></circle><rect class="g-accf" height="40" rx="9" width="40" x="384" y="100"></rect><text class="g-txt" text-anchor="end" x="444" y="40">weekly · reconciled</text><text class="g-txt" x="40" y="226">cost</text><text class="g-txt" x="220" y="226">tasks</text><text class="g-txt g-txt-acc" text-anchor="end" x="444" y="226">per task</text></svg></div><dl class="cs-stats"><div><dt>Validated with</dt><dd>The senior director</dd></div><div><dt>Now</dt><dd>Handed to the finance team</dd></div><div><dt>Gate</dt><dd>Reconciled before publish</dd></div><div><dt>Privacy</dt><dd>Small groups suppressed</dd></div></dl><div class="cs-body"><section><h4 aria-level="2">Context</h4><p>Every conversation about automating support, or moving it to a vendor, ran into the same gap: no one could say what a unit of support work actually cost.</p></section><section><h4 aria-level="2">What I built</h4><p>The org’s first <span class="whole">cost-per-task</span> model on live warehouse data: cost per touch and per completed task, <span class="whole">in-house</span> and vendor, with a lineage tab that shows the exact query and a worked example. After walking the senior director through it, I turned the spreadsheet into a durable dashboard with a weekly refresh.</p></section><section><h4 aria-level="2">The hard part</h4><p>The inputs are compensation data. The dashboard never queries the warehouse; only <span class="whole">pre-aggregated</span> figures with small groups suppressed ever leave it, and each weekly refresh had to pass a reconciliation check before it was published.</p></section><section><h4 aria-level="2">Outcome</h4><p>It gave the org its first defensible number for what support work cost, walked through with the senior director, in a dashboard with a weekly refresh instead of a <span class="whole">one-off</span> spreadsheet. Then its owner asked if the cost side was static. It was, and <a href="#three-numbers">I rebuilt it</a>. It was signed off, used as the interim forecasting model, then handed to the finance team.</p></section></div><ul aria-label="Stack" class="tags"><li>Snowflake</li><li>SQL</li><li>Python</li><li>Apps Script</li><li>Static dashboard</li></ul></article>
+    <article data-paper="about" hidden>
+      <h1>How I build with AI.</h1>
+      <p class="lead">I was an ER scribe, an EMT, and a crisis team lead before I started building production software. I’ve been on the other end of a tool that slows you down.</p>
+      <figure><img src="assets/claude-code-card.webp" alt="Card, cap, plush and stickers from Anthropic’s Claude Code team" loading="lazy"><figcaption>A <span class="whole">thank-you</span> from the Claude Code team at Anthropic. Phoenix, 2026.</figcaption></figure>
+      <h2>My part in the work</h2>
+      <p>At DoorDash, I write and review production code. In 2026 I merged 360 pull requests across 16 repositories, most of them built with AI coding agents, and reviewed 379 from 37 people. I also train teams and stick around through rollout.</p>
+      <p>With coding agents, I define the work, set the boundaries, and decide what passes. Here’s what that looks like on three projects you can inspect.</p>
+      <h2>Build the eyes first</h2>
+      <p>Before the first room of <a href="#ship">Starship Explorer</a>, I had the agents build cameras for tests. I could ask for the exact same shot after each change, compare it with what came before, and read the frame times. Each new room had to look right and fit the budget.</p>
+      <h2>Let the real data disagree</h2>
+      <p>On my <a href="#ai-copilot-rollout">support copilot</a>, a small test fixture said retrieval worked. The real playbook revealed four problems. One rule favored rare words, even though the most valuable terms in a support guide are often the most common.</p>
+      <h2>Leave the misses on the record</h2>
+      <p>My <a href="#experiments">field guide evaluation</a> publishes the questions, scoring rules, and examples of bad answers. A test set that helped me fix something no longer counts as an unseen test.</p>
+      <h2>The tools behind it</h2>
+      <p>I work with TypeScript, React, Node, Go, Fastify, Snowflake, Claude Code, and Codex. The way I carry decisions, tests and lessons from one coding session to the next is open in <a href="https://github.com/desertcache/agent-os" target="_blank" rel="noopener noreferrer"><span class="whole">agent-os</span></a>. By December I had about twenty sessions going, so I built <a href="#keeping-track">one more that only keeps track of the others</a>.</p>
+      <p class="linkrow"><a href="#ask">Ask about my background</a><span class="dot"> · </span><a href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé</a></p>
+    </article>
+    <article data-paper="experiments" hidden>
+      <h1>Open projects.</h1>
+      <p class="lead">A few experiments you can pick apart, right down to the mistakes.</p>
+      <h2>Field guide evals</h2>
+      <p>I had Claude build a small eval harness around a <span class="whole">made-up</span> trail guide: 100 labeled questions and five automatic checks. Two versions answered the same 40 fresh questions. The second passed 26. You can read what happened to the other 14.</p>
+      <figure class="scores"><div>First version <b>15 / 40</b></div><meter value="15" max="40"></meter><div>Second version <b>26 / 40</b></div><meter value="26" max="40"></meter><figcaption>Questions that passed all five checks on the second <span class="whole">held-out</span> set.</figcaption></figure>
+      <p class="linkrow"><a href="https://github.com/desertcache/field-guide-evals/blob/main/GALLERY.md" target="_blank" rel="noopener noreferrer">Open the failure gallery</a><span class="dot"> · </span><a href="https://github.com/desertcache/field-guide-evals" target="_blank" rel="noopener noreferrer">Read the tests</a></p>
+      <h2>Training wheels</h2>
+      <p>What should an AI coding agent be allowed to do during somebody’s first pull request? This Claude Code plugin walks a beginner through the steps and limits the commands the agent can run.</p>
+      <p><a href="https://github.com/desertcache/training-wheels#a-short-demo" target="_blank" rel="noopener noreferrer">See the demo and source</a></p>
+      <h2>The painted skyline</h2>
+      <p>The mountain on the first screen is a painting, pinned to real elevation data, so it can fold into a ring while every stroke stays on its rock. The five earlier paintings took more than 100,000 strokes each.</p>
+      <p class="linkrow"><a href="#painted-skyline">See how it was made</a><span class="dot"> · </span><a href="#home" data-open-sky="yes">Change the light</a></p>
+      <h2>Hill Money Watch</h2>
+      <p>A series following public financial disclosures. The publishing script checks every draft against a fixed set of rules before it can go out.</p>
+      <p><a href="https://desertcache.github.io/portfolio/blog/index.html" target="_blank" rel="noopener noreferrer">Browse the public archive</a></p>
+      <h2>Inside the demos</h2>
+      <p>For <a href="#invention">The Last Invention</a>, I gave Claude a <span class="whole">one-paragraph</span> prompt. It wrote the talk, designed all 25 slides and programmed the particle scenes and the music in a single Claude Code session. For <a href="#ship">Starship Explorer</a>, I took a different approach, directing a team of agents with shared design rules and visual tests.</p>
+      <p><a href="#starship-agent-fleet">Directing a team of coding agents</a><br><a href="#answer-finder">Testing a 4 MB matching model</a><br><a href="https://github.com/desertcache/portfolio/tree/main/scripts/last-invention" target="_blank" rel="noopener noreferrer">The Last Invention, from a single prompt</a></p>
+      <h2>This desert</h2>
+      <p>I wanted a visitor to be able to walk from my workday into the things I build after hours. I chose Camelback as the starting point and directed the visual style, drawing on the mountain paintings already on my site.</p><p>Codex built the first version of the journey, the case studies and the first score. Claude remade the light as one body of particles that runs through every chapter, on the engine from The Last Invention, turned the journey into one winter day, and wrote the music that plays now. Then it painted the scenes in code, one stroke at a time, on simulated paper. When the mountain folds in the opening, it is <a href="#painted-skyline">the painting that folds</a>.</p>
+      <p>The spaceship’s desert is the one in my own game. The portrait is an AI illustration based on my own photo. The trail is imaginary. The elevation data underneath it comes from the USGS.</p>
+      <p>The last mountain is Snowbowl, above Flagstaff, painted from a video I took on the chairlift. The runs and the lifts are where they really are. They come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, the terrain and the woods from USGS elevation data and photographs. The street in Mexico City is from a video I took there.</p>
+      <p>The sun on the first screen is a button. Press it and the day moves on.</p>
+      <p><a href="#home" data-open-sky="yes">Go back to Camelback</a></p>
+    </article>
+    <footer><a href="#work">Selected work <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a href="#contact">Get in touch <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a></footer>
+  </div>
+</section>
+<section class="scene theater" id="theater" hidden data-title="Play">
+  <div class="showbar"><button class="quiet" data-act="close"><svg aria-hidden="true" class="icon left" viewBox="0 0 24 24"><path d="M20 12H4m6.5-6.5L4 12l6.5 6.5"/></svg> Back</button><strong id="showname"></strong><div class="showtools"><button data-act="keys" class="quiet" hidden>Controls</button><button data-act="full" aria-label="Toggle fullscreen"><svg aria-hidden="true" class="icon full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></div>
+  <div id="screen"></div>
+</section>
+</main>
+<canvas id="motif" aria-hidden="true"></canvas>
+<div id="journey" hidden><a class="quiet" href="#map"><svg aria-hidden="true" class="icon map" viewBox="0 0 24 24"><path d="M2 5.5 8.5 3 15.5 5.5 22 3v15.5L15.5 21l-7-2.5L2 21zM8.5 3v15.5m7-13V21"/></svg> Trail map</a><a class="quiet" id="onward" href="#shelter"><span>Next stop</span><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a></div>
+<button class="closeScene" data-act="close" aria-label="Back to previous view" hidden><svg aria-hidden="true" class="icon x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<canvas id="crossing" aria-hidden="true"></canvas>
+<dialog id="tour" aria-label="Five views from Starship Explorer">
+  <div class="dialogtitle"><span>Starship Explorer</span><button data-act="dismiss" aria-label="Close tour"><svg aria-hidden="true" class="icon x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="pan"><img alt="" id="snapshot"></div>
+  <div class="changing"><button data-act="before" aria-label="Previous view"><svg aria-hidden="true" class="icon left" viewBox="0 0 24 24"><path d="M20 12H4m6.5-6.5L4 12l6.5 6.5"/></svg></button><div aria-live="polite"><small id="number"></small><h2 id="shotName"></h2></div><button data-act="after" aria-label="Next view"><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></button></div>
+  <p id="shotLine"></p>
+</dialog>
+<dialog id="keys" aria-label="Starship controls">
+  <div class="dialogtitle"><h2>At the helm</h2><button data-act="dismiss" aria-label="Dismiss controls"><svg aria-hidden="true" class="icon x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <p>Click inside the ship to look around. Press Esc to release the mouse.</p>
+  <dl><dt>W A S D</dt><dd>Walk</dd><dt>E</dt><dd>Open a door or take the left seat on the bridge</dd><dt>W / S</dt><dd>Change speed in flight</dd><dt>V</dt><dd>Switch to the exterior view</dd><dt>F</dt><dd>Approach the destination</dd><dt>L</dt><dd>Land once the ship is in position</dd></dl>
+</dialog>
+<dialog id="sky" aria-label="Light over Camelback">
+  <div class="dialogtitle"><h2>Light over Camelback</h2><button data-act="dismiss" aria-label="Close sky picker"><svg aria-hidden="true" class="icon x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="skies">
+    <button data-hour="morning"><img loading="lazy" src="assets/journey/day/light-morning.webp" alt="">First light</button>
+    <button data-hour="golden"><img loading="lazy" src="assets/journey/day/light-golden.webp" alt="">Golden hour</button>
+    <button data-hour="dusk"><img loading="lazy" src="assets/journey/day/light-dusk.webp" alt="">Last light</button>
+    <button data-hour="night"><img loading="lazy" src="assets/journey/day/light-night.webp" alt="">After dark</button>
+    <button data-hour="monsoon"><img loading="lazy" src="assets/journey/day/light-monsoon.webp" alt="">Monsoon</button>
+  </div>
+  <div class="skyfoot"><button data-act="finish" id="finish" aria-pressed="false"><svg aria-hidden="true" class="icon mountain" viewBox="0 0 24 24"><path d="M1 19 8.5 5l4 7L16 8l7 11ZM6.4 9l2.3 1.6L11 9.5"/></svg> <span>Show painting</span></button><button class="quiet" data-hour="auto">Follow Phoenix time</button><time class="clock"></time></div>
+</dialog>
+<dialog id="menu" aria-label="Navigation"><div class="dialogtitle"><strong>Samuel Bates</strong><button data-act="dismiss" aria-label="Close menu"><svg aria-hidden="true" class="icon x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<nav><a href="#map">Trail map <svg aria-hidden="true" class="icon compass" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM16.5 7.5l-2.8 6.2-6.2 2.8 2.8-6.2Z"/></svg></a><a href="#work">Work <svg aria-hidden="true" class="icon case" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 4 18 0M12 12v3"/></svg></a><a href="#lab">Lab <svg aria-hidden="true" class="icon lab" viewBox="0 0 24 24"><path d="M9 2h6m-5 0v8L3.6 19Q3 21 5 21h14q2 0 1.4-2L14 10V2M7 14h10"/></svg></a><a href="#story">About <svg aria-hidden="true" class="icon person" viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 1 1 9 0 4.5 4.5 0 1 1-9 0ZM4 21a8 6 0 0 1 16 0"/></svg></a><a href="#ask">Ask about Sam <svg aria-hidden="true" class="icon stars" viewBox="0 0 24 24"><path d="M10 2C9 10 8.5 11 2 12c6.5 1 7 2 8 10 1-8 2-9 8-10-6-1-7-2-8-10ZM19 2v6M16 5h6"/></svg></a><a href="#contact">Contact <svg aria-hidden="true" class="icon mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a><a href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></dialog>
+<div id="transport" role="group" aria-label="Tour playback" hidden>
+  <button id="film-toggle" aria-label="Pause tour"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z"/></svg><svg class="icon pause" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.6" d="M7 5v14m10-14v14"/></svg></button>
+  <input id="position" type="range" min="0" max="112" step=".01" value="0" aria-label="Tour position">
+  <span id="remaining">1:52</span>
+  <button id="film-close" aria-label="Stop tour"><svg aria-hidden="true" class="icon x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</div>
+<div role="status" id="notice"></div>
+<div role="status" id="herald" class="herald"></div>
+<noscript>This interactive tour uses JavaScript. <a href="Samuel_Bates_CV.pdf">Read Samuel’s résumé</a> or <a href="mailto:batessambates@gmail.com">send an email</a>.</noscript>
+</body></html>

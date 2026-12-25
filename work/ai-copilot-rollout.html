@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Putting an AI copilot into a live support operation · Samuel Bates</title>
+  <meta name="description" content="How I took an AI support workspace from prototype to a production platform that an outsourced support team now works live cases in: architecture, measurement, rollout, and what I would tell the next team.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://desertcache.github.io/portfolio/work/ai-copilot-rollout.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Samuel Bates">
+  <meta property="og:title" content="Putting an AI copilot into a live support operation · Samuel Bates">
+  <meta property="og:description" content="How I took an AI support workspace from prototype to a production platform that an outsourced support team now works live cases in: architecture, measurement, rollout, and what I would tell the next team.">
+  <meta property="og:url" content="https://desertcache.github.io/portfolio/work/ai-copilot-rollout.html">
+  <meta property="og:image" content="https://desertcache.github.io/portfolio/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A painted sunrise over Camelback Mountain in Phoenix. Hey, I’m Sam. I build AI at DoorDash. And the occasional spaceship.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3ebe6">
+
+  <script>
+    // Same as every page: pick the theme before first paint and flag that JS is on.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      setTimeout(function () { if (!root.classList.contains('js-ready')) root.classList.remove('js'); }, 4000);
+      try {
+        var t = localStorage.getItem('sb-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        root.setAttribute('data-theme', t);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#150f24' : '#f3ebe6');
+      } catch (e) { /* storage blocked: CSS falls back to the system theme */ }
+    })();
+  </script>
+
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+  <link rel="stylesheet" href="../css/site.css?v=2026-11-14c">
+  <link rel="stylesheet" href="../blog/blog.css?v=2026-09-26">
+  <link rel="stylesheet" href="copilot-architecture.css?v=2026-10-08">
+  <script type="module" src="../js/blog.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="Samuel Bates, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M6.2 17.8C5.2 11.6 9.4 6.1 15.6 5.6 21.9 5.1 27.2 9.2 26.8 15.2 26.4 20.4 23.6 22.1 20.1 24.6 16.2 27.4 7.3 25.1 6.2 17.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M11.4 15.9C11.1 12.2 13.9 9.6 17.4 9.5 21 9.4 23.1 11.9 22.6 15 22.1 18.2 19.8 19.2 17.2 20.1 14.2 21.1 11.7 19.2 11.4 15.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="17.6" cy="14.7" r="2.6" class="brand-dot"/>
+        </svg>
+        <span class="brand-name">Samuel Bates</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="../index.html#work" aria-current="true">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#lab">Lab</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-sm nav-cv" href="../Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn btn-solid btn-sm" href="mailto:batessambates@gmail.com">Get in touch</a>
+      </div>
+    </div>
+    <div class="nav-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <article class="post research">
+      <header class="post-head">
+        <a class="eyebrow post-back" href="../index.html#work"><span class="eyebrow-num">Work sample</span>Production AI</a>
+        <h1 class="post-title">Putting an AI copilot into a live support operation</h1>
+        <p class="post-lede">I took an AI support workspace from a prototype to a production platform that an outsourced support team now works live cases in. This is how it is built, how I measured it, how it rolled out, what broke along the way, and what I would change at ten times the load.</p>
+        <p class="post-meta"><time datetime="2026-09-26">September 2026</time><span>Updated December 2026</span><span>Samuel Bates, AI Solutions Manager</span><span id="read-time" hidden></span></p>
+      </header>
+
+      <div class="post-body">
+        <h2>The problem</h2>
+        <p>Support agents who handle point-of-sale integration cases diagnose problems across many internal systems: store status, menu sync jobs, integration health, account history and past cases. The knowledge of what to do next lived in a long troubleshooting playbook, and agents are audited against that playbook. The goal was one workspace that gathers the context for a case and a copilot that answers from the same playbook the agent is graded on.</p>
+
+        <h2>How it is built</h2>
+        <figure class="arch" aria-labelledby="arch-cap">
+          <div class="arch-tier">
+            <p class="arch-where">In the browser</p>
+            <div class="arch-box">
+              <p class="arch-name">Support workspace<span>React + TypeScript</span></p>
+              <ul class="arch-parts"><li>Case context</li><li>Copilot</li></ul>
+            </div>
+          </div>
+          <p class="arch-link" aria-hidden="true">model calls go through the backend</p>
+          <div class="arch-tier">
+            <p class="arch-where">On the server</p>
+            <div class="arch-box">
+              <p class="arch-name">Backend-for-frontend<span>Node</span></p>
+              <p class="arch-what">One service between the workspace and everything it needs.</p>
+            </div>
+          </div>
+          <p class="arch-link" aria-hidden="true">model calls and case data</p>
+          <div class="arch-tier arch-tier-3">
+            <div class="arch-box">
+              <p class="arch-name">Company AI gateway</p>
+              <p class="arch-what">Keys, logging and model changes in one place, with a frontier model behind it.</p>
+            </div>
+            <div class="arch-box">
+              <p class="arch-name">Store and integration data</p>
+              <p class="arch-what">Store status, menu sync jobs, integration health.</p>
+            </div>
+            <div class="arch-box">
+              <p class="arch-name">Account and case history</p>
+              <p class="arch-what">Account history and past cases.</p>
+            </div>
+          </div>
+          <figcaption id="arch-cap"><span class="fig">Fig. 1</span>How the pieces fit. The browser never calls the model directly: model calls go through the backend. The copilot's keyword retrieval over the support playbook returns each section with its source.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>A browser app and a backend-for-frontend.</strong> The workspace is a React and TypeScript app. A small Node service sits between it and everything else: the company's AI gateway and the internal data services.</li>
+          <li><strong>Keyword retrieval over the support playbook.</strong> Each question is matched against the playbook, and retrieval returns the matching sections with their provenance.</li>
+          <li><strong>Provenance comes from retrieval, not from the model.</strong> Every grounded answer cites the playbook sections that retrieval returned, so the model never gets to invent a citation.</li>
+          <li><strong>The model runs through the company gateway.</strong> One place for keys, logging and model changes. Before switching models I prove the route with a few matched requests through the real gateway: a control, the new setting, and one that should fail.</li>
+        </ul>
+
+        <h2>How I measured it</h2>
+        <ul>
+          <li><strong>Measure retrieval on the real corpus, never a fixture.</strong> Running it against the actual playbook surfaced four defects a test fixture had hidden, including a rare-term scoring rule that is backwards for a support corpus (the valuable terms are frequent precisely because they matter) and a size cutoff tuned for a large document that pruned everything in a small one.</li>
+          <li><strong>Displacement as the regression metric.</strong> I tuned the next retrieval change against it: the change had to rescue questions that used to return nothing without pushing the right answer down for the questions that already worked.</li>
+          <li><strong>Usage against the pre-pilot baseline.</strong> Activity per active day and the number of people with access both grew well past it.</li>
+        </ul>
+
+        <h2>Rolling it out to an outsourced team</h2>
+        <p>The first outsourced support team to work inside the tool could not get in, and every failure looked like the same generic error. I proved access one layer at a time: identity, device and network trust, application permissions, and finally an internal call that was blocked and rendered as a network error. Each layer got its own check so the next cohort would not repeat the hunt.</p>
+        <p>Training came from one content module that generates the slide deck, the guides and the reference docs, plus a verifier that checks every generated copy. One rule came out of it: a fix is done only when every copy has been fetched back from where people actually read it and checked. I built the measurement that scored the pilot. When the team took over a queue's full web volume, I handed operations to the in-house team.</p>
+        <p>I took that team live, the second outsourced support team I have stood up. The first carried a partner API migration.</p>
+
+        <h2>What broke, and the fix</h2>
+        <table class="fix-table">
+          <thead><tr><th>What we saw</th><th>Cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td data-label="What we saw">The copilot vanished after a refactor</td><td data-label="Cause">Its panel's wiring went out with an export that looked unused</td><td data-label="Fix">Mounted it again and added a test</td></tr>
+            <tr><td data-label="What we saw">The outsourced team saw a "network error"</td><td data-label="Cause">An internal call was blocked, and the app rendered the block as a network failure</td><td data-label="Fix">Traced it layer by layer; the real error now shows</td></tr>
+            <tr><td data-label="What we saw">An AI code reviewer cited a test file that doesn't exist</td><td data-label="Cause">Two AI reviewers invented the same fixture</td><td data-label="Fix">Checked all 21 review threads against the code: 20 were real, 1 was invented</td></tr>
+            <tr><td data-label="What we saw">Long answers relayed from another team's agent died at exactly 60 seconds</td><td data-label="Cause">Three separate one-minute limits in three layers, found months apart. My tests missed the first because they faked the library it lived in</td><td data-label="Fix">I fixed two, and another engineer raised the third. The last check was a long question through the real front door</td></tr>
+            <tr><td data-label="What we saw">The copilot leaned on playbook pages that had nothing to do with the case</td><td data-label="Cause">Text generated automatically on every case was drowning out the real question</td><td data-label="Fix">Left that text out of the search, then replayed real cases. Far fewer searches came back empty</td></tr>
+            <tr><td data-label="What we saw">A sync I'd written was about to delete a teammate's files</td><td data-label="Cause">It treated the whole folder as its own</td><td data-label="Fix">A practice run caught it before it ever ran for real. The sync now skips files made by hand</td></tr>
+          </tbody>
+        </table>
+
+        <h2>What I would change at ten times the load</h2>
+        <ul>
+          <li><strong>Move prompt assembly to the server.</strong> Today the browser builds the prompt and the backend passes it on. At scale the prompts belong on the server, versioned, with an eval harness: held-out questions scored before any change ships.</li>
+          <li><strong>Trace before you store.</strong> Tag every request with a trace ID and its metadata at the gateway, which already keeps the requests and responses, before building any new store for them.</li>
+          <li><strong>Degrade on purpose.</strong> Per-tenant quotas, a retrieval cache, and a ladder for bad days: a grounded answer, then an ungrounded one with a warning, then playbook search alone.</li>
+        </ul>
+
+        <h2>What I would tell the next team</h2>
+        <ul>
+          <li><strong>"The mutation exists" is not "the agent can do it."</strong> Before promising what a copilot can resolve, list the writes it can actually reach from the UI.</li>
+          <li><strong>Two agreeing documents are one source.</strong> When the runbook and the official guide agree, load the live page before trusting either.</li>
+          <li><strong>Make retrieval return its sources.</strong> Retrieval that returns the sections it used is what made honest measurement and honest citations possible.</li>
+        </ul>
+
+        <h2>Since then (December 2026)</h2>
+        <p>The step-by-step case view is now every agent's default. The outsourced team took over a queue's full web volume, and operations moved to the in-house team.</p>
+        <p><strong>It looks things up itself.</strong> The copilot can call read-only tools against live data. It's capped on rounds, calls and time, with time held back to write the answer. The tools run with the access the person asking already has, so nobody sees more through the copilot than they could on their own.</p>
+        <p><strong>Its permission check ran quietly first.</strong> For more than three weeks the backend only logged who it would have turned away, on real traffic. In the last week that was nobody. Then I turned it on. If the permission service is down, the copilot stays shut.</p>
+        <p><strong>What's still open.</strong> There's no standing test set and no backup model yet, and I still release and deploy it myself.</p>
+      </div>
+
+      <nav class="cs-nav edition-nav" aria-label="More work">
+        <a href="../index.html#work"><span class="cs-nav-k">Work</span><span class="cs-nav-t">All selected work</span></a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p class="footer-copy">© 2026 Samuel Bates. Built in Phoenix with HTML, CSS, and a little JavaScript. No framework.</p>
+    </div>
+  </footer>
+</body>
+</html>

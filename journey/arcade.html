@@ -1,0 +1,182 @@
+<!doctype html><html lang="en" data-theme="dark"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The Arcade · Samuel Bates</title><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/play.css">
+    <style>body{background:#110f1f}main.play{padding-top:14px}.play>.wrap{width:min(98%,1100px)} .cabinet-stage{margin-top:0}</style><main class="play" id="main">
+<div class="wrap">
+
+<div class="cabinet-stage" id="arcade-stage">
+<div class="room arcade-cabinet" id="arcade-section">
+<div class="cabinet-grid"></div>
+<div class="room-bar cabinet-bar">
+<span>Cabinet · 12 titles</span>
+<span class="cab-right">
+<button class="cab-toggle" id="btn-fill" type="button">FILL SCREEN</button>
+<button class="cab-toggle" id="btn-crt" type="button">CRT · ON</button>
+<button class="cab-toggle" id="btn-mute" type="button">SOUND · ON</button>
+<span class="live">Canvas · 60fps</span>
+</span>
+</div>
+<div class="screen">
+<canvas height="500" id="gameCanvas" width="800"></canvas>
+<div class="crt-overlay"></div>
+<div class="crt-vignette"></div>
+</div>
+<div id="arcade-menu">
+<h2>Select a game</h2>
+<p class="menu-sub">Tap a game, or press its number · amber = an AI you watch or play against</p>
+<div class="menu-buttons">
+<div class="tile">
+<button class="arcade-btn tile-main" data-icon="PACMAN" id="btn-pacman" type="button">
+<span class="tile-icon"></span>
+<span class="num">01</span>
+<span class="title">Pac-Man</span>
+<span class="tile-tag">The original ghost AI</span>
+<span class="hi" data-game="PACMAN">PB · –</span>
+</button>
+<button class="arcade-btn tile-ai" id="btn-pacmanai" title="Pac-Man, played by an AI that shows its reasoning" type="button">Watch the AI <span aria-hidden="true">→</span></button>
+</div>
+<div class="tile">
+<button class="arcade-btn tile-main" data-icon="SNAKE" id="btn-snake" type="button">
+<span class="tile-icon"></span>
+<span class="num">02</span>
+<span class="title">Neon Snake</span>
+<span class="tile-tag">A grid and a clock</span>
+<span class="hi" data-game="SNAKE">PB · –</span>
+</button>
+</div>
+<div class="tile">
+<button class="arcade-btn tile-main" data-icon="FLAPPY" id="btn-flappy" type="button">
+<span class="tile-icon"></span>
+<span class="num">03</span>
+<span class="title">Flappy UFO</span>
+<span class="tile-tag">Gravity and one button</span>
+<span class="hi" data-game="FLAPPY">PB · –</span>
+</button>
+</div>
+<div class="tile">
+<button class="arcade-btn tile-main" data-icon="BREAKOUT" id="btn-breakout" type="button">
+<span class="tile-icon"></span>
+<span class="num">04</span>
+<span class="title">Breakout</span>
+<span class="tile-tag">Aim with the paddle</span>
+<span class="hi" data-game="BREAKOUT">PB · –</span>
+</button>
+</div>
+<div class="tile">
+<button class="arcade-btn tile-main" data-icon="ASTEROIDS" id="btn-asteroids" type="button">
+<span class="tile-icon"></span>
+<span class="num">05</span>
+<span class="title">Asteroids</span>
+<span class="tile-tag">A wraparound sky</span>
+<span class="hi" data-game="ASTEROIDS">PB · –</span>
+</button>
+</div>
+<div class="tile">
+<button class="arcade-btn tile-main ai" data-icon="FOUR" id="btn-four" title="Play an AI that shows its thinking" type="button">
+<span class="tile-icon"></span>
+<span class="num">06</span>
+<span class="title">Four in a Row</span>
+<span class="tile-tag">Play an AI, see its search</span>
+<span class="hi" data-game="FOUR">PB · –</span>
+</button>
+</div>
+<div class="tile">
+<button class="arcade-btn tile-main ai" data-icon="EVOLVE" id="btn-evolve" title="Watch a flock of UFOs learn to fly" type="button">
+<span class="tile-icon"></span>
+<span class="num">07</span>
+<span class="title">UFO Evolution</span>
+<span class="tile-tag">Watch a flock learn to fly</span>
+<span class="hi" data-game="EVOLVE">PB · –</span>
+</button>
+</div>
+<div class="tile">
+<button class="arcade-btn tile-main" data-icon="CROSSING" id="btn-crossing" title="Roadrunner Crossing" type="button">
+<span class="tile-icon"></span>
+<span class="num">08</span>
+<span class="title">Roadrunner</span>
+<span class="tile-tag">Lanes on a loop</span>
+<span class="hi" data-game="CROSSING">PB · –</span>
+</button>
+</div>
+<div class="tile">
+<button class="arcade-btn tile-main" data-icon="SWARM" id="btn-swarm" type="button">
+<span class="tile-icon"></span>
+<span class="num">09</span>
+<span class="title">Swarm</span>
+<span class="tile-tag">Choreography, then chaos</span>
+<span class="hi" data-game="SWARM">PB · –</span>
+</button>
+</div>
+<div class="tile">
+<button class="arcade-btn tile-main" data-icon="QUADRA" id="btn-quadra" type="button">
+<span class="tile-icon"></span>
+<span class="num">10</span>
+<span class="title">QUADRA</span>
+<span class="tile-tag">Modern rules, its own name</span>
+<span class="hi" data-game="QUADRA">PB · –</span>
+</button>
+</div>
+<div class="tile">
+<button class="arcade-btn tile-main" data-icon="PINBALL" id="btn-pinball" title="Dust Devil Pinball" type="button">
+<span class="tile-icon"></span>
+<span class="num">11</span>
+<span class="title">Pinball</span>
+<span class="tile-tag">Tiny steps, honest walls</span>
+<span class="hi" data-game="PINBALL">PB · –</span>
+</button>
+</div>
+<div class="tile">
+<button class="arcade-btn tile-main" data-icon="MESA" id="btn-mesa" title="Mesa Lander" type="button">
+<span class="tile-icon"></span>
+<span class="num">12</span>
+<span class="title">Mesa Lander</span>
+<span class="tile-tag">Point first, then push</span>
+<span class="hi" data-game="MESA">PB · –</span>
+</button>
+<button class="arcade-btn tile-ai" id="btn-mesaai" title="Watch a lander learn to land, from scratch" type="button">Watch it learn <span aria-hidden="true">→</span></button>
+</div>
+</div>
+</div>
+<div id="game-over-screen">
+<h2>Game over.</h2>
+<p id="final-score">Score: 0</p>
+<div class="gameover-buttons">
+<button class="game-btn" id="btn-restart">Play again</button>
+<button class="game-btn" id="btn-menu">Main menu</button>
+</div>
+</div>
+<div id="hud-score">Score · <span id="current-score">0</span></div>
+</div>
+<nav aria-label="Games" class="room game-deck" id="game-deck">
+<button class="deck-side deck-prev" id="deck-prev" type="button">
+<span aria-hidden="true" class="deck-arrow">‹</span>
+<span class="deck-side-text"><small>Previous</small><span id="deck-prev-name">–</span></span>
+</button>
+<div aria-live="polite" class="deck-now">
+<span aria-hidden="true" class="deck-now-icon" id="deck-now-icon"></span>
+<span class="deck-now-text">
+<span class="deck-now-meta" id="deck-now-meta">12 games</span>
+<span class="deck-now-name" id="deck-now-name">Pick a game</span>
+</span>
+</div>
+<button class="deck-side deck-next" id="deck-next" type="button">
+<span class="deck-side-text"><small>Next</small><span id="deck-next-name">–</span></span>
+<span aria-hidden="true" class="deck-arrow">›</span>
+</button>
+<div class="deck-actions">
+<button class="deck-btn deck-btn-ai" hidden="" id="deck-mode" type="button">Watch the AI</button>
+<button class="deck-btn" hidden="" id="deck-menu" type="button">All games</button>
+</div>
+<p class="deck-keys"><kbd>[</kbd> <kbd>]</kbd> switch games</p>
+</nav>
+</div>
+<section aria-labelledby="how-title" class="play-notes how" id="how">
+<p class="label">How it works<span class="how-name" id="how-name">The cabinet</span></p>
+<div>
+<h2 class="how-title" id="how-title">One small engine, twelve games</h2>
+<p id="how-body"></p>
+<dl class="how-rows" id="how-rows"></dl>
+<p class="how-foot">Personal bests stay on this device.</p>
+</div>
+</section>
+</div>
+</main><script src="cabinet.js"></script></html>

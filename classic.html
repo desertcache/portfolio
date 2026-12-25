@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Samuel Bates · AI Solutions Manager</title>
+  <meta name="description" content="Samuel Bates, AI Solutions Manager at DoorDash. I build production AI for operations teams, hand it to the teams who run it, and teach organizations to adopt it. Former EMT.">
+  <link rel="canonical" href="https://desertcache.github.io/portfolio/classic.html">
+  <meta name="theme-color" content="#f3ebe6">
+
+  <!-- Link previews (LinkedIn, Slack, iMessage). og:image must be an absolute URL. -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Samuel Bates">
+  <meta property="og:title" content="Samuel Bates · AI Solutions Manager">
+  <meta property="og:description" content="I build production AI for operations teams, hand it to the teams who run it, and teach organizations to adopt it.">
+  <meta property="og:url" content="https://desertcache.github.io/portfolio/classic.html">
+  <meta property="og:image" content="https://desertcache.github.io/portfolio/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A painted sunrise over Camelback Mountain in Phoenix. Hey, I’m Sam. I build AI at DoorDash. And the occasional spaceship.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script>
+    // Runs before first paint: pick the theme (saved choice, else system) so
+    // the page never flashes the wrong colours, and flag that JS is on so CSS
+    // only hides reveal-on-scroll content when something will reveal it.
+    // `sb-theme` is shared with every other page on the site.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      // Safety net: if js/main.js never arrives, un-hide the reveal-on-scroll content.
+      setTimeout(function () { if (!root.classList.contains('js-ready')) root.classList.remove('js'); }, 4000);
+      try {
+        var t = localStorage.getItem('sb-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        root.setAttribute('data-theme', t);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#150f24' : '#f3ebe6');
+      } catch (e) { /* storage blocked: CSS falls back to the system theme */ }
+      // The hero's painting keeps Phoenix time (UTC-7 all year). The theme picks the paper and the
+      // clock picks the hour, here, before first paint, so CSS fetches the one right picture and
+      // nothing flashes. js/hours.js has the same rule; tests/hours.test.mjs holds the two together.
+      try {
+        var p = new Date(Date.now() - 7 * 36e5), h = p.getUTCHours(), mo = p.getUTCMonth() + 1, d = p.getUTCDate();
+        var day = h >= 3 && h < 13 ? 'morning' : 'golden';
+        var dusk = h >= 22 || h < 5 ? 'night' : h >= 15 && ((mo === 6 && d >= 15) || mo === 7 || mo === 8 || mo === 9) ? 'monsoon' : 'dusk';
+        var asked = /[?&]hour=(morning|golden|dusk|night|monsoon)(?:&|$)/.exec(location.search);
+        if (asked) { if (asked[1] === 'morning' || asked[1] === 'golden') day = asked[1]; else dusk = asked[1]; }
+        root.setAttribute('data-day', day);
+        root.setAttribute('data-dusk', dusk);
+        // start the download now; the stylesheet asks for this same file (.hero-art in site.css)
+        var art = document.createElement('link');
+        art.rel = 'preload'; art.as = 'image'; art.type = 'image/webp'; art.setAttribute('fetchpriority', 'high');
+        art.href = 'assets/painted/camelback-' + (t === 'dark' ? dusk : day) + '-' + (window.innerWidth >= 900 ? 2400 : 1200) + '.webp';
+        document.head.appendChild(art);
+      } catch (e) { /* the page keeps morning and dusk */ }
+    })();
+  </script>
+
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+  <link rel="stylesheet" href="css/site.css?v=2026-12-23">
+  <script type="module" src="js/main.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Samuel Bates",
+    "jobTitle": "AI Solutions Manager",
+    "worksFor": { "@type": "Organization", "name": "DoorDash" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Phoenix", "addressRegion": "AZ", "addressCountry": "US" },
+    "url": "https://desertcache.github.io/portfolio/",
+    "image": "https://desertcache.github.io/portfolio/assets/headshot-600.jpg",
+    "email": "mailto:batessambates@gmail.com",
+    "sameAs": ["https://github.com/desertcache", "https://www.linkedin.com/in/samuel-b-343205133"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Samuel Bates, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M6.2 17.8C5.2 11.6 9.4 6.1 15.6 5.6 21.9 5.1 27.2 9.2 26.8 15.2 26.4 20.4 23.6 22.1 20.1 24.6 16.2 27.4 7.3 25.1 6.2 17.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M11.4 15.9C11.1 12.2 13.9 9.6 17.4 9.5 21 9.4 23.1 11.9 22.6 15 22.1 18.2 19.8 19.2 17.2 20.1 14.2 21.1 11.7 19.2 11.4 15.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="17.6" cy="14.7" r="2.6" class="brand-dot"/>
+        </svg>
+        <span class="brand-name">Samuel Bates</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#featured">Work</a>
+        <a href="#about">About</a>
+        <a href="#lab">Lab</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-sm nav-cv" href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn btn-solid btn-sm" href="mailto:batessambates@gmail.com">Get in touch</a>
+        <button class="nav-menu-toggle" id="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Sections">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="menu-bar menu-bar-1" d="M4.5 7.5h15"/><path class="menu-bar menu-bar-2" d="M4.5 12h15"/><path class="menu-bar menu-bar-3" d="M4.5 16.5h15"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- The phone version of the nav: under 900px the links above fold away, so this lists every section. -->
+    <nav class="nav-menu" id="nav-menu" aria-label="Sections on this page" hidden>
+      <ol class="nav-menu-list">
+        <li><a href="#featured"><span class="nav-menu-num">01</span>Featured program</a></li>
+        <li><a href="#lab"><span class="nav-menu-num">02</span>Lab</a></li>
+        <li><a href="#work"><span class="nav-menu-num">03</span>Selected work</a></li>
+        <li><a href="#build"><span class="nav-menu-num">04</span>How I build</a></li>
+        <li><a href="#about"><span class="nav-menu-num">05</span>Background</a></li>
+        <li><a href="#stack"><span class="nav-menu-num">06</span>Toolkit</a></li>
+        <li><a href="#contact"><span class="nav-menu-num" aria-hidden="true"></span>Contact</a></li>
+      </ol>
+      <a class="btn btn-ghost btn-sm nav-menu-cv" href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé <span class="btn-meta">PDF</span></a>
+    </nav>
+    <div class="nav-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero hero-painted" id="top" aria-labelledby="hero-title">
+      <div class="hero-art" id="painted-skyline" role="img" aria-label="A pastel drawing of Camelback Mountain at first light: three hot-air balloons over the valley, saguaros, a palo verde in bloom, and a quail leading her chicks."></div>
+      <p class="hero-cap"><span class="plate-day">Camelback at first light.</span><span class="plate-dusk">Camelback at last light.</span><span class="cap-more"> Drawn in pastel by Claude, in plain JavaScript, on the real ridge.<span class="plate-clock" hidden> The hour follows the clock in Phoenix.</span></span> <a href="work/painted-skyline.html">How it was painted <span aria-hidden="true">→</span></a></p>
+      <div class="trail hero-trail" aria-hidden="true"><svg class="runner" viewBox="0 0 176 115" focusable="false"><use href="assets/fauna.svg#roadrunner"/></svg></div>
+      <div class="bed hero-bed" aria-hidden="true"><span class="clump"><svg class="flora" viewBox="0 0 50 40" style="--h:22px" focusable="false"><use href="assets/bloom.svg#grass-b"/></svg><svg class="flora" viewBox="0 0 92 68" style="--h:38px" focusable="false"><use href="assets/bloom.svg#poppies-b"/></svg><svg class="flora" viewBox="0 0 80 62" style="--h:36px" focusable="false"><use href="assets/bloom.svg#bluebells"/></svg></span><span class="clump"><svg class="flora" viewBox="0 0 100 104" style="--h:60px" focusable="false"><use href="assets/bloom.svg#marigold"/></svg><svg class="flora" viewBox="0 0 76 78" style="--h:40px" focusable="false"><use href="assets/bloom.svg#owls-clover"/></svg></span><span class="clump"><svg class="flora" viewBox="0 0 64 62" style="--h:30px" focusable="false"><use href="assets/bloom.svg#threeawn"/></svg><svg class="flora" viewBox="0 0 112 86" style="--h:48px" focusable="false"><use href="assets/bloom.svg#chuparosa"/></svg><svg class="flora" viewBox="0 0 132 62" style="--h:32px" focusable="false"><use href="assets/bloom.svg#poppies-c"/></svg></span><span class="clump"><svg class="flora" viewBox="0 0 70 130" style="--h:72px" focusable="false"><use href="assets/bloom.svg#lupine-b"/></svg><svg class="plant" viewBox="0 0 72 52" style="--h:30px" focusable="false"><use href="assets/bloom.svg#pincushion"/></svg></span><span class="clump"><svg class="flora" viewBox="0 0 100 76" style="--h:44px" focusable="false"><use href="assets/bloom.svg#fairy-duster"/></svg><svg class="flora" viewBox="0 0 84 114" style="--h:64px" focusable="false"><use href="assets/bloom.svg#globemallow-b"/></svg><svg class="flora" viewBox="0 0 60 48" style="--h:24px" focusable="false"><use href="assets/desert.svg#grass"/></svg></span><span class="clump"><svg class="flora" viewBox="0 0 110 62" style="--h:34px" focusable="false"><use href="assets/bloom.svg#sand-verbena"/></svg><svg class="flora" viewBox="0 0 70 124" style="--h:70px" focusable="false"><use href="assets/bloom.svg#firecracker"/></svg></span></div>
+      <div class="wrap hero-inner">
+        <div class="hero-main">
+          <h1 class="hero-title rise" id="hero-title" style="--delay: .08s">
+            <span class="hero-id">
+              <picture>
+                <source srcset="assets/headshot-96.webp" type="image/webp">
+                <img class="avatar" src="assets/headshot-96.jpg" width="48" height="48" alt="">
+              </picture>
+              <span>Samuel Bates<span class="hero-role"><span class="hero-sep" aria-hidden="true"> · </span>AI Solutions Manager, DoorDash</span></span>
+            </span>
+            <span class="hero-statement">Most AI dies in the demo. I&nbsp;build the kind that <em>ships.</em></span>
+          </h1>
+
+          <p class="hero-lede rise" style="--delay: .22s">I build production AI for operations teams, hand it to the teams who run it, and teach organizations to adopt it. At DoorDash: an AI support workspace whose assistant now fetches live data itself, an outsourced support team that took over a queue's full web volume inside it, and AI workshops of 70 to 100+ people at a time. Before any of this, I led a crisis-response team as an EMT.</p>
+
+          <div class="hero-cta rise" style="--delay: .32s">
+            <a class="btn btn-solid" href="work/ai-copilot-rollout.html">See the AI copilot <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé <span class="btn-meta">PDF</span></a>
+            <button class="btn btn-text copy-email" type="button" data-email="batessambates@gmail.com">
+              <span class="copy-label">batessambates@gmail.com</span>
+              <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>
+              <span class="visually-hidden">Copy email address</span>
+            </button>
+          </div>
+
+          <ul class="hero-stats rise" style="--delay: .36s" aria-label="Selected outcomes">
+            <li><b>360</b> PRs merged in 2026</li>
+            <li><b>379</b> PRs reviewed</li>
+            <li><b>3</b> promotions in 4 years</li>
+            <li><b>2</b> Excellence Awards</li>
+          </ul>
+
+
+          <p class="hero-note rise" style="--delay: .4s"><a href="#build"><span class="hero-note-title">Claude Code power user</span><span class="hero-note-text">Anthropic's Claude Code team: “You're one of Claude Code's top users” <span class="hero-note-arrow" aria-hidden="true">↓</span></span></a></p>
+        </div>
+
+        <aside class="legend legend-try rise" style="--delay: .46s" aria-labelledby="try-title">
+          <div class="legend-head">
+            <p class="legend-title" id="try-title">Try it</p>
+          </div>
+          <p class="try-lede">A 4 MB model on your own device matches your question to answers I approved. Nothing is generated, so it can't make things up.</p>
+          <ul class="try-asks" aria-label="Ask one of these">
+            <li><button class="try-ask" type="button" data-ask="Where should I start?">Where should I start?<span class="try-ask-go" aria-hidden="true">↓</span></button></li>
+            <li><button class="try-ask" type="button" data-ask="How does he test AI before it ships?">How does he test AI before it ships?<span class="try-ask-go" aria-hidden="true">↓</span></button></li>
+            <li><button class="try-ask" type="button" data-ask="How does he use Claude Code?">How does he use Claude Code?<span class="try-ask-go" aria-hidden="true">↓</span></button></li>
+          </ul>
+          <p class="try-more"><a class="link-arrow" href="starship.html">Walk the ship <span class="try-meta">desktop</span> <span aria-hidden="true">→</span></a><a class="link-arrow" href="work/starship-agent-fleet.html">How it was built <span aria-hidden="true">→</span></a></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================ FEATURED ============================ -->
+    <section class="section section-tint" id="featured" aria-labelledby="featured-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num">01</span> Featured program</p>
+          <h2 class="section-title" id="featured-title">I built an AI copilot, then took an outsourced support team <em>live</em> on it.</h2>
+          <p class="section-lede">Support agents diagnose point-of-sale integration cases across many internal systems, graded against a long troubleshooting playbook. The copilot answers from that same playbook and fetches live data itself, and an outsourced team works in it too. This is the whole loop in one program: build it, prove it, roll it out, measure it.</p>
+          <div class="head-illo" aria-hidden="true"><svg class="illo illo-pear" viewBox="0 0 360 300" focusable="false"><use href="assets/desert.svg#prickly-pear"/></svg></div>
+        </header>
+
+        <div class="mig">
+          <figure class="mig-viz reveal" aria-labelledby="units-cap">
+            <div class="mig-headline">
+              <span class="mig-big" data-count>4</span>
+              <span class="mig-big-label">weeks from first prototype to an internal pilot</span>
+            </div>
+            <figcaption class="units-cap" id="units-cap"><span class="units-note">Build it, prove it, roll it out, measure it.</span></figcaption>
+          </figure>
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step-n">Problem</span>
+              <p>Every case meant hopping across a stack of internal tools, and the answer to “what next?” lived in a long playbook agents are audited against. A generic chatbot can't answer from that.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-n">Bet</span>
+              <p>Answer from the playbook, not the model. Retrieval returns the sections it used, so every grounded answer cites a real source and the model never gets to invent one.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-n">Build</span>
+              <p>A React and TypeScript workspace, a Node backend-for-frontend, and retrieval tuned on the real playbook instead of a test fixture, which exposed four defects the fixture had hidden. Model changes are proven through the company's AI gateway before they ship: a control, the new setting, and a request that should fail. Since launch, the copilot calls tools against live internal data, bounded by time and permission, and its backend checks authorization on the server: shadow mode first, then enforced.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-n">Rollout</span>
+              <p>The first outsourced support team couldn't get in, and every failure looked like the same generic error. I proved their access one layer at a time (identity, device trust, app permissions, then a blocked internal call), generated their training kit from one source with a verifier, and built the measurement that scored the pilot. When the team took over a queue's full web volume, I handed operations to the in-house team.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-n">Result</span>
+              <div>
+                <dl class="mini-stats">
+                  <div><dt>Answers</dt><dd>Cited <small>to the playbook agents are graded on</small></dd></div>
+                  <div><dt>Live data</dt><dd>Fetched <small>by the copilot's own tools</small></dd></div>
+                  <div><dt>Outsourced team</dt><dd>Took over <small>a queue's full web volume</small></dd></div>
+                  <div><dt>Usage</dt><dd>Well past <small>the pre-pilot baseline</small></dd></div>
+                </dl>
+                <p class="step-aside">DoorDash's numbers stay internal. The write-up covers how each result was measured.</p>
+                <p class="step-more"><a class="link-arrow" href="work/ai-copilot-rollout.html">Read the full write-up <span aria-hidden="true">→</span></a></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div class="trail trail-snake" aria-hidden="true"><svg class="walker" data-animal="rattlesnake" viewBox="0 0 182 23" focusable="false"><use href="assets/critters.svg#rattlesnake"/></svg></div>
+      <div class="bed bed-left reveal" aria-hidden="true"><svg class="flora" viewBox="0 0 110 128" style="--h:74px" focusable="false"><use href="assets/bloom.svg#creosote"/></svg><svg class="flora" viewBox="0 0 120 72" style="--h:42px" focusable="false"><use href="assets/bloom.svg#datura"/></svg><svg class="flora" viewBox="0 0 110 76" style="--h:40px" focusable="false"><use href="assets/desert.svg#poppies"/></svg><svg class="flora flip" viewBox="0 0 50 40" style="--h:24px" focusable="false"><use href="assets/bloom.svg#grass-b"/></svg></div>
+    </section>
+
+    <!-- =============================== LAB =============================== -->
+    <section class="section lab" id="lab" aria-labelledby="lab-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num">02</span> Lab</p>
+          <h2 class="section-title" id="lab-title">Demos you can <em>walk around in.</em></h2>
+          <p class="section-lede">Demos that run in your browser, and two open tools for working with AI agents.</p>
+        </header>
+
+        <article class="lab-feature reveal">
+          <a class="lab-poster" href="starship.html" aria-label="Starship Explorer: walk the ship">
+            <span class="lab-bar" aria-hidden="true"><span>STREL-7 · Remote dock</span><span>Desktop · WebGL</span></span>
+            <picture>
+              <source srcset="assets/starship-poster.webp" type="image/webp">
+              <img src="assets/starship-poster.jpg" alt="Corridor of the STREL-7: cream panels, burnt-orange door frames, teal floor strips" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <span class="lab-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>Walk the ship</span>
+          </a>
+          <div class="lab-copy">
+            <p class="eyebrow">Playable build</p>
+            <h3 class="lab-title">Starship Explorer</h3>
+            <p>A first-person walkable starship in Three.js with zero asset files. Every panel, texture, and planet outside the windows is generated procedurally at runtime. Built with a fleet of Claude Code agents I directed, gated by an automated screenshot-verify pipeline.</p>
+            <ul class="tags"><li>Three.js</li><li>TypeScript</li><li>100% procedural</li><li>131 fps</li></ul>
+            <div class="lab-links">
+              <a class="link-arrow" href="starship.html">Walk the ship <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href="work/starship-agent-fleet.html">How it was built <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href="https://github.com/desertcache/starship" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="lab-feature reveal" style="margin-top: clamp(28px, 4vw, 48px)">
+          <a class="lab-poster" href="last-invention/" aria-label="The Last Invention: watch the talk">
+            <span class="lab-bar" aria-hidden="true"><span>Five acts</span><span>25 slides</span></span>
+            <picture>
+              <source srcset="assets/last-invention-poster.webp" type="image/webp">
+              <img src="assets/last-invention-poster.jpg" alt="The title slide: the words The Last Invention made of glowing particles on a black field" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <span class="lab-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>Watch the talk</span>
+          </a>
+          <div class="lab-copy">
+            <p class="eyebrow">Presentation</p>
+            <h3 class="lab-title">The Last Invention</h3>
+            <p>A 25-slide talk on AI and the intelligence explosion. Up to 100,000 particles reshape themselves on every slide, the charts draw themselves from published data, and the music is synthesized live in your browser. Claude Opus 5.5 wrote, designed and coded all of it in one Claude Code session, from my one-paragraph prompt.</p>
+            <ul class="tags"><li>WebGL2</li><li>No libraries</li><li>One prompt</li><li>One session</li></ul>
+            <div class="lab-links">
+              <a class="link-arrow" href="last-invention/">Watch the talk <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href="https://github.com/desertcache/portfolio/tree/main/scripts/last-invention" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <div class="lab-grid">
+          <article class="lab-card reveal">
+            <div class="arcade-stage" aria-hidden="true">
+              <span class="pac"></span>
+              <span class="pellets"></span>
+              <span class="arcade-coin">Insert coin</span>
+            </div>
+            <div class="lab-card-body">
+              <h3 class="lab-card-title"><a class="lab-card-link" href="arcade.html">The Arcade<span class="lab-card-go" aria-hidden="true">→</span></a></h3>
+              <p>Four titles where you can watch an AI think, in vanilla JS on raw canvas: one plays a maze game and shows its reasoning, one plays you at Four in a Row and shows its search, a flock of UFOs learns to fly, and a lander teaches itself to touch down on a mesa.</p>
+              <p class="lab-how"><span class="lab-how-label">How it works</span>Every game is a module on one small engine: a fixed 60-step loop, a fixed screen scaled to yours, and sound synthesized live. No libraries, no sound files, no build step.</p>
+              <ul class="lab-chips" aria-label="Jump straight into a game">
+                <li><a href="arcade.html?game=pacmanai">Watch the AI play</a></li>
+                <li><a href="arcade.html?game=four">Four in a Row</a></li>
+                <li><a href="arcade.html?game=evolve">UFO Evolution</a></li>
+                <li><a href="arcade.html?game=mesaai">Watch a lander learn</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="ask-stage" aria-hidden="true">
+              <span class="ask-mini"><span class="ask-mini-orb"></span><span class="ask-mini-q">What has Sam shipped with AI?</span><span class="ask-mini-send"><svg viewBox="0 0 12 12" focusable="false"><path d="M6 10.5V1.5M2.2 5.2 6 1.5l3.8 3.7"/></svg></span></span>
+              <span class="ask-steps">
+                <span>Split into word pieces</span>
+                <span>Turned into a vector</span>
+                <span>Compared with 67 answers</span>
+                <span>Closest one answers</span>
+              </span>
+            </div>
+            <div class="lab-card-body">
+              <h3 class="lab-card-title"><a class="lab-card-link" href="work/answer-finder.html">Answer Finder<span class="lab-card-go" aria-hidden="true">→</span></a></h3>
+              <p>The bar at the bottom of this page. A 4 MB model on your own device matches your question to one of 67 answers I approved. Nothing is generated, so it can't make things up.</p>
+              <p class="lab-how"><span class="lab-how-label">How it works</span>A small embedding model turns your question into a vector, and the closest of 538 sample phrasings picks the answer. When nothing is close enough, it says so instead of guessing.</p>
+              <ul class="tags"><li>On-device</li><li>4 MB</li><li>No generation</li></ul>
+              <div class="lab-links">
+                <button class="link-arrow lab-try" type="button" data-ask-focus>Ask it something <span aria-hidden="true">↓</span></button>
+                <a class="link-arrow" href="https://github.com/desertcache/ask" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="guard-stage" aria-hidden="true">
+              <span class="guard-cmd"><span class="guard-who">The agent wants to run</span>git push --force</span>
+              <span class="guard-stop">Stopped: a force push replaces the branch on GitHub, and whatever it replaces is gone for everyone.</span>
+              <span class="guard-instead">Instead: pull first, fix any conflicts, then push normally.</span>
+            </div>
+            <div class="lab-card-body">
+              <h3 class="lab-card-title"><a class="lab-card-link" href="https://github.com/desertcache/training-wheels" target="_blank" rel="noopener">Training wheels<span class="lab-card-go" aria-hidden="true">↗</span></a></h3>
+              <p>A Claude Code plugin for someone's first pull request. A skill walks them through branch, commit, pull request and merge in plain words, and a hook keeps the agent to the git commands a first pull request needs, so nothing it does can't be taken back.</p>
+              <p class="lab-how"><span class="lab-how-label">How it works</span>The hook reads every shell command before the agent runs it. Git runs only from a short list. The classic ways to lose work get a one-line reason and a safer command, and anything the hook can't read exactly is refused too.</p>
+              <ul class="tags"><li>Claude Code plugin</li><li>Hook + skill</li><li>No dependencies</li></ul>
+              <div class="lab-links">
+                <a class="link-arrow" href="https://github.com/desertcache/training-wheels#a-short-demo" target="_blank" rel="noopener">See the demo <span aria-hidden="true">↗</span></a>
+                <a class="link-arrow" href="https://github.com/desertcache/training-wheels" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="eval-stage" aria-hidden="true">
+              <span class="eval-head">40 held-out questions, run once</span>
+              <span class="eval-row"><span class="eval-name">Baseline v1</span><span class="eval-bar" style="--p: 37.5%"></span><span class="eval-n">15</span></span>
+              <span class="eval-row is-new"><span class="eval-name">Baseline v2</span><span class="eval-bar" style="--p: 65%"></span><span class="eval-n">26</span></span>
+              <span class="eval-foot">Answers that pass all five checks</span>
+            </div>
+            <div class="lab-card-body">
+              <h3 class="lab-card-title"><a class="lab-card-link" href="https://github.com/desertcache/field-guide-evals" target="_blank" rel="noopener">Field guide evals<span class="lab-card-go" aria-hidden="true">↗</span></a></h3>
+              <p>An eval harness with its failures left in: a made-up field guide for trail volunteers, 100 labeled questions, and five checks scored by code. The grounded baseline passes 26 of 40 questions it never saw, and the gallery shows the other 14.</p>
+              <p class="lab-how"><span class="lab-how-label">How it works</span>The guide, the rubric and the questions were committed before any code. Each version is tuned on one set and runs once on a set it hasn't seen, and only those scores get quoted. A set studied to find the next fix stops counting as held out, so a new one is written after each freeze.</p>
+              <ul class="tags"><li>Python</li><li>Held-out sets</li><li>Failure gallery</li></ul>
+              <div class="lab-links">
+                <a class="link-arrow" href="https://github.com/desertcache/field-guide-evals/blob/main/GALLERY.md" target="_blank" rel="noopener">The failure gallery <span aria-hidden="true">↗</span></a>
+                <a class="link-arrow" href="https://github.com/desertcache/field-guide-evals" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lab-card lab-card-wide reveal">
+            <div class="paint-stage" aria-hidden="true">
+              <picture>
+                <source srcset="assets/painted/camelback-dusk-1200.webp" type="image/webp">
+                <img src="assets/painted/camelback-dusk-1200.jpg" alt="" width="1200" height="600" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="lab-card-body">
+              <h3 class="lab-card-title"><a class="lab-card-link" href="work/painted-skyline.html">The painted skyline<span class="lab-card-go" aria-hidden="true">→</span></a></h3>
+              <p>The mountain behind this page's headline is a pastel drawing made by code: more than 100,000 strokes rubbed onto simulated paper, with no image model and no drawing library. Claude wrote the renderer and drew it at five hours of the day. The one you see depends on the theme and on the time in Phoenix.</p>
+              <p class="lab-how"><span class="lab-how-label">How it works</span>The paper is a height map. A stroke leaves pigment only where its pressure beats the paper's tooth at that pixel, so a light touch catches the peaks and lets the layer underneath show through. The ridge comes from the same elevation data as the contour map at the foot of this page.</p>
+              <ul class="tags"><li>Plain JavaScript</li><li>No image model</li><li>No dependencies</li></ul>
+              <div class="lab-links">
+                <a class="link-arrow" href="#top">See it <span aria-hidden="true">↑</span></a>
+                <a class="link-arrow" href="https://github.com/desertcache/portfolio/tree/main/scripts/paint" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="lab-horizon" aria-hidden="true">
+        <span class="lab-sun"></span>
+        <div class="flock"><span class="flier" style="--y: 30%; --x: 40%; --t: 58s; --d: -14s; --w: 34px; --f: 2.1s; --fd: -.3s"><svg class="bird" viewBox="0 0 44 16" focusable="false"><use href="assets/fauna.svg#bird"/></svg></span><span class="flier" style="--y: 36%; --x: 37%; --t: 58s; --d: -15.6s; --w: 29px; --f: 1.9s; --fd: -1.1s"><svg class="bird" viewBox="0 0 44 16" focusable="false"><use href="assets/fauna.svg#bird"/></svg></span><span class="flier west" style="--y: 16%; --x: 72%; --t: 76s; --d: -52s; --w: 21px; --f: 2.4s; --fd: -.7s"><svg class="bird" viewBox="0 0 44 16" focusable="false"><use href="assets/fauna.svg#bird"/></svg></span><span class="flier west" style="--y: 44%; --x: 18%; --t: 64s; --d: -3s; --w: 31px; --f: 2s; --fd: -1.6s"><svg class="bird" viewBox="0 0 44 16" focusable="false"><use href="assets/fauna.svg#bird"/></svg></span></div>
+        <span class="lab-range"></span>
+        <span class="lab-ground"></span>
+        <div class="trail lab-trail"><svg class="runner" viewBox="0 0 176 115" focusable="false"><use href="assets/fauna.svg#roadrunner"/></svg></div>
+        <svg class="sil sil-pear" viewBox="0 0 360 300" focusable="false"><use href="assets/desert.svg#prickly-pear"/></svg><svg class="sil sil-saguaro" viewBox="0 0 232 534" focusable="false"><use href="assets/desert.svg#saguaro"/></svg><svg class="sil sil-ocotillo" viewBox="0 0 300 342" focusable="false"><use href="assets/desert.svg#ocotillo"/></svg><svg class="sil sil-barrel" viewBox="0 0 140 162" focusable="false"><use href="assets/desert.svg#barrel"/></svg><svg class="sil sil-palo" viewBox="0 0 400 342" focusable="false"><use href="assets/desert.svg#palo-verde"/></svg><svg class="sil sil-young" viewBox="0 0 160 344" focusable="false"><use href="assets/desert.svg#saguaro-young"/></svg><svg class="sil sil-saguaro2" viewBox="0 0 232 534" focusable="false"><use href="assets/desert.svg#saguaro"/></svg><svg class="sil sil-agave" viewBox="0 0 200 306" focusable="false"><use href="assets/desert.svg#agave"/></svg><svg class="sil sil-lupine" viewBox="0 0 80 116" focusable="false"><use href="assets/desert.svg#lupine"/></svg><svg class="sil sil-poppies" viewBox="0 0 110 76" focusable="false"><use href="assets/desert.svg#poppies"/></svg><svg class="sil sil-grass" viewBox="0 0 60 48" focusable="false"><use href="assets/desert.svg#grass"/></svg>
+      </div>
+    </section>
+
+    <!-- ============================== WORK ============================== -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num">03</span> Selected work</p>
+          <h2 class="section-title" id="work-title">Six builds, one rule: it isn't done until <em>people use it.</em></h2>
+          <p class="section-lede">Each one started as friction I'd lived with or a team brought to me. I built the tool, wired the measurement, and stayed through adoption. They're internal, so you get schematics instead of screenshots. Open any card for the case study.</p>
+          <div class="head-illo" aria-hidden="true"><svg class="illo illo-saguaro-young" viewBox="0 0 160 344" focusable="false"><use href="assets/desert.svg#saguaro-young"/></svg><svg class="illo illo-saguaro" viewBox="0 0 232 534" focusable="false"><use href="assets/desert.svg#saguaro"/></svg></div>
+        </header>
+
+        <div class="bento">
+          <article class="card card-7 reveal" id="card-migration">
+            <div class="card-art"><svg class="glyph" viewBox="0 0 480 240" aria-hidden="true" focusable="false" data-glyph="migration"><path class="g-ink g-faint" d="M36 196 H444"/><path class="g-ink g-dash" d="M372 44 V196"/><text class="g-txt" x="372" y="32" text-anchor="middle">sunset</text><path class="g-ink g-flow g-faint2" d="M36 66 C150 70 252 134 372 194"/><path class="g-acc g-draw" pathLength="1" d="M36 194 C150 190 252 96 372 72 L444 70"/><circle class="g-node g-node-acc" cx="444" cy="70" r="6.5"/><text class="g-txt" x="36" y="226">old api · sunsetting</text><text class="g-txt g-txt-acc" x="444" y="226" text-anchor="end">moved in time</text></svg></div>
+            <div class="card-body">
+              <p class="eyebrow">2025 · Program + business case</p>
+              <h3 class="card-title"><a class="card-link" href="#cs-migration" data-cs="migration">Partner API Migration</a></h3>
+              <p class="card-one">A POS partner sunset its API. I sized the loss, wrote the funding case, and ran the program that kept nearly all of the revenue, under budget.</p>
+              <ul class="card-stats"><li><b>4</b> funding options modeled</li><li><b>Nearly all</b> revenue kept</li><li><b>Under</b> budget</li></ul>
+              <span class="card-cta" aria-hidden="true">Case study <span class="card-cta-arrow">→</span></span>
+            </div>
+          </article>
+          <article class="card card-5 reveal" id="card-enablement">
+            <div class="card-art"><svg class="glyph" viewBox="0 0 480 240" aria-hidden="true" focusable="false" data-glyph="enablement"><circle class="g-ink g-faint g-dash" cx="240" cy="116" r="76"/><g class="g-arcs"><path class="g-acc g-arc" style="--i:0" pathLength="1" d="M262.2 43.3 A76 76 0 0 1 312.7 93.8"/><path class="g-acc g-head" style="--i:0" d="M314.5 85.9 L312.7 93.8 L306.8 88.3"/><path class="g-acc g-arc" style="--i:1" pathLength="1" d="M312.7 138.2 A76 76 0 0 1 262.2 188.7"/><path class="g-acc g-head" style="--i:1" d="M270.1 190.5 L262.2 188.7 L267.7 182.8"/><path class="g-acc g-arc" style="--i:2" pathLength="1" d="M217.8 188.7 A76 76 0 0 1 167.3 138.2"/><path class="g-acc g-head" style="--i:2" d="M165.5 146.1 L167.3 138.2 L173.2 143.7"/><path class="g-acc g-arc" style="--i:3" pathLength="1" d="M167.3 93.8 A76 76 0 0 1 217.8 43.3"/><path class="g-acc g-head" style="--i:3" d="M209.9 41.5 L217.8 43.3 L212.3 49.2"/></g><circle class="g-node g-node-acc" cx="240" cy="40" r="6.5"/><text class="g-txt" x="240" y="24" text-anchor="middle">01</text><circle class="g-node g-node-acc" cx="316" cy="116" r="6.5"/><text class="g-txt" x="332" y="120" text-anchor="start">02</text><circle class="g-node g-node-acc" cx="240" cy="192" r="6.5"/><text class="g-txt" x="240" y="218" text-anchor="middle">03</text><circle class="g-node g-node-acc" cx="164" cy="116" r="6.5"/><text class="g-txt" x="148" y="120" text-anchor="end">04</text><text class="g-num" x="240" y="124" text-anchor="middle">379</text><text class="g-txt" x="240" y="144" text-anchor="middle">reviewed</text></svg></div>
+            <div class="card-body">
+              <p class="eyebrow">2025–26 · Program + live workshops</p>
+              <h3 class="card-title"><a class="card-link" href="#cs-enablement" data-cs="enablement">AI Enablement, Run Like a Product</a></h3>
+              <p class="card-one">From a leadership-summit workshop to an org-wide series where people from the business demo production work they shipped.</p>
+              <ul class="card-stats"><li><b>70–100+</b> per session</li><li><b>379</b> PRs reviewed</li><li><b>Excellence</b> Award</li></ul>
+              <span class="card-cta" aria-hidden="true">Case study <span class="card-cta-arrow">→</span></span>
+            </div>
+          </article>
+          <article class="card card-5 reveal" id="card-mapping">
+            <div class="card-art"><svg class="glyph" viewBox="0 0 480 240" aria-hidden="true" focusable="false" data-glyph="mapping"><g class="g-rows"><rect class="g-soft" x="44" y="26" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="26" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="44.6" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="44.6" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="63.2" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="63.2" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="81.8" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="81.8" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="100.4" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="100.4" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="119" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="119" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="137.6" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="137.6" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="156.2" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="156.2" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="174.8" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="174.8" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="193.4" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="193.4" width="38" height="9" rx="2"/></g><g class="g-links"><path class="g-ink g-faint" d="M114 30.5 C250 30.5 290 50 416 50"/><path class="g-acc g-flow" d="M114 49.1 C250 49.1 290 50 416 50"/><path class="g-ink g-faint" d="M114 67.7 C250 67.7 290 94 416 94"/><path class="g-ink g-faint" d="M114 86.3 C250 86.3 290 50 416 50"/><path class="g-acc g-flow" d="M114 104.9 C250 104.9 290 94 416 94"/><path class="g-ink g-faint" d="M114 123.5 C250 123.5 290 94 416 94"/><path class="g-ink g-faint" d="M114 142.1 C250 142.1 290 138 416 138"/><path class="g-ink g-faint" d="M114 160.7 C250 160.7 290 138 416 138"/><path class="g-acc g-flow" d="M114 179.3 C250 179.3 290 182 416 182"/><path class="g-ink g-faint" d="M114 197.9 C250 197.9 290 182 416 182"/></g><g class="g-nodes"><circle class="g-node" cx="428" cy="50" r="9"/><circle class="g-node" cx="428" cy="94" r="9"/><circle class="g-node" cx="428" cy="138" r="9"/><circle class="g-node" cx="428" cy="182" r="9"/></g><text class="g-txt" x="44" y="226">spreadsheets · days</text><text class="g-txt g-txt-acc" x="444" y="226" text-anchor="end">live</text></svg></div>
+            <div class="card-body">
+              <p class="eyebrow">2025–26 · Full-stack product</p>
+              <h3 class="card-title"><a class="card-link" href="#cs-mapping" data-cs="mapping">Merchant Mapping Engine</a></h3>
+              <p class="card-one">Turned a multi-day spreadsheet workflow into a real-time product, and fixed the driver-level bugs that stall teams for weeks.</p>
+              <ul class="card-stats"><li><b>Days</b> → real time</li><li><b>React + Fastify</b> on Snowflake</li><li><b>Package</b> owner</li></ul>
+              <span class="card-cta" aria-hidden="true">Case study <span class="card-cta-arrow">→</span></span>
+            </div>
+          </article>
+          <article class="card card-7 reveal" id="card-workforce">
+            <div class="card-art"><svg class="glyph" viewBox="0 0 480 240" aria-hidden="true" focusable="false" data-glyph="workforce"><g class="g-bars"><rect class="g-soft" x="32" y="175.9" width="6" height="28.1" rx="1.5" style="--i:0"/><rect class="g-soft" x="42.4" y="178.1" width="6" height="25.9" rx="1.5" style="--i:1"/><rect class="g-soft" x="52.8" y="169.2" width="6" height="34.8" rx="1.5" style="--i:2"/><rect class="g-soft" x="63.2" y="177.5" width="6" height="26.5" rx="1.5" style="--i:3"/><rect class="g-soft" x="73.6" y="167.7" width="6" height="36.3" rx="1.5" style="--i:4"/><rect class="g-soft" x="84" y="168.2" width="6" height="35.8" rx="1.5" style="--i:5"/><rect class="g-soft" x="94.4" y="171.4" width="6" height="32.6" rx="1.5" style="--i:6"/><rect class="g-soft" x="104.8" y="157.3" width="6" height="46.7" rx="1.5" style="--i:7"/><rect class="g-soft" x="115.2" y="164" width="6" height="40" rx="1.5" style="--i:8"/><rect class="g-soft" x="125.6" y="147.3" width="6" height="56.7" rx="1.5" style="--i:9"/><rect class="g-soft" x="136" y="152.3" width="6" height="51.7" rx="1.5" style="--i:10"/><rect class="g-soft" x="146.4" y="145.5" width="6" height="58.5" rx="1.5" style="--i:11"/><rect class="g-soft" x="156.8" y="126" width="6" height="78" rx="1.5" style="--i:12"/><rect class="g-soft" x="167.2" y="101.6" width="6" height="102.4" rx="1.5" style="--i:13"/><rect class="g-soft" x="177.6" y="127.9" width="6" height="76.1" rx="1.5" style="--i:14"/><rect class="g-soft" x="188" y="119.7" width="6" height="84.3" rx="1.5" style="--i:15"/><rect class="g-soft" x="198.4" y="97.8" width="6" height="106.2" rx="1.5" style="--i:16"/><rect class="g-soft" x="208.8" y="82.2" width="6" height="121.8" rx="1.5" style="--i:17"/><rect class="g-soft" x="219.2" y="103.2" width="6" height="100.8" rx="1.5" style="--i:18"/><rect class="g-soft" x="229.6" y="116.2" width="6" height="87.8" rx="1.5" style="--i:19"/><rect class="g-soft" x="240" y="97" width="6" height="107" rx="1.5" style="--i:20"/><rect class="g-soft" x="250.4" y="142.7" width="6" height="61.3" rx="1.5" style="--i:21"/><rect class="g-soft" x="260.8" y="119.5" width="6" height="84.5" rx="1.5" style="--i:22"/><rect class="g-soft" x="271.2" y="146.5" width="6" height="57.5" rx="1.5" style="--i:23"/><rect class="g-soft" x="281.6" y="156.7" width="6" height="47.3" rx="1.5" style="--i:24"/><rect class="g-soft" x="292" y="161.6" width="6" height="42.4" rx="1.5" style="--i:25"/><rect class="g-soft" x="302.4" y="159" width="6" height="45" rx="1.5" style="--i:26"/><rect class="g-soft" x="312.8" y="145.5" width="6" height="58.5" rx="1.5" style="--i:27"/><rect class="g-soft" x="323.2" y="157.8" width="6" height="46.2" rx="1.5" style="--i:28"/><rect class="g-soft" x="333.6" y="139.4" width="6" height="64.6" rx="1.5" style="--i:29"/><rect class="g-soft" x="344" y="130.3" width="6" height="73.7" rx="1.5" style="--i:30"/><rect class="g-soft" x="354.4" y="136.6" width="6" height="67.4" rx="1.5" style="--i:31"/><rect class="g-soft" x="364.8" y="133.1" width="6" height="70.9" rx="1.5" style="--i:32"/><rect class="g-soft" x="375.2" y="155.9" width="6" height="48.1" rx="1.5" style="--i:33"/><rect class="g-soft" x="385.6" y="163.8" width="6" height="40.2" rx="1.5" style="--i:34"/><rect class="g-soft" x="396" y="167.6" width="6" height="36.4" rx="1.5" style="--i:35"/><rect class="g-soft" x="406.4" y="164.4" width="6" height="39.6" rx="1.5" style="--i:36"/><rect class="g-soft" x="416.8" y="172.5" width="6" height="31.5" rx="1.5" style="--i:37"/><rect class="g-soft" x="427.2" y="175.9" width="6" height="28.1" rx="1.5" style="--i:38"/><rect class="g-soft" x="437.6" y="172.4" width="6" height="31.6" rx="1.5" style="--i:39"/></g><path class="g-ink g-dash" d="M32 160.9 L38.9 161.4 L45.9 160.9 L52.8 159.6 L59.7 159.1 L66.7 158 L73.6 156.8 L80.5 155.2 L87.5 152.1 L94.4 149.2 L101.3 146.9 L108.3 142.4 L115.2 138.2 L122.1 132.1 L129.1 126.9 L136 121 L142.9 113.7 L149.9 107.7 L156.8 100.7 L163.7 93 L170.7 86.7 L177.6 81.7 L184.5 77.5 L191.5 73.2 L198.4 70.7 L205.3 69.9 L212.3 69.9 L219.2 71.9 L226.1 75.3 L233.1 79.7 L240 84.6 L246.9 90.7 L253.9 97.2 L260.8 104.3 L267.7 111 L274.7 117.4 L281.6 124.7 L288.5 130.1 L295.5 135 L302.4 138.1 L309.3 141.1 L316.3 141.1 L323.2 138 L330.1 133.9 L337.1 128.1 L344 121 L350.9 114.6 L357.9 109.5 L364.8 108.7 L371.7 111 L378.7 116.4 L385.6 124.8 L392.5 134 L399.5 142.3 L406.4 148.8 L413.3 154.1 L420.3 156.9 L427.2 159.3 L434.1 161.2 L441.1 161.4 L448 161.4"/><path class="g-acc g-draw" pathLength="1" d="M32 163.5 L38.9 163.1 L45.9 161.6 L52.8 161 L59.7 161.1 L66.7 159.9 L73.6 158.4 L80.5 156.2 L87.5 154.3 L94.4 151.5 L101.3 148.1 L108.3 143.7 L115.2 139.4 L122.1 134.2 L129.1 128.8 L136 122.9 L142.9 116.2 L149.9 108.8 L156.8 101.8 L163.7 94.9 L170.7 88.3 L177.6 82.7 L184.5 78.5 L191.5 74.7 L198.4 72.5 L205.3 72.1 L212.3 72.1 L219.2 73.9 L226.1 76.7 L233.1 80.7 L240 86.3 L246.9 92.1 L253.9 99.2 L260.8 106.6 L267.7 113.1 L274.7 119.2 L281.6 126.4 L288.5 131.9 L295.5 136.7 L302.4 140.5 L309.3 142.4 L316.3 142.6 L323.2 139.9 L330.1 136.3 L337.1 130 L344 121.9 L350.9 116 L357.9 111.4 L364.8 109.9 L371.7 112.4 L378.7 118.2 L385.6 126.8 L392.5 135.1 L399.5 143.9 L406.4 150.2 L413.3 156.1 L420.3 159.6 L427.2 161.2 L434.1 162.5 L441.1 163.6 L448 163.7"/><g class="g-callout"><path class="g-ink" d="M204 44 V70"/><text class="g-txt g-txt-acc" x="210" y="40">Erlang C staffing</text></g></svg></div>
+            <div class="card-body">
+              <p class="eyebrow">2025–26 · Production platform</p>
+              <h3 class="card-title"><a class="card-link" href="#cs-workforce" data-cs="workforce">Workforce Operations Platform</a></h3>
+              <p class="card-one">One real-time view of queues, service levels and staffing across outsourced vendors.</p>
+              <ul class="card-stats"><li><b>Live</b> Snowflake data</li><li><b>Erlang C</b> staffing math</li><li><b>Used</b> by workforce and vendor-operations teams</li></ul>
+              <span class="card-cta" aria-hidden="true">Case study <span class="card-cta-arrow">→</span></span>
+            </div>
+          </article>
+          <article class="card card-6 reveal" id="card-chatbot">
+            <div class="card-art"><svg class="glyph" viewBox="0 0 480 240" aria-hidden="true" focusable="false" data-glyph="chatbot"><g class="g-wall"><rect class="g-soft" x="36" y="26" width="128" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="37.2" width="140.9" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="48.4" width="133.5" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="59.6" width="143.4" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="70.8" width="144.3" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="82" width="120.8" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="93.2" width="118.6" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="104.4" width="153.2" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="115.6" width="128.9" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="126.8" width="127.8" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="138" width="159.8" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="149.2" width="137.8" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="160.4" width="153.1" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="171.6" width="138" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="182.8" width="144.8" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="194" width="70" height="4.4" rx="2.2"/></g><path class="g-ink" d="M214 118 H262 M254 111 L262 118 L254 125"/><g class="g-sections"><rect class="g-accf" x="284" y="54.2" width="8" height="8" rx="2" style="--i:0"/><rect class="g-soft2" x="300" y="56" width="45.1" height="4.4" rx="2.2" style="--i:0"/><rect class="g-accf" x="284" y="76.2" width="8" height="8" rx="2" style="--i:1"/><rect class="g-soft2" x="300" y="78" width="61.6" height="4.4" rx="2.2" style="--i:1"/><rect class="g-accf" x="284" y="98.2" width="8" height="8" rx="2" style="--i:2"/><rect class="g-soft2" x="300" y="100" width="69.5" height="4.4" rx="2.2" style="--i:2"/><rect class="g-accf" x="284" y="120.2" width="8" height="8" rx="2" style="--i:3"/><rect class="g-soft2" x="300" y="122" width="57.8" height="4.4" rx="2.2" style="--i:3"/><rect class="g-accf" x="284" y="142.2" width="8" height="8" rx="2" style="--i:4"/><rect class="g-soft2" x="300" y="144" width="65.2" height="4.4" rx="2.2" style="--i:4"/><rect class="g-accf" x="284" y="164.2" width="8" height="8" rx="2" style="--i:5"/><rect class="g-soft2" x="300" y="166" width="62.8" height="4.4" rx="2.2" style="--i:5"/></g><text class="g-txt" x="36" y="226">walls of text</text><text class="g-txt g-txt-acc" x="444" y="226" text-anchor="end">short answers · 6 sections</text></svg></div>
+            <div class="card-body">
+              <p class="eyebrow">2025–26 · Production AI agent · Tech lead</p>
+              <h3 class="card-title"><a class="card-link" href="#cs-chatbot" data-cs="chatbot">Specialist Support Chatbot</a></h3>
+              <p class="card-one">Agents said “wall of text, then abandon.” I rebuilt the answers into a format they act on, and other agents adopted the template.</p>
+              <ul class="card-stats"><li><b>Six-section</b> answer format</li><li><b>Shorter</b> by design</li><li><b>Template</b> reused by other agents</li></ul>
+              <span class="card-cta" aria-hidden="true">Case study <span class="card-cta-arrow">→</span></span>
+            </div>
+          </article>
+          <article class="card card-6 reveal" id="card-cost">
+            <div class="card-art"><svg class="glyph" viewBox="0 0 480 240" aria-hidden="true" focusable="false" data-glyph="cost"><g class="g-bars"><rect class="g-soft" x="40" y="124" width="22" height="40" rx="2" style="--i:0"/><rect class="g-soft" x="68" y="94" width="22" height="70" rx="2" style="--i:1"/><rect class="g-soft" x="96" y="108" width="22" height="56" rx="2" style="--i:2"/><rect class="g-soft" x="124" y="76" width="22" height="88" rx="2" style="--i:3"/></g><path class="g-ink" d="M170 120 H196"/><circle class="g-ink" cx="183" cy="110" r="2"/><circle class="g-ink" cx="183" cy="130" r="2"/><g class="g-sections"><rect class="g-soft2" x="220" y="76" width="14" height="14" rx="3" style="--i:0"/><rect class="g-soft2" x="242" y="76" width="14" height="14" rx="3" style="--i:0"/><rect class="g-soft2" x="264" y="76" width="14" height="14" rx="3" style="--i:0"/><rect class="g-soft2" x="286" y="76" width="14" height="14" rx="3" style="--i:0"/><rect class="g-soft2" x="220" y="98" width="14" height="14" rx="3" style="--i:1"/><rect class="g-soft2" x="242" y="98" width="14" height="14" rx="3" style="--i:1"/><rect class="g-soft2" x="264" y="98" width="14" height="14" rx="3" style="--i:1"/><rect class="g-soft2" x="286" y="98" width="14" height="14" rx="3" style="--i:1"/><rect class="g-soft2" x="220" y="120" width="14" height="14" rx="3" style="--i:2"/><rect class="g-soft2" x="242" y="120" width="14" height="14" rx="3" style="--i:2"/><rect class="g-soft2" x="264" y="120" width="14" height="14" rx="3" style="--i:2"/><rect class="g-soft2" x="286" y="120" width="14" height="14" rx="3" style="--i:2"/><rect class="g-soft2" x="220" y="142" width="14" height="14" rx="3" style="--i:3"/><rect class="g-soft2" x="242" y="142" width="14" height="14" rx="3" style="--i:3"/><rect class="g-soft2" x="264" y="142" width="14" height="14" rx="3" style="--i:3"/><rect class="g-soft2" x="286" y="142" width="14" height="14" rx="3" style="--i:3"/></g><path class="g-ink" d="M330 112 H354 M330 128 H354"/><circle class="g-ring" cx="404" cy="120" r="26"/><rect class="g-accf" x="384" y="100" width="40" height="40" rx="9"/><text class="g-txt" x="444" y="40" text-anchor="end">weekly · reconciled</text><text class="g-txt" x="40" y="226">cost</text><text class="g-txt" x="220" y="226">tasks</text><text class="g-txt g-txt-acc" x="444" y="226" text-anchor="end">per task</text></svg></div>
+            <div class="card-body">
+              <p class="eyebrow">2026 · Financial model + dashboard</p>
+              <h3 class="card-title"><a class="card-link" href="#cs-cost" data-cs="cost">Cost-Per-Task Model</a></h3>
+              <p class="card-one">The org's first model of what a unit of support work costs, in-house and at vendors, so automation gets judged against real money.</p>
+              <ul class="card-stats"><li><b>Exec</b> validated</li><li><b>Handed</b> to the finance team</li><li><b>Reconciled</b> before publish</li></ul>
+              <span class="card-cta" aria-hidden="true">Case study <span class="card-cta-arrow">→</span></span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <dialog class="cs" id="cs-migration" aria-labelledby="cs-migration-title">
+        <article class="cs-sheet">
+          <div class="cs-top"><p class="eyebrow">2025 · Program + business case</p><a class="cs-close" href="#card-migration" data-cs-close>Close <kbd>Esc</kbd></a></div>
+          <h3 class="cs-title" id="cs-migration-title">Partner API Migration</h3>
+          <p class="cs-one">A POS partner sunset its API. I sized the loss, wrote the funding case, and ran the program that kept nearly all of the revenue, under budget.</p>
+          <div class="cs-art"><svg class="glyph" viewBox="0 0 480 240" aria-hidden="true" focusable="false" data-glyph="migration"><path class="g-ink g-faint" d="M36 196 H444"/><path class="g-ink g-dash" d="M372 44 V196"/><text class="g-txt" x="372" y="32" text-anchor="middle">sunset</text><path class="g-ink g-flow g-faint2" d="M36 66 C150 70 252 134 372 194"/><path class="g-acc g-draw" pathLength="1" d="M36 194 C150 190 252 96 372 72 L444 70"/><circle class="g-node g-node-acc" cx="444" cy="70" r="6.5"/><text class="g-txt" x="36" y="226">old api · sunsetting</text><text class="g-txt g-txt-acc" x="444" y="226" text-anchor="end">moved in time</text></svg></div>
+          <dl class="cs-stats"><div><dt>Timeline</dt><dd>8 months</dd></div><div><dt>Revenue retained</dt><dd>Nearly all</dd></div><div><dt>Budget</dt><dd>Under</dd></div><div><dt>Escalations</dt><dd>Daily → a few a week</dd></div></dl>
+          <div class="cs-body"><section><h4>Context</h4><p>A major POS partner deprecated its v1 API with a large base of active stores still on it, and significant monthly merchant revenue exposed if they didn't move in time. Organic outreach was moving a small fraction of them each week, nowhere near the deadline.</p></section><section><h4>What I built</h4><p>I co-authored the funding request: sized the risk, modeled four investment options, and recommended white-glove vendor support for the highest-revenue stores. Then I designed the operating model end to end (CRM-routed queues, a fixed follow-up cadence, daily outreach targets, training and escalation paths) and built the dashboard that ran the program, with the full funnel and the revenue at every stage in one view.</p></section><section><h4>The hard part</h4><p>Deciding where not to spend. White-glove help for every store would have cost far more for little extra revenue, so the plan put the vendor pod on the highest-revenue stores and left the long tail to lighter-touch outreach. Then the pod had to handle a tricky migration without flooding the team with escalations, so I built its training (guides, screenshots, videos, an FAQ) and coached its lead.</p></section><section><h4>Outcome</h4><p>Nearly all of the at-risk revenue kept, delivered under budget. Escalations fell from daily to a few a week, and the training behind the migration earned a Merchant Services Excellence Award.</p></section></div>
+          <ul class="tags" aria-label="Stack"><li>Business case</li><li>Operating model</li><li>Snowflake</li><li>Sigma</li><li>Salesforce</li><li>Vendor pod</li></ul>
+          <nav class="cs-nav" aria-label="More case studies"><a class="cs-prev" href="#cs-cost" data-cs="cost"><span class="cs-nav-k">← Previous</span><span class="cs-nav-t">Cost-Per-Task Model</span></a><a class="cs-next" href="#cs-enablement" data-cs="enablement"><span class="cs-nav-k">Next →</span><span class="cs-nav-t">AI Enablement, Run Like a Product</span></a></nav>
+        </article>
+      </dialog>
+      <dialog class="cs" id="cs-enablement" aria-labelledby="cs-enablement-title">
+        <article class="cs-sheet">
+          <div class="cs-top"><p class="eyebrow">2025–26 · Program + live workshops</p><a class="cs-close" href="#card-enablement" data-cs-close>Close <kbd>Esc</kbd></a></div>
+          <h3 class="cs-title" id="cs-enablement-title">AI Enablement, Run Like a Product</h3>
+          <p class="cs-one">From a leadership-summit workshop to an org-wide series where people from the business demo production work they shipped.</p>
+          <div class="cs-art"><svg class="glyph" viewBox="0 0 480 240" aria-hidden="true" focusable="false" data-glyph="enablement"><circle class="g-ink g-faint g-dash" cx="240" cy="116" r="76"/><g class="g-arcs"><path class="g-acc g-arc" style="--i:0" pathLength="1" d="M262.2 43.3 A76 76 0 0 1 312.7 93.8"/><path class="g-acc g-head" style="--i:0" d="M314.5 85.9 L312.7 93.8 L306.8 88.3"/><path class="g-acc g-arc" style="--i:1" pathLength="1" d="M312.7 138.2 A76 76 0 0 1 262.2 188.7"/><path class="g-acc g-head" style="--i:1" d="M270.1 190.5 L262.2 188.7 L267.7 182.8"/><path class="g-acc g-arc" style="--i:2" pathLength="1" d="M217.8 188.7 A76 76 0 0 1 167.3 138.2"/><path class="g-acc g-head" style="--i:2" d="M165.5 146.1 L167.3 138.2 L173.2 143.7"/><path class="g-acc g-arc" style="--i:3" pathLength="1" d="M167.3 93.8 A76 76 0 0 1 217.8 43.3"/><path class="g-acc g-head" style="--i:3" d="M209.9 41.5 L217.8 43.3 L212.3 49.2"/></g><circle class="g-node g-node-acc" cx="240" cy="40" r="6.5"/><text class="g-txt" x="240" y="24" text-anchor="middle">01</text><circle class="g-node g-node-acc" cx="316" cy="116" r="6.5"/><text class="g-txt" x="332" y="120" text-anchor="start">02</text><circle class="g-node g-node-acc" cx="240" cy="192" r="6.5"/><text class="g-txt" x="240" y="218" text-anchor="middle">03</text><circle class="g-node g-node-acc" cx="164" cy="116" r="6.5"/><text class="g-txt" x="148" y="120" text-anchor="end">04</text><text class="g-num" x="240" y="124" text-anchor="middle">379</text><text class="g-txt" x="240" y="144" text-anchor="middle">reviewed</text></svg></div>
+          <dl class="cs-stats"><div><dt>Pull requests reviewed</dt><dd>379</dd></div><div><dt>Session size</dt><dd>70 to 100+</dd></div><div><dt>Recognition</dt><dd>Excellence Award</dd></div><div><dt>Measured by</dt><dd>Who reaches each step</dd></div></dl>
+          <div class="cs-body"><section><h4>Context</h4><p>Most AI training produces a good afternoon and no change in how work gets done. I co-designed and co-facilitated the first workshop, for senior leaders at the org's leadership summit, then built an org-wide series for an operations organization.</p></section><section><h4>What I built</h4><p>A four-phase framework leaders reuse, with a hands-on lab where each leader shipped a working AI solution in the room. Then a series where every session ships something people keep using: a skill, a template, a shared team setup. Session four was a builder showcase: people from the business demoed production work they had shipped, and I checked each merge record before describing their work to their executives.</p></section><section><h4>The hard part</h4><p>Access and hands-on work in the same session deliver neither. A domain owner showed me that midway through, so one planned session became two parts, starting with access and five words: repository, branch, commit, pull request, merge. The line that unlocks a non-technical room is reversibility: everything can be undone, and you're not an admin. When the first attendee hit a wall in the access flow, the path was corrected with screenshots that afternoon, and every access request was granted by the next morning.</p></section><section><h4>Outcome</h4><div><p>Sessions of 70 to 100+ people, a Merchant Services Excellence Award for the leadership workshop, follow-on AI projects in several of the teams that attended, and a series built to count who gets through each step.</p><p class="cs-more"><a class="link-arrow" href="work/ai-adoption-program.html">Read the full write-up <span aria-hidden="true">→</span></a></p></div></section></div>
+          <ul class="tags" aria-label="Stack"><li>Curriculum design</li><li>Live facilitation</li><li>AI coding agents</li><li>GitHub</li><li>Adoption metrics</li></ul>
+          <nav class="cs-nav" aria-label="More case studies"><a class="cs-prev" href="#cs-migration" data-cs="migration"><span class="cs-nav-k">← Previous</span><span class="cs-nav-t">Partner API Migration</span></a><a class="cs-next" href="#cs-mapping" data-cs="mapping"><span class="cs-nav-k">Next →</span><span class="cs-nav-t">Merchant Mapping Engine</span></a></nav>
+        </article>
+      </dialog>
+      <dialog class="cs" id="cs-mapping" aria-labelledby="cs-mapping-title">
+        <article class="cs-sheet">
+          <div class="cs-top"><p class="eyebrow">2025–26 · Full-stack product</p><a class="cs-close" href="#card-mapping" data-cs-close>Close <kbd>Esc</kbd></a></div>
+          <h3 class="cs-title" id="cs-mapping-title">Merchant Mapping Engine</h3>
+          <p class="cs-one">Turned a multi-day spreadsheet workflow into a real-time product, and fixed the driver-level bugs that stall teams for weeks.</p>
+          <div class="cs-art"><svg class="glyph" viewBox="0 0 480 240" aria-hidden="true" focusable="false" data-glyph="mapping"><g class="g-rows"><rect class="g-soft" x="44" y="26" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="26" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="44.6" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="44.6" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="63.2" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="63.2" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="81.8" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="81.8" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="100.4" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="100.4" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="119" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="119" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="137.6" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="137.6" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="156.2" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="156.2" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="174.8" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="174.8" width="38" height="9" rx="2"/><rect class="g-soft" x="44" y="193.4" width="22" height="9" rx="2"/><rect class="g-soft" x="70" y="193.4" width="38" height="9" rx="2"/></g><g class="g-links"><path class="g-ink g-faint" d="M114 30.5 C250 30.5 290 50 416 50"/><path class="g-acc g-flow" d="M114 49.1 C250 49.1 290 50 416 50"/><path class="g-ink g-faint" d="M114 67.7 C250 67.7 290 94 416 94"/><path class="g-ink g-faint" d="M114 86.3 C250 86.3 290 50 416 50"/><path class="g-acc g-flow" d="M114 104.9 C250 104.9 290 94 416 94"/><path class="g-ink g-faint" d="M114 123.5 C250 123.5 290 94 416 94"/><path class="g-ink g-faint" d="M114 142.1 C250 142.1 290 138 416 138"/><path class="g-ink g-faint" d="M114 160.7 C250 160.7 290 138 416 138"/><path class="g-acc g-flow" d="M114 179.3 C250 179.3 290 182 416 182"/><path class="g-ink g-faint" d="M114 197.9 C250 197.9 290 182 416 182"/></g><g class="g-nodes"><circle class="g-node" cx="428" cy="50" r="9"/><circle class="g-node" cx="428" cy="94" r="9"/><circle class="g-node" cx="428" cy="138" r="9"/><circle class="g-node" cx="428" cy="182" r="9"/></g><text class="g-txt" x="44" y="226">spreadsheets · days</text><text class="g-txt g-txt-acc" x="444" y="226" text-anchor="end">live</text></svg></div>
+          <dl class="cs-stats"><div><dt>Turnaround</dt><dd>Days → real time</dd></div><div><dt>Stack</dt><dd>React + Fastify + Snowflake</dd></div><div><dt>Ownership</dt><dd>Declared package owner</dd></div><div><dt>Now</dt><dd>Parked. Another team took the problem on</dd></div></dl>
+          <div class="cs-body"><section><h4>Context</h4><p>Merchant-to-account mapping lived in spreadsheets, with turnaround measured in days.</p></section><section><h4>What I built</h4><p>A dual-stack product: a React frontend, a Fastify backend-for-frontend, and Snowflake underneath. I was the declared package owner, and it moved inside the broader workforce platform.</p></section><section><h4>The hard part</h4><p>The bugs a team loses weeks to, fixed at the driver level: a snowflake-sdk browser-auth race that looped and opened multiple tabs (solved with promise-based connection locking), a typed callback that silently terminated the warehouse connection, and a silent row cap on the AI query service (solved with split queries and a truncation banner).</p></section><section><h4>Outcome</h4><p>It ran in production across the merchant programs it maps, with most phase-1 features live. In October 2026 another team took the problem on, so I parked it.</p></section></div>
+          <ul class="tags" aria-label="Stack"><li>React</li><li>Fastify</li><li>snowflake-sdk</li><li>Prometheus</li><li>GraphQL</li></ul>
+          <nav class="cs-nav" aria-label="More case studies"><a class="cs-prev" href="#cs-enablement" data-cs="enablement"><span class="cs-nav-k">← Previous</span><span class="cs-nav-t">AI Enablement, Run Like a Product</span></a><a class="cs-next" href="#cs-workforce" data-cs="workforce"><span class="cs-nav-k">Next →</span><span class="cs-nav-t">Workforce Operations Platform</span></a></nav>
+        </article>
+      </dialog>
+      <dialog class="cs" id="cs-workforce" aria-labelledby="cs-workforce-title">
+        <article class="cs-sheet">
+          <div class="cs-top"><p class="eyebrow">2025–26 · Production platform</p><a class="cs-close" href="#card-workforce" data-cs-close>Close <kbd>Esc</kbd></a></div>
+          <h3 class="cs-title" id="cs-workforce-title">Workforce Operations Platform</h3>
+          <p class="cs-one">One real-time view of queues, service levels and staffing across outsourced vendors.</p>
+          <div class="cs-art"><svg class="glyph" viewBox="0 0 480 240" aria-hidden="true" focusable="false" data-glyph="workforce"><g class="g-bars"><rect class="g-soft" x="32" y="175.9" width="6" height="28.1" rx="1.5" style="--i:0"/><rect class="g-soft" x="42.4" y="178.1" width="6" height="25.9" rx="1.5" style="--i:1"/><rect class="g-soft" x="52.8" y="169.2" width="6" height="34.8" rx="1.5" style="--i:2"/><rect class="g-soft" x="63.2" y="177.5" width="6" height="26.5" rx="1.5" style="--i:3"/><rect class="g-soft" x="73.6" y="167.7" width="6" height="36.3" rx="1.5" style="--i:4"/><rect class="g-soft" x="84" y="168.2" width="6" height="35.8" rx="1.5" style="--i:5"/><rect class="g-soft" x="94.4" y="171.4" width="6" height="32.6" rx="1.5" style="--i:6"/><rect class="g-soft" x="104.8" y="157.3" width="6" height="46.7" rx="1.5" style="--i:7"/><rect class="g-soft" x="115.2" y="164" width="6" height="40" rx="1.5" style="--i:8"/><rect class="g-soft" x="125.6" y="147.3" width="6" height="56.7" rx="1.5" style="--i:9"/><rect class="g-soft" x="136" y="152.3" width="6" height="51.7" rx="1.5" style="--i:10"/><rect class="g-soft" x="146.4" y="145.5" width="6" height="58.5" rx="1.5" style="--i:11"/><rect class="g-soft" x="156.8" y="126" width="6" height="78" rx="1.5" style="--i:12"/><rect class="g-soft" x="167.2" y="101.6" width="6" height="102.4" rx="1.5" style="--i:13"/><rect class="g-soft" x="177.6" y="127.9" width="6" height="76.1" rx="1.5" style="--i:14"/><rect class="g-soft" x="188" y="119.7" width="6" height="84.3" rx="1.5" style="--i:15"/><rect class="g-soft" x="198.4" y="97.8" width="6" height="106.2" rx="1.5" style="--i:16"/><rect class="g-soft" x="208.8" y="82.2" width="6" height="121.8" rx="1.5" style="--i:17"/><rect class="g-soft" x="219.2" y="103.2" width="6" height="100.8" rx="1.5" style="--i:18"/><rect class="g-soft" x="229.6" y="116.2" width="6" height="87.8" rx="1.5" style="--i:19"/><rect class="g-soft" x="240" y="97" width="6" height="107" rx="1.5" style="--i:20"/><rect class="g-soft" x="250.4" y="142.7" width="6" height="61.3" rx="1.5" style="--i:21"/><rect class="g-soft" x="260.8" y="119.5" width="6" height="84.5" rx="1.5" style="--i:22"/><rect class="g-soft" x="271.2" y="146.5" width="6" height="57.5" rx="1.5" style="--i:23"/><rect class="g-soft" x="281.6" y="156.7" width="6" height="47.3" rx="1.5" style="--i:24"/><rect class="g-soft" x="292" y="161.6" width="6" height="42.4" rx="1.5" style="--i:25"/><rect class="g-soft" x="302.4" y="159" width="6" height="45" rx="1.5" style="--i:26"/><rect class="g-soft" x="312.8" y="145.5" width="6" height="58.5" rx="1.5" style="--i:27"/><rect class="g-soft" x="323.2" y="157.8" width="6" height="46.2" rx="1.5" style="--i:28"/><rect class="g-soft" x="333.6" y="139.4" width="6" height="64.6" rx="1.5" style="--i:29"/><rect class="g-soft" x="344" y="130.3" width="6" height="73.7" rx="1.5" style="--i:30"/><rect class="g-soft" x="354.4" y="136.6" width="6" height="67.4" rx="1.5" style="--i:31"/><rect class="g-soft" x="364.8" y="133.1" width="6" height="70.9" rx="1.5" style="--i:32"/><rect class="g-soft" x="375.2" y="155.9" width="6" height="48.1" rx="1.5" style="--i:33"/><rect class="g-soft" x="385.6" y="163.8" width="6" height="40.2" rx="1.5" style="--i:34"/><rect class="g-soft" x="396" y="167.6" width="6" height="36.4" rx="1.5" style="--i:35"/><rect class="g-soft" x="406.4" y="164.4" width="6" height="39.6" rx="1.5" style="--i:36"/><rect class="g-soft" x="416.8" y="172.5" width="6" height="31.5" rx="1.5" style="--i:37"/><rect class="g-soft" x="427.2" y="175.9" width="6" height="28.1" rx="1.5" style="--i:38"/><rect class="g-soft" x="437.6" y="172.4" width="6" height="31.6" rx="1.5" style="--i:39"/></g><path class="g-ink g-dash" d="M32 160.9 L38.9 161.4 L45.9 160.9 L52.8 159.6 L59.7 159.1 L66.7 158 L73.6 156.8 L80.5 155.2 L87.5 152.1 L94.4 149.2 L101.3 146.9 L108.3 142.4 L115.2 138.2 L122.1 132.1 L129.1 126.9 L136 121 L142.9 113.7 L149.9 107.7 L156.8 100.7 L163.7 93 L170.7 86.7 L177.6 81.7 L184.5 77.5 L191.5 73.2 L198.4 70.7 L205.3 69.9 L212.3 69.9 L219.2 71.9 L226.1 75.3 L233.1 79.7 L240 84.6 L246.9 90.7 L253.9 97.2 L260.8 104.3 L267.7 111 L274.7 117.4 L281.6 124.7 L288.5 130.1 L295.5 135 L302.4 138.1 L309.3 141.1 L316.3 141.1 L323.2 138 L330.1 133.9 L337.1 128.1 L344 121 L350.9 114.6 L357.9 109.5 L364.8 108.7 L371.7 111 L378.7 116.4 L385.6 124.8 L392.5 134 L399.5 142.3 L406.4 148.8 L413.3 154.1 L420.3 156.9 L427.2 159.3 L434.1 161.2 L441.1 161.4 L448 161.4"/><path class="g-acc g-draw" pathLength="1" d="M32 163.5 L38.9 163.1 L45.9 161.6 L52.8 161 L59.7 161.1 L66.7 159.9 L73.6 158.4 L80.5 156.2 L87.5 154.3 L94.4 151.5 L101.3 148.1 L108.3 143.7 L115.2 139.4 L122.1 134.2 L129.1 128.8 L136 122.9 L142.9 116.2 L149.9 108.8 L156.8 101.8 L163.7 94.9 L170.7 88.3 L177.6 82.7 L184.5 78.5 L191.5 74.7 L198.4 72.5 L205.3 72.1 L212.3 72.1 L219.2 73.9 L226.1 76.7 L233.1 80.7 L240 86.3 L246.9 92.1 L253.9 99.2 L260.8 106.6 L267.7 113.1 L274.7 119.2 L281.6 126.4 L288.5 131.9 L295.5 136.7 L302.4 140.5 L309.3 142.4 L316.3 142.6 L323.2 139.9 L330.1 136.3 L337.1 130 L344 121.9 L350.9 116 L357.9 111.4 L364.8 109.9 L371.7 112.4 L378.7 118.2 L385.6 126.8 L392.5 135.1 L399.5 143.9 L406.4 150.2 L413.3 156.1 L420.3 159.6 L427.2 161.2 L434.1 162.5 L441.1 163.6 L448 163.7"/><g class="g-callout"><path class="g-ink" d="M204 44 V70"/><text class="g-txt g-txt-acc" x="210" y="40">Erlang C staffing</text></g></svg></div>
+          <dl class="cs-stats"><div><dt>Data</dt><dd>Live Snowflake</dd></div><div><dt>Staffing math</dt><dd>Erlang C</dd></div><div><dt>Used by</dt><dd>Workforce and vendor-operations teams</dd></div><div><dt>Now</dt><dd>Winding down. The need moved</dd></div></dl>
+          <div class="cs-body"><section><h4>Context</h4><p>Support ran many queues across multiple outsourced vendors on a legacy SaaS tool, and the numbers that mattered were spread across systems that didn't agree with each other.</p></section><section><h4>What I built</h4><p>A production workforce platform that pulls those sources into one operating surface: dashboard pages covering queue health, SLA, and Erlang C staffing on live Snowflake data. Micro-frontend architecture, plus a typed component library published to the internal registry.</p></section><section><h4>The hard part</h4><p>Numbers people trust. The upstream systems didn't agree on names, so exact matches were rare; fuzzy matching closed nearly all of the gap. Later, a “fresher” copy of a source table turned out to drop the column one metric depended on, and a drop-in swap would have silently pushed that metric to 100%. A column-by-column parity check caught it, and it now runs before any table swap.</p></section><section><h4>Outcome</h4><p>Workforce and vendor-operations teams used it. By late 2026 the need had moved, so I’m winding it down.</p></section></div>
+          <ul class="tags" aria-label="Stack"><li>React 18</li><li>TypeScript</li><li>Zustand</li><li>Snowflake</li><li>Recharts</li><li>Erlang C</li></ul>
+          <nav class="cs-nav" aria-label="More case studies"><a class="cs-prev" href="#cs-mapping" data-cs="mapping"><span class="cs-nav-k">← Previous</span><span class="cs-nav-t">Merchant Mapping Engine</span></a><a class="cs-next" href="#cs-chatbot" data-cs="chatbot"><span class="cs-nav-k">Next →</span><span class="cs-nav-t">Specialist Support Chatbot</span></a></nav>
+        </article>
+      </dialog>
+      <dialog class="cs" id="cs-chatbot" aria-labelledby="cs-chatbot-title">
+        <article class="cs-sheet">
+          <div class="cs-top"><p class="eyebrow">2025–26 · Production AI agent · Tech lead</p><a class="cs-close" href="#card-chatbot" data-cs-close>Close <kbd>Esc</kbd></a></div>
+          <h3 class="cs-title" id="cs-chatbot-title">Specialist Support Chatbot</h3>
+          <p class="cs-one">Agents said “wall of text, then abandon.” I rebuilt the answers into a format they act on, and other agents adopted the template.</p>
+          <div class="cs-art"><svg class="glyph" viewBox="0 0 480 240" aria-hidden="true" focusable="false" data-glyph="chatbot"><g class="g-wall"><rect class="g-soft" x="36" y="26" width="128" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="37.2" width="140.9" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="48.4" width="133.5" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="59.6" width="143.4" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="70.8" width="144.3" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="82" width="120.8" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="93.2" width="118.6" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="104.4" width="153.2" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="115.6" width="128.9" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="126.8" width="127.8" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="138" width="159.8" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="149.2" width="137.8" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="160.4" width="153.1" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="171.6" width="138" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="182.8" width="144.8" height="4.4" rx="2.2"/><rect class="g-soft" x="36" y="194" width="70" height="4.4" rx="2.2"/></g><path class="g-ink" d="M214 118 H262 M254 111 L262 118 L254 125"/><g class="g-sections"><rect class="g-accf" x="284" y="54.2" width="8" height="8" rx="2" style="--i:0"/><rect class="g-soft2" x="300" y="56" width="45.1" height="4.4" rx="2.2" style="--i:0"/><rect class="g-accf" x="284" y="76.2" width="8" height="8" rx="2" style="--i:1"/><rect class="g-soft2" x="300" y="78" width="61.6" height="4.4" rx="2.2" style="--i:1"/><rect class="g-accf" x="284" y="98.2" width="8" height="8" rx="2" style="--i:2"/><rect class="g-soft2" x="300" y="100" width="69.5" height="4.4" rx="2.2" style="--i:2"/><rect class="g-accf" x="284" y="120.2" width="8" height="8" rx="2" style="--i:3"/><rect class="g-soft2" x="300" y="122" width="57.8" height="4.4" rx="2.2" style="--i:3"/><rect class="g-accf" x="284" y="142.2" width="8" height="8" rx="2" style="--i:4"/><rect class="g-soft2" x="300" y="144" width="65.2" height="4.4" rx="2.2" style="--i:4"/><rect class="g-accf" x="284" y="164.2" width="8" height="8" rx="2" style="--i:5"/><rect class="g-soft2" x="300" y="166" width="62.8" height="4.4" rx="2.2" style="--i:5"/></g><text class="g-txt" x="36" y="226">walls of text</text><text class="g-txt g-txt-acc" x="444" y="226" text-anchor="end">short answers · 6 sections</text></svg></div>
+          <dl class="cs-stats"><div><dt>Answer format</dt><dd>Six fixed sections</dd></div><div><dt>Answer length</dt><dd>Cut by design</dd></div><div><dt>Tested with</dt><dd>A live support team</dd></div><div><dt>Template</dt><dd>Reused by other agents</dd></div></dl>
+          <div class="cs-body"><section><h4>Context</h4><p>A production AI agent for merchant support specialists had an adoption problem, and I took on the fix. The feedback from the floor: “wall of text, then abandon.”</p></section><section><h4>What I built</h4><p>Rebuilt the prompt architecture around an enforced six-section answer: What This Means, Diagnostic Checklist, Action Matrix, Outreach Script, Still Stuck?, and CRM Reminder. Prose became something an agent can scan and act on.</p></section><section><h4>The hard part</h4><p>Format is the feature. Agents read under time pressure, so every answer leads with what to do next and keeps the same six sections, every time.</p></section><section><h4>Outcome</h4><p>The new format keeps answers to a fraction of their old length by design, and I tested it with a live support team. Other agents reuse the template.</p></section></div>
+          <ul class="tags" aria-label="Stack"><li>Enterprise AI agent platform</li><li>Prompt architecture</li><li>Adoption metrics</li></ul>
+          <nav class="cs-nav" aria-label="More case studies"><a class="cs-prev" href="#cs-workforce" data-cs="workforce"><span class="cs-nav-k">← Previous</span><span class="cs-nav-t">Workforce Operations Platform</span></a><a class="cs-next" href="#cs-cost" data-cs="cost"><span class="cs-nav-k">Next →</span><span class="cs-nav-t">Cost-Per-Task Model</span></a></nav>
+        </article>
+      </dialog>
+      <dialog class="cs" id="cs-cost" aria-labelledby="cs-cost-title">
+        <article class="cs-sheet">
+          <div class="cs-top"><p class="eyebrow">2026 · Financial model + dashboard</p><a class="cs-close" href="#card-cost" data-cs-close>Close <kbd>Esc</kbd></a></div>
+          <h3 class="cs-title" id="cs-cost-title">Cost-Per-Task Model</h3>
+          <p class="cs-one">The org's first model of what a unit of support work costs, in-house and at vendors, so automation gets judged against real money.</p>
+          <div class="cs-art"><svg class="glyph" viewBox="0 0 480 240" aria-hidden="true" focusable="false" data-glyph="cost"><g class="g-bars"><rect class="g-soft" x="40" y="124" width="22" height="40" rx="2" style="--i:0"/><rect class="g-soft" x="68" y="94" width="22" height="70" rx="2" style="--i:1"/><rect class="g-soft" x="96" y="108" width="22" height="56" rx="2" style="--i:2"/><rect class="g-soft" x="124" y="76" width="22" height="88" rx="2" style="--i:3"/></g><path class="g-ink" d="M170 120 H196"/><circle class="g-ink" cx="183" cy="110" r="2"/><circle class="g-ink" cx="183" cy="130" r="2"/><g class="g-sections"><rect class="g-soft2" x="220" y="76" width="14" height="14" rx="3" style="--i:0"/><rect class="g-soft2" x="242" y="76" width="14" height="14" rx="3" style="--i:0"/><rect class="g-soft2" x="264" y="76" width="14" height="14" rx="3" style="--i:0"/><rect class="g-soft2" x="286" y="76" width="14" height="14" rx="3" style="--i:0"/><rect class="g-soft2" x="220" y="98" width="14" height="14" rx="3" style="--i:1"/><rect class="g-soft2" x="242" y="98" width="14" height="14" rx="3" style="--i:1"/><rect class="g-soft2" x="264" y="98" width="14" height="14" rx="3" style="--i:1"/><rect class="g-soft2" x="286" y="98" width="14" height="14" rx="3" style="--i:1"/><rect class="g-soft2" x="220" y="120" width="14" height="14" rx="3" style="--i:2"/><rect class="g-soft2" x="242" y="120" width="14" height="14" rx="3" style="--i:2"/><rect class="g-soft2" x="264" y="120" width="14" height="14" rx="3" style="--i:2"/><rect class="g-soft2" x="286" y="120" width="14" height="14" rx="3" style="--i:2"/><rect class="g-soft2" x="220" y="142" width="14" height="14" rx="3" style="--i:3"/><rect class="g-soft2" x="242" y="142" width="14" height="14" rx="3" style="--i:3"/><rect class="g-soft2" x="264" y="142" width="14" height="14" rx="3" style="--i:3"/><rect class="g-soft2" x="286" y="142" width="14" height="14" rx="3" style="--i:3"/></g><path class="g-ink" d="M330 112 H354 M330 128 H354"/><circle class="g-ring" cx="404" cy="120" r="26"/><rect class="g-accf" x="384" y="100" width="40" height="40" rx="9"/><text class="g-txt" x="444" y="40" text-anchor="end">weekly · reconciled</text><text class="g-txt" x="40" y="226">cost</text><text class="g-txt" x="220" y="226">tasks</text><text class="g-txt g-txt-acc" x="444" y="226" text-anchor="end">per task</text></svg></div>
+          <dl class="cs-stats"><div><dt>Validated with</dt><dd>The senior director</dd></div><div><dt>Now</dt><dd>Handed to the finance team</dd></div><div><dt>Gate</dt><dd>Reconciled before publish</dd></div><div><dt>Privacy</dt><dd>Small groups suppressed</dd></div></dl>
+          <div class="cs-body"><section><h4>Context</h4><p>Every conversation about automating support, or moving it to a vendor, ran into the same gap: no one could say what a unit of support work actually cost.</p></section><section><h4>What I built</h4><p>The org's first cost-per-task model on live warehouse data: cost per touch and per completed task, in-house and vendor, with a lineage tab that shows the exact query and a worked example. After walking the senior director through it, I turned the spreadsheet into a durable dashboard with a weekly refresh.</p></section><section><h4>The hard part</h4><p>The inputs are compensation data. The dashboard never queries the warehouse; only pre-aggregated figures with small groups suppressed ever leave it, and each weekly refresh had to pass a reconciliation check before it was published.</p></section><section><h4>Outcome</h4><p>It gave the org its first defensible number for what support work cost, walked through with the senior director, in a dashboard with a weekly refresh instead of a one-off spreadsheet. Then its owner asked if the cost side was static. It was, and <a href="work/three-numbers.html">I rebuilt it</a>. It was signed off, used as the interim forecasting model, then handed to the finance team.</p></section></div>
+          <ul class="tags" aria-label="Stack"><li>Snowflake</li><li>SQL</li><li>Python</li><li>Apps Script</li><li>Static dashboard</li></ul>
+          <nav class="cs-nav" aria-label="More case studies"><a class="cs-prev" href="#cs-chatbot" data-cs="chatbot"><span class="cs-nav-k">← Previous</span><span class="cs-nav-t">Specialist Support Chatbot</span></a><a class="cs-next" href="#cs-migration" data-cs="migration"><span class="cs-nav-k">Next →</span><span class="cs-nav-t">Partner API Migration</span></a></nav>
+        </article>
+      </dialog>
+      <div class="trail trail-scorpion" aria-hidden="true"><svg class="walker" data-animal="scorpion" viewBox="0 0 100 60" focusable="false"><use href="assets/critters.svg#scorpion"/></svg></div>
+      <div class="bed bed-right reveal" aria-hidden="true"><svg class="flora flip" viewBox="0 0 64 62" style="--h:32px" focusable="false"><use href="assets/bloom.svg#threeawn"/></svg><svg class="flora" viewBox="0 0 100 82" style="--h:46px" focusable="false"><use href="assets/bloom.svg#brittlebush-b"/></svg><svg class="plant" viewBox="0 0 100 76" style="--h:48px" focusable="false"><use href="assets/bloom.svg#claret-cup"/></svg><svg class="flora" viewBox="0 0 70 136" style="--h:92px" focusable="false"><use href="assets/desert.svg#penstemon"/></svg></div>
+    </section>
+
+    <!-- =========================== HOW I BUILD =========================== -->
+    <section class="section section-tint" id="build" aria-labelledby="build-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num">04</span> How I build</p>
+          <h2 class="section-title" id="build-title">I build in Claude Code every day, and I run it <em>like a team.</em></h2>
+          <p class="section-lede">I give it what I'd give any team: a playbook, shared memory, the right tools, and a review before anything ships. Most of it is public, so you can check the work.</p>
+          <div class="head-illo" aria-hidden="true"><svg class="illo illo-agave" viewBox="0 0 200 306" focusable="false"><use href="assets/desert.svg#agave"/></svg></div>
+        </header>
+
+        <div class="build">
+          <div class="build-side">
+            <figure class="portrait portrait-wide reveal">
+              <picture>
+                <source srcset="assets/claude-code-card.webp" type="image/webp">
+                <img src="assets/claude-code-card.jpg" alt="The Claude Code power-user package on a wooden desk: a card from Anthropic's Claude Code team, an orange Claude Code plush wearing a brown hat, an enamel pin, a sticker pack and a black cap with the Claude Code mascot." width="1200" height="900" loading="lazy" decoding="async">
+              </picture>
+              <figcaption><span class="fig">Fig. 1</span> What Anthropic's Claude Code team sent: a card, a plush, a pin, stickers and a cap. Phoenix, 2026.</figcaption>
+            </figure>
+            <figure class="pull reveal">
+              <blockquote>
+                <p class="pull-lead">We're making it official: you're a Claude Code power user.</p>
+                <p>You're one of Claude Code's top users, and we wouldn't be here without you. Thank you for building with us.</p>
+              </blockquote>
+              <figcaption>The Claude Code team at Anthropic</figcaption>
+            </figure>
+          </div>
+
+          <div class="build-main">
+            <ol class="steps">
+              <li class="step reveal">
+                <span class="step-n">Fleet</span>
+                <p>Big builds run as a fleet of Claude agents in Claude Code. On <a href="starship.html">Starship Explorer</a>, an orchestrator wrote the design contracts, Sonnet and Opus agents built in parallel lanes on separate files, and nothing merged until a reviewer signed off on types, functional tests, real-GPU screenshots and a frame-time budget. <a href="https://github.com/desertcache/starship" target="_blank" rel="noopener">The contracts and gates are in the repo.</a></p>
+              </li>
+              <li class="step reveal">
+                <span class="step-n">Skills</span>
+                <p>Work I repeat becomes a skill: a written procedure with its own checks, so every run goes the same way. Mine brief a session, run a retro, red-team a plan, <a href="work/painted-skyline.html">paint the mountain at the top of this page</a>, and publish this site's <a href="blog/index.html">Hill Money Watch</a> digest through a script that rejects any draft that breaks the contract.</p>
+              </li>
+              <li class="step reveal">
+                <span class="step-n">Hooks</span>
+                <p>Hooks do what shouldn't depend on anyone remembering: each session opens with the project's state already loaded, and every commit is logged for the retro.</p>
+              </li>
+              <li class="step reveal">
+                <span class="step-n">Memory</span>
+                <p>Decisions, error patterns and fixes carry over between sessions, and a mistake that shows up three times becomes a written rule. I open-sourced the core of it as <a href="https://github.com/desertcache/agent-os" target="_blank" rel="noopener">agent-os</a>: hooks, skills, memory and a session lifecycle for Claude Code.</p>
+              </li>
+              <li class="step reveal">
+                <span class="step-n">MCP</span>
+                <p>MCP servers give agents real tools instead of guesses: a browser to test in, current library docs, the data a task needs. When nothing fits, I build the server.</p>
+              </li>
+              <li class="step reveal">
+                <span class="step-n">Evals</span>
+                <p>Model changes pass a test before they ship. On the copilot, a retrieval change had to rescue questions that used to come back empty without pushing a right answer down. The answer bar on this page is scored on questions written before any model saw them: right first 81% of the time, in the top three 93%, and a test fails if an edit lowers either. <a href="work/answer-finder.html">How it was evaluated.</a></p>
+              </li>
+            </ol>
+            <p class="build-more"><a class="link-arrow" href="https://github.com/desertcache/agent-os" target="_blank" rel="noopener">agent-os, my Claude Code setup <span aria-hidden="true">↗</span></a><a class="link-arrow" href="https://github.com/desertcache" target="_blank" rel="noopener">All my public repos <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </div>
+      </div>
+      <div class="trail trail-quail" aria-hidden="true"><svg class="walker" data-animal="quail" viewBox="0 0 80 61" focusable="false"><use href="assets/critters.svg#quail"/></svg><svg class="walker" data-animal="chick" data-gap="0.95" style="--i:1" viewBox="0 0 38 32" focusable="false"><use href="assets/critters.svg#chick"/></svg><svg class="walker" data-animal="chick" data-gap="0.66" style="--i:2" viewBox="0 0 38 32" focusable="false"><use href="assets/critters.svg#chick"/></svg><svg class="walker" data-animal="chick" data-gap="0.66" style="--i:3" viewBox="0 0 38 32" focusable="false"><use href="assets/critters.svg#chick"/></svg></div>
+      <div class="bed bed-left reveal" aria-hidden="true"><svg class="flora flip" viewBox="0 0 110 76" style="--h:38px" focusable="false"><use href="assets/desert.svg#poppies"/></svg><svg class="flora flip" viewBox="0 0 70 136" style="--h:84px" focusable="false"><use href="assets/desert.svg#penstemon"/></svg><svg class="plant" viewBox="0 0 140 162" style="--h:44px" focusable="false"><use href="assets/desert.svg#barrel"/></svg></div>
+    </section>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num">05</span> Background</p>
+          <h2 class="section-title" id="about-title">From the ER to production code <em>in eleven years.</em></h2>
+          <p class="section-lede">Most engineers don't have this path: ER scribe lead, then EMT and crisis-team lead, then operations, then production code. The pattern: every role ran the operations the next one automated.</p>
+          <div class="head-illo" aria-hidden="true"><svg class="illo illo-palo" viewBox="0 0 400 342" focusable="false"><use href="assets/desert.svg#palo-verde"/></svg></div>
+        </header>
+
+        <div class="about">
+          <aside class="about-side reveal">
+            <figure class="portrait">
+              <picture>
+                <source srcset="assets/headshot-600.webp" type="image/webp">
+                <img src="assets/headshot-600.jpg" alt="Samuel Bates in a brown cowboy hat with a sheriff's star, glasses, and a mustache" width="600" height="600" loading="lazy" decoding="async">
+              </picture>
+              <figcaption><span class="fig">Fig. 2</span> Phoenix, 2026. Same hat I wore to win an internal training award. Worked then. Still works.</figcaption>
+            </figure>
+          </aside>
+
+          <div class="about-main">
+            <div class="recognition reveal">
+              <h3 class="recognition-title">Recognition</h3>
+              <ul>
+                <li><span class="award-mark" aria-hidden="true">CC</span><span><b>Claude Code power user</b>, 2026: recognized by Anthropic's Claude Code team as one of Claude Code's top users.</span></li>
+                <li><span class="award-mark" aria-hidden="true">PR</span><span><b>360 pull requests merged in 2026</b> across 16 repositories, most of them built with AI coding agents, and 379 reviewed from 37 people.</span></li>
+                <li><span class="award-mark" aria-hidden="true">VB</span><span><b>Volunteer build</b>, 2026: eleven weeks with an animal shelter in Glendale, from the first meeting to a tablet intake form and a new website. <a class="link-arrow" href="work/animal-shelter-intake.html">Read the story <span aria-hidden="true">→</span></a></span></li>
+              </ul>
+            </div>
+
+            <div class="recognition reveal">
+              <h3 class="recognition-title">How I work</h3>
+              <ul>
+                <li><span class="award-mark" aria-hidden="true">01</span><span><b>Measure on the real thing.</b> A test fixture hid four retrieval bugs; the real playbook exposed them.</span></li>
+                <li><span class="award-mark" aria-hidden="true">02</span><span><b>Two agreeing documents are one source.</b> Load the live page before trusting either.</span></li>
+                <li><span class="award-mark" aria-hidden="true">03</span><span><b>“The code exists” isn't “the user can do it.”</b> Before promising what an AI can resolve, list the actions it can actually reach.</span></li>
+                <li><span class="award-mark" aria-hidden="true">04</span><span><b>Count adoption, not attendance.</b> Every session ends with something people keep using, and I track who gets through each step.</span></li>
+                <li><span class="award-mark" aria-hidden="true">05</span><span><b>A fix is done when every copy is fixed.</b> Fetch it back from wherever people actually read it, then check it.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="trail trail-toad" aria-hidden="true"><svg class="walker" data-animal="toad" viewBox="0 0 85 46" focusable="false"><use href="assets/critters.svg#toad"/></svg></div>
+      <div class="bed bed-left reveal" aria-hidden="true"><svg class="plant" viewBox="0 0 92 124" style="--h:80px" focusable="false"><use href="assets/bloom.svg#cholla"/></svg><svg class="flora flip" viewBox="0 0 76 78" style="--h:38px" focusable="false"><use href="assets/bloom.svg#owls-clover"/></svg><svg class="flora flip" viewBox="0 0 132 62" style="--h:30px" focusable="false"><use href="assets/bloom.svg#poppies-c"/></svg><svg class="flora" viewBox="0 0 80 116" style="--h:64px" focusable="false"><use href="assets/desert.svg#lupine"/></svg></div>
+    </section>
+
+    <!-- ============================== TOOLKIT ============================== -->
+    <section class="section section-tint" id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num">06</span> Toolkit</p>
+          <h2 class="section-title" id="stack-title">What I <em>ship with.</em></h2>
+          <p class="section-lede">TypeScript, React, Node, Go, Fastify, Snowflake, plus Claude Code and Codex for building with AI.</p>
+          <div class="head-illo" aria-hidden="true"><svg class="illo illo-sedona" viewBox="0 0 620 302" focusable="false"><use href="assets/desert.svg#sedona"/></svg></div>
+        </header>
+      </div>
+      <div class="bed bed-right reveal" aria-hidden="true"><svg class="flora flip" viewBox="0 0 80 62" style="--h:34px" focusable="false"><use href="assets/bloom.svg#bluebells"/></svg><svg class="flora" viewBox="0 0 90 126" style="--h:70px" focusable="false"><use href="assets/desert.svg#globemallow"/></svg><svg class="flora flip" viewBox="0 0 110 62" style="--h:32px" focusable="false"><use href="assets/bloom.svg#sand-verbena"/></svg><svg class="plant" viewBox="0 0 112 268" style="--h:130px" focusable="false"><use href="assets/bloom.svg#yucca"/></svg></div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="head-illo contact-illo reveal" aria-hidden="true"><svg class="illo illo-ocotillo" viewBox="0 0 300 342" focusable="false"><use href="assets/desert.svg#ocotillo"/></svg><svg class="illo illo-barrel" viewBox="0 0 140 162" focusable="false"><use href="assets/desert.svg#barrel"/></svg><span class="hummer"><svg class="hummer-wings" viewBox="0 0 62 54" focusable="false"><use href="assets/fauna.svg#hummingbird-wing"/></svg><svg viewBox="0 0 62 54" focusable="false"><use href="assets/fauna.svg#hummingbird"/></svg></span></div>
+        <h2 class="contact-title reveal" id="contact-title">Let's build the system that fixes <em>the bottleneck.</em></h2>
+        <div class="contact-grid reveal">
+          <div class="contact-lede">
+            <p>Email is the fastest way to reach me.</p>
+            <p class="contact-clock"><span data-phoenix-time>Phoenix time</span> · UTC−7 all year; Arizona skips daylight saving</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-solid btn-lg" href="mailto:batessambates@gmail.com">Email me <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            <button class="btn btn-ghost btn-lg copy-email" type="button" data-email="batessambates@gmail.com"><span class="copy-label">Copy address</span></button>
+            <a class="btn btn-ghost btn-lg" href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé <span class="btn-meta">PDF</span></a>
+          </div>
+          <ul class="contact-links">
+            <li><a href="https://github.com/desertcache" target="_blank" rel="noopener"><span class="cl-k">GitHub</span><span class="cl-v">@desertcache</span><span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/samuel-b-343205133" target="_blank" rel="noopener"><span class="cl-k">LinkedIn</span><span class="cl-v">samuel-b-343205133</span><span aria-hidden="true">↗</span></a></li>
+            <li><a href="mailto:batessambates@gmail.com"><span class="cl-k">Email</span><span class="cl-v">batessambates@gmail.com</span><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- The painted skyline: the footer's own ridge, drawn in pastel by scripts/paint/ (DEV-NOTES). One picture per
+         theme; both are lazy and only the visible one is fetched. Not a <section>: it has no place in the nav. -->
+    <figure class="plate map-band" id="terrain">
+      <figcaption class="wrap plate-cap">The same ground from above: Camelback and the Phoenix Mountains, drawn live from USGS elevation data. <span class="map-hint">Move the pointer over it to read the land.</span></figcaption>
+      <div class="map-stage">
+        <canvas class="topo" id="topo" aria-hidden="true"></canvas>
+        <div class="thermal" aria-hidden="true"><div class="soar soar-shadow"><svg class="hawk" viewBox="0 0 132 84" focusable="false"><use href="assets/fauna.svg#hawk"/></svg></div><div class="soar"><svg class="hawk" viewBox="0 0 132 84" focusable="false"><use href="assets/fauna.svg#hawk"/></svg></div></div>
+        <div class="legend map-legend" aria-hidden="true">
+          <p class="legend-coords"><span data-lat>33.5147° N</span> <span data-lon>111.9616° W</span></p>
+          <div class="legend-foot">
+            <span class="scale" data-scale><i></i><i></i><i></i><i></i></span><span data-scale-label>¼ mi</span>
+            <span class="legend-place"><span data-place="Phoenix, AZ">Camelback Mtn</span> <span class="legend-elev" data-elev>2,706 ft</span></span>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </main>
+
+  <footer class="footer">
+    <div class="trail trail-javelina" aria-hidden="true"><svg class="walker" data-animal="javelina" viewBox="0 0 118 71" focusable="false"><use href="assets/critters.svg#javelina"/></svg></div>
+    <div class="bed footer-bed footer-bed-l reveal" aria-hidden="true"><svg class="flora flip" viewBox="0 0 92 68" style="--h:36px" focusable="false"><use href="assets/bloom.svg#poppies-b"/></svg><svg class="flora flip" viewBox="0 0 70 130" style="--h:64px" focusable="false"><use href="assets/bloom.svg#lupine-b"/></svg><svg class="plant" viewBox="0 0 110 86" style="--h:44px" focusable="false"><use href="assets/desert.svg#hedgehog"/></svg><svg class="flora flip" viewBox="0 0 100 104" style="--h:52px" focusable="false"><use href="assets/bloom.svg#marigold"/></svg><svg class="flora" viewBox="0 0 130 96" style="--h:46px" focusable="false"><use href="assets/desert.svg#brittlebush"/></svg><svg class="flora flip" viewBox="0 0 60 48" style="--h:26px" focusable="false"><use href="assets/desert.svg#grass"/></svg><svg class="flora flip" viewBox="0 0 100 76" style="--h:40px" focusable="false"><use href="assets/bloom.svg#fairy-duster"/></svg></div>
+    <div class="bed footer-bed footer-bed-r reveal" aria-hidden="true"><svg class="flora flip" viewBox="0 0 112 86" style="--h:46px" focusable="false"><use href="assets/bloom.svg#chuparosa"/></svg><svg class="flora flip" viewBox="0 0 70 124" style="--h:62px" focusable="false"><use href="assets/bloom.svg#firecracker"/></svg><svg class="plant flip" viewBox="0 0 72 52" style="--h:28px" focusable="false"><use href="assets/bloom.svg#pincushion"/></svg><svg class="flora flip" viewBox="0 0 120 72" style="--h:40px" focusable="false"><use href="assets/bloom.svg#datura"/></svg><svg class="flora flip" viewBox="0 0 110 128" style="--h:66px" focusable="false"><use href="assets/bloom.svg#creosote"/></svg><svg class="flora flip" viewBox="0 0 84 114" style="--h:56px" focusable="false"><use href="assets/bloom.svg#globemallow-b"/></svg></div>
+    <div class="wrap footer-inner">
+      <p class="footer-copy">© 2026 Samuel Bates. Built in Phoenix with HTML, CSS, and a little JavaScript. No framework.</p>
+      <nav class="side-quests" aria-label="Side quests">
+        <span>Side quests:</span>
+        <a href="starship.html">Starship</a>
+        <a href="arcade.html">Arcade</a>
+        <a href="blog/index.html">Hill Money Watch</a>
+      </nav>
+      <p class="footer-note">The pastel drawing up top and the contour map above this footer are the same real place: Camelback and the Phoenix Mountains. The map is drawn from USGS elevation data, and the drawing follows its ridge.</p>
+      <p class="footer-hint"><kbd>`</kbd> warps you to the starship.</p>
+    </div>
+  </footer>
+
+  <!-- Ask about my work: a fixed glass bar. js/ask.js reveals it (no JS, no bar), loads the
+       real Samantha orb (desertcache/samantha-ui, controlled mode) on mouse-and-keyboard screens
+       (touch screens keep the drawn orb) and, on first use, the on-device answer finder from
+       desertcache/ask. Nothing is generated. -->
+  <aside class="dock" id="dock" aria-label="Ask about my work" hidden>
+    <div class="dock-panel" id="dock-panel">
+      <div class="dock-panel-inner">
+        <div class="dock-head">
+          <span class="dock-title">Ask about my work</span>
+          <span class="dock-meta">On-device · 3.9 MB · private</span>
+          <button class="dock-collapse" id="dock-collapse" type="button" aria-label="Hide the answers" aria-controls="dock-panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="dock-log" id="dock-log" role="log" aria-live="polite" aria-label="Answers"></div>
+        <p class="dock-how">Answers are ones Sam approved; nothing is generated, and your question never leaves your browser. <a href="work/answer-finder.html">How it works <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+    <form class="dock-bar" id="dock-form" autocomplete="off">
+      <span class="dock-orb" id="dock-orb" aria-hidden="true"><span class="dock-orb-css"><i class="dock-orb-listen"></i><i class="dock-orb-think"></i><i class="dock-orb-speak"></i></span></span>
+      <label class="visually-hidden" for="dock-q">Ask anything about my work</label>
+      <input class="dock-input" id="dock-q" type="text" maxlength="200" placeholder="Ask anything about my work" enterkeyhint="send">
+      <kbd class="dock-kbd" aria-hidden="true">/</kbd>
+      <button class="dock-send" type="submit" aria-label="Ask">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="dock-send-disc" cx="22" cy="22" r="21" pathLength="1"/><path class="dock-send-arrow" d="M22 29.5V14.5M16.2 20.3 22 14.5l5.8 5.8" pathLength="1"/></svg>
+      </button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
