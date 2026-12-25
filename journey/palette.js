@@ -318,7 +318,7 @@ window.Palette=(()=>{
   const along=(k,p)=>{let i=1;while(i<k.length-1&&k[i][0]<p)i++;const [a,x]=k[i-1],[b,y]=k[i],t=Math.max(0,Math.min(1,(p-a)/(b-a||1))),on=(h,j)=>parseInt(h.slice(j,j+2),16);
     return '#'+[1,3,5].map(j=>two((on(x,j)*(1-t)+on(y,j)*t)/255)).join('')};
   function top(p,tall){
-    const c=window.Change&&Change.edge&&Change.edge(tall)||along(BAR[tall?'tall':'wide'],p);
+    const c=window.Change&&Change.edge&&Change.edge(tall,false,p)||along(BAR[tall?'tall':'wide'],p);
     if(p<.5&&!own())return getComputedStyle(root).getPropertyValue('--deep').trim()||c;
     return p<.42&&hour!=='morning'?blend(HOUR[hour].deep,c,S(.1,.4,p)):c;
   }
@@ -344,7 +344,7 @@ window.Palette=(()=>{
       const pin=document.getElementById('pinned');if(!pin||!veil)return;
       [ground,melt]=['p3-ground','p3-melt'].map(c=>{const e=document.createElement('i');e.className=c;e.setAttribute('aria-hidden','true');return e});pin.before(ground);veil.after(melt);
     }
-    const lit=p<.5&&hour!=='morning'&&k.lights[hour],c=p<.5&&!own()?'transparent':window.Change&&Change.edge&&Change.edge(UPRIGHT.matches,true)||along(lit||k.day,p);
+    const lit=p<.5&&hour!=='morning'&&k.lights[hour],c=p<.5&&!own()?'transparent':window.Change&&Change.edge&&Change.edge(UPRIGHT.matches,true,p)||along(lit||k.day,p);
     if(c!==groundNow){groundNow=c;ground.style.backgroundColor=melt.style.backgroundColor=c}
   }
   function shade(p){
