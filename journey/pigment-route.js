@@ -480,7 +480,7 @@ html #passages .routeMap .stops a.routeShip:before{display:none}
   }
 
   const api={
-    live:true,data:DATA,
+    live:true,data:DATA,raw:()=>({cache,geo,sheet,road,order,day}),
     layout(small,w,h){
       document.documentElement.dataset.route='live';   // P4a's paragraph shows only beside the profile; lay out around it
       style();headline();sizes.clear();   // the edge and the top come from CSS, so a resize reads them again

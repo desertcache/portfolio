@@ -61,7 +61,7 @@ const Sky=(()=>{
     uniform vec3 deep,space,sky,flare,core,edge,rays,lit,mid,shade;
     uniform vec4 look;
     uniform float tidy;uniform vec3 out0,out1,out2,out3;uniform vec4 quiet[5];             // Pigment: boxes (left, top, right, bottom) with no stars in them
-    uniform int octaves;uniform float gone;                // Pigment: 0, then 1 as the sun leaves for chapter 1
+    uniform float shrink,apart;uniform int octaves;uniform float gone;                // Pigment: 0, then 1 as the sun leaves for chapter 1
     float seam=1e3;                    // Pigment: how far along the strip its end is from this pixel
     const float LOOP=3.2;              // the sky strip repeats, so its two ends meet when it closes
     float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -86,7 +86,7 @@ const Sky=(()=>{
     }
     void main(){
       vec2 f=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
-      float least=min(res.x,res.y);
+      float least=min(res.x,res.y)*shrink;
       vec2 uv=f/res,s=(f-sun.xy)/least;
       float r=length(s),sr=sun.z/least,fold=smoothstep(.06,.94,bend),light=look.z;
       // Where this pixel is on the sky strip: distance along the horizon and height above it.
@@ -182,9 +182,9 @@ const Sky=(()=>{
       vec2 bar=vec2((f.x-sun.x)/(.39*res.x),(f.y-(sun.y+(.63*res.y-rest.y)*(1.-fold)))/(.022*res.y));
       float streak=clamp(1.-length(bar)/.94,0.,1.);
       col+=(1.-col)*core*streak*mix(.27+.59*fold,.27*(1.-smoothstep(0.,.5,fold)),tidy)*(1.-smoothstep(0.,.6,gone));
-      if(tidy>.5){vec3 open=uv.y<.5?mix(out0,out1,uv.y*2.):uv.y<.82?mix(out1,out2,(uv.y-.5)/.32):mix(out2,out3,(uv.y-.82)/.18);col=mix(col,open,max(fold*smoothstep(.46,.74,r),gone));}
+      if(tidy>.5){vec3 open=uv.y<.5?mix(out0,out1,uv.y*2.):uv.y<.82?mix(out1,out2,(uv.y-.5)/.32):mix(out2,out3,(uv.y-.82)/.18);col=mix(col,open,max(fold*smoothstep(mix(.46,.305,apart),mix(.74,.493,apart),r),gone));}
       else col=mix(col,vec3(.012,.014,.03),fold*smoothstep(.45,.6,r));
-      col*=1.+(t1*.034+t2*.06)*tidy*(1.-gone);
+      col*=1.+(t1*.034+t2*.06)*tidy*(1.-gone)*(1.-apart*smoothstep(.305,.493,r));
       // Paper tooth, and a breath of grain against banding.
       col*=1.+(fbm(vec2(f.x/px*.021,f.y/px*.19))-.47)*.034;
       col+=(hash(gl_FragCoord.xy+time)-.5)/170.;
@@ -199,7 +199,7 @@ const Sky=(()=>{
     if(!g.getProgramParameter(prog,g.LINK_STATUS))throw Error(made.map(s=>g.getShaderInfoLog(s)).join(' ')+g.getProgramInfoLog(prog));
     made.forEach(s=>g.deleteShader(s));
     g.useProgram(prog);
-    for(const k of ['res','rest','sun','arc','time','bend','px','horizon','turn','deep','space','sky','flare','core','edge','rays','lit','mid','shade','look','quiet','tidy','gone','out0','out1','out2','out3','arrived','halo','moon','storm','airSat','orbs','air','stick','puffs','lay','soft'])uni[k]=g.getUniformLocation(prog,k);
+    for(const k of ['res','rest','sun','arc','time','bend','px','horizon','turn','deep','space','sky','flare','core','edge','rays','lit','mid','shade','look','quiet','tidy','gone','out0','out1','out2','out3','arrived','halo','moon','storm','airSat','orbs','air','stick','puffs','lay','soft','shrink','apart'])uni[k]=g.getUniformLocation(prog,k);
     // Pigment: the stick and the clouds, fetched with the page
     const small=Math.min(screen.width,screen.height)<600;texels=small?1024:2048;
     g.uniform1i(g.getUniformLocation(prog,'octaves'),3);g.uniform4fv(g.getUniformLocation(prog,'cut'),CLOUDS.flatMap(([,,,,x,y,w,h])=>[x/2048,y/1024,w/2048,h/1024]));
@@ -268,6 +268,7 @@ const Sky=(()=>{
     gl.uniform1f(uni.horizon,line*d);
     for(const k of ['deep','space','sky','flare','core','edge','rays','lit','mid','shade'])gl.uniform3fv(uni[k],p[k]);
     gl.uniform4fv(uni.look,p.look);gl.uniform4fv(uni.quiet,boxes.map(v=>v*d));gl.uniform1f(uni.tidy,+(key===`dawn`));gl.uniform1f(uni.gone,gone);gl.uniform1f(uni.halo,L?L.halo:1);gl.uniform1f(uni.moon,L?L.moon:0);gl.uniform1f(uni.storm,L?L.storm:0);gl.uniform1f(uni.airSat,L?Math.min(1,L.sat):1);gl.uniform3fv(uni.air,L?L.air:[1,1,1]);gl.uniform3fv(uni.orbs,L?L.orb:[1,.996,.965,1,.945,.76,.99,.74,.36,1,.80,.46]);gl.uniform1f(uni.arrived,!came?0:still.matches||bend>0?1:Math.min(1,(performance.now()-came)/900));clouds(tilt*.009*(1-bend),L?L.storm:0);if(key===`dawn`&&window.Palette&&Palette.live){const c=Palette.at(1);[c.deep,c.space,c.ground[0],c.ground[1]].forEach((v,i)=>gl.uniform3fv(uni[`out`+i],rgb(v)))}
+    gl.uniform1f(uni.shrink,1);gl.uniform1f(uni.apart,0);if(window.Unroll)Unroll.sky(gl,uni,{w,h,d,base});
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
   function tick(t){

@@ -997,7 +997,7 @@
       B:{path:carve(sc,e,head,carveAt),run:[0,1,0,1],glint:[0,.1,0,0],turb:.25},front:[0,-1,.82,.24],trail:.2,pal:SNOW,opal:null,size:2.1*Math.max(.55,Math.min(1.5,Math.min(H,W*.8)/900)),
       calm:.6,guard:.7*S(8.66,8.8,p),blow:{slow:16,fast:60,dir:-1.25,size:2.2,streak:.02,swirl:.8}});
   }
-  L.compose=compose;
+  L.compose=compose;L.heart=(e,out)=>heartbeat(e,2,out);
 
   // The warm-up builds figures.js's shapes while the picture is still black; build this file's too, one per idle
   // moment, so none is built while a visitor watches (about 2 MB of GPU memory each on a desktop).
