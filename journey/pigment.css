@@ -468,6 +468,8 @@ html[data-mode=home] #pinned .beat .words{top:var(--p7-top);transform:none}
 /* Chapter 5 is the tallest block; a wider measure saves its paragraph a line, so its link stays 50 px above the
    stamp (18 without it). */
 @media(min-width:1121px){html[data-mode=home] #pinned .beat:nth-child(5) .words>p{max-width:26.6em}}
+/* Between, the sentence keeps to two lines, or its link would reach the place line in a low window. */
+@media(min-width:871px) and (max-width:1120px){html[data-mode=home] #pinned .beat:nth-child(5) .words>p{max-width:none;word-spacing:-.045em!important;letter-spacing:-.014em!important}}
 
 /* ---- [2] Tracking by size ---- */
 html[data-mode=home] #pinned .words h2{letter-spacing:-.034em}                  /* was -.049em */
