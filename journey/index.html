@@ -95,6 +95,10 @@ const add=(src,then)=>{const s=document.createElement('script');s.src=src;s.onlo
 const wait=()=>{if(asked)return;if(still.matches||window.Lumen&&Lumen.dead)return none();if(!root.classList.contains('opened')||!window.Lumen||!Lumen.live)return setTimeout(wait,250);
 asked=true;(window.requestIdleCallback||(f=>setTimeout(f,200)))(()=>add('journey-scenes.js',()=>{root.dataset.scenes='here'}),{timeout:1500})};
 still.addEventListener('change',()=>{if(!still.matches)wait()});wait()})()</script>
+<script>/* the last mountain, awake: fetched only when the story comes near it, never with less motion, data saving or without the engine. Take this block out and it is gone. */
+(()=>{const still=matchMedia('(prefers-reduced-motion:reduce)');if(location.protocol==='file:'||!window.WebGL2RenderingContext||navigator.connection&&navigator.connection.saveData)return;
+const wait=setInterval(()=>{if(still.matches||typeof Passage==='undefined'||!Passage.active()||Passage.read()<7.6)return;if(!window.Lumen||Lumen.dead)return clearInterval(wait);if(!Lumen.live||!document.documentElement.classList.contains('opened'))return;
+clearInterval(wait);const s=document.createElement('script');s.src='journey-alive.js';document.head.append(s)},500)})()</script>
 </head>
 <body>
 <div id="veil" aria-hidden="true"></div>
