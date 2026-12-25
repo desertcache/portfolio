@@ -16,12 +16,12 @@
 
    work/lumen/build.py copies the film's shots from playback.js and the words zones from pacing.json. */
 window.Cue=(()=>{
-  const SHOTS=[[0,0],[1.9,0],[5.2,.25],[7.7,.43],[9.1,.55],[12.7,.9],[13.7,1],[16.2,1],[20.8,2],[24.9,2],[25.75,2.17],[26.4,2.3],[27.2,2.42],[30,2.66],[31.7,3],[36.7,3],[37.5,3.15],[38.1,3.26],[41.6,3.66],[43.6,4],[47.4,4],[48.2,4.15],[49.5,4.36],[53,4.86],[54,5],[59.5,5],[60.25,5.16],[61.1,5.36],[64.8,5.8],[66.1,6],[70.4,6],[71.3,6.18],[74.7,6.55],[77.7,7],[81.9,7],[84.38,7.33],[86.18,7.46],[88.49,7.6],[91.79,8],[95.69,8],[96.49,8.13],[100.29,8.4],[101.99,8.55],[103.69,8.82],[104.89,9],[112,9]],WORDS=[null,[0.86,1.17],[1.93,2.17],[2.91,3.17],[3.93,4.17],[4.93,5.17],[5.91,6.17],[6.91,7.09],[7.99,8.17],[8.93,9.0]];
+  const SHOTS=[[0,0],[1.9,0],[5.2,0.25],[7.7,0.43],[9.1,0.55],[12.7,0.9],[13.7,1],[16.2,1],[22.8,2],[26.9,2],[27.75,2.17],[28.4,2.3],[29.2,2.42],[32,2.66],[33.7,3],[38.7,3],[39.5,3.15],[40.1,3.26],[43.6,3.66],[45.6,4],[49.4,4],[50.321,4.15],[51.818,4.36],[55.848,4.86],[57,5],[62.5,5],[63.25,5.16],[64.1,5.36],[67.8,5.8],[69.1,6],[73.4,6],[74.547,6.18],[78.878,6.55],[82.7,7],[86.9,7],[89.38,7.33],[91.18,7.46],[93.49,7.6],[96.79,8],[100.69,8],[101.49,8.13],[105.29,8.4],[106.99,8.55],[108.69,8.82],[109.89,9],[117,9]],WORDS=[null,[0.86,1.17],[1.93,2.17],[2.91,3.17],[3.93,4.17],[4.93,5.17],[5.91,6.17],[6.91,7.09],[7.99,8.17],[8.93,9.0]];
   // The pace of a triggered transition against the film's (1 is the film's own), the longest one
   // may take in seconds (the fold and the dive play a little faster to fit), how long the hand-over
   // eases in, in seconds, the smallest scroll that counts as a trigger, in CSS pixels, and how far
   // past a chapter's words a fast scroll may stop and still settle on that chapter (half a notch).
-  const PACE=1,LONGEST=8,EASE=.6,NUDGE=24,OVER=40;
+  const PACE=1,LONGEST=9,EASE=.6,NUDGE=24,OVER=40;
   // The story's pace under a hand, against a transition's own (1): from CALM, when the hand is close, to BRISK, when it is NEAR to FAR chapters
   // ahead. SOFT is the least of it, against the way's average, where the film itself comes to rest. READ is how long a chapter's words stay
   // whole when the story passes through, in milliseconds. LEAVE: from a chapter that has been read it sets off this fast, while nothing but the
@@ -97,7 +97,7 @@ window.Cue=(()=>{
   let play=null,af=0,armed=false,origin=0,mine=NaN,lastY=scrollY,dir=1,input=0,moved=0,resized=0,touching=false,pinched=false;
   // Passage is a top-level const in thread.js: a global, but not a property of window.
   const journey=()=>typeof Passage!=='undefined'&&Passage.active?Passage:null;
-  const large=()=>!!window.visualViewport&&visualViewport.scale>1.1;
+  const large=()=>!!window.visualViewport&&root.clientWidth/visualViewport.width>1.1;
   const usable=()=>!still.matches&&!document.hidden&&root.dataset.mode==='home'&&
     !root.classList.contains('watching')&&!large()&&!!journey()&&journey().active();
   const runway=()=>journey()?Passage.location(9):0;
@@ -284,6 +284,7 @@ window.Cue=(()=>{
   }
   return {
     film,hold,saw,rest,stop,most,passing,walk,bound,carry,
+    pace:to=>{armed=false;way=play=null;go(to,Glide.state().x*runway()/9,performance.now());if(play)wake();return !!play},
     // for checks: whether a transition is playing, and where to
     state:()=>({playing:!!play,to:play?play.to:null,armed,origin,dir})
   };

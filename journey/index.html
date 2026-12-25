@@ -24,6 +24,7 @@
 <meta name="apple-mobile-web-app-title" content="Sam Bates">
 <style>:root{--svh:1vh;--vh:1vh;--grown:0px}@supports(height:1svh){:root{--svh:1svh}}html{background:#80c8d1}html.ownbar{scrollbar-width:none}html.ownbar::-webkit-scrollbar{display:none}#veil{position:fixed;inset:0;z-index:90;pointer-events:none}html[data-mode=home][data-dawn=fixed]{--p9-x:61.4%;--p9-y:62.6%;--p9-sky:linear-gradient(#7fc7d0,#c3e4dd 27%,#fbf1dc 49%,#fbcd92 71%,#f6dcb4 84%,#f3d3a6)}@media(max-width:760px) and (orientation:portrait){html[data-mode=home][data-dawn=fixed]{--p9-x:73%;--p9-y:calc(74.6% - 12vw)}}html[data-mode=home][data-dawn=fixed]:not([data-picked]):not([data-flat]):not(.terrainReady) #painting{background:radial-gradient(circle at var(--p9-x) var(--p9-y),#fffdf2 0,#fff1cf calc(7*var(--svh)),#ffe2a299 calc(18*var(--svh)),#ffe2a200 calc(46*var(--svh))),var(--p9-sky)}html[data-mode=home][data-dawn=fixed] #veil{background:var(--p9-sky);overflow:hidden}html[data-mode=home][data-dawn=fixed] #veil::before{content:"";position:absolute;left:var(--p9-x);top:var(--p9-y);width:calc(92*var(--svh));height:calc(92*var(--svh));translate:-50% -50%;background:radial-gradient(closest-side,#fffdf2 0,#fff1cf 15.2%,#ffe2a299 39.1%,#ffe2a200);animation:p9-dawn 2.8s cubic-bezier(.22,.6,.3,1) both}@keyframes p9-dawn{from{opacity:.5;transform:scale(.62)}}@media(prefers-reduced-motion:reduce){html[data-mode=home][data-dawn=fixed] #veil::before{animation:none}}</style>
 <noscript><style>#veil{display:none!important}</style></noscript>
+<script>addEventListener('error',e=>{if(e.target.tagName==='SCRIPT'&&/(score|relief|ambient|guide|meridian|sky|glide|thread|routing)\.js$/.test(e.target.src))try{if(!sessionStorage.again){sessionStorage.again=1;if(sessionStorage.again)location.reload()}}catch(x){}},true)</script>
 <script>
 requestAnimationFrame(()=>requestAnimationFrame(t=>{window.Dawn=t}));   // when the waiting sky was first seen
 // The window. A phone's browser keeps room for its address bar and folds it away as the page moves. Everything here is set in the window that has the
@@ -62,14 +63,14 @@ addEventListener('beforeprint',()=>{const e=document.querySelector('#printed spa
 if(location.protocol==='file:')document.documentElement.dataset.disk='';else{
  const l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.fetchPriority='high';l.href='assets/fonts/archivo-latin.woff2';document.head.append(l);
  // the land, asked for now and handed to relief.js when it runs (a preload of this kind is fetched twice by Safari)
- const land='assets/journey/day/land-rest-'+(Math.min(screen.width,screen.height)<600?1600:2560)+'.webp';window.Early={[land]:fetch(land,{priority:'low'})};Early[land].catch(()=>{});
+ const land='assets/journey/day/land-rest-'+(Math.min(screen.width,screen.height)<600?1600:2560)+'.webp';window.Early={[land]:fetch(land,{priority:'low',signal:AbortSignal.timeout&&AbortSignal.timeout(20000)})};Early[land].catch(()=>{});
 }
 </script>
 <script defer src="pigment-score.js"></script>
 <script defer src="pigment-route.js"></script>
 <script defer src="pigment-relief.js"></script>
 <script defer src="ambient.js"></script>
-<script defer src="guide.js"></script>
+<script defer src="pigment-guide.js"></script>
 <script defer src="pigment-meridian.js"></script>
 <script defer src="pigment-sky.js"></script>
 <script defer src="pigment-glide.js"></script>
@@ -88,6 +89,12 @@ if(location.protocol==='file:')document.documentElement.dataset.disk='';else{
 <link rel="prefetch" href="pigment-land.js">
 <script defer src="facts.js"></script>
 <script defer src="pigment-features.js"></script>
+<script>(()=>{const root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)'),none=()=>{root.dataset.scenes='none'};let asked=false;
+if(location.protocol==='file:'||!window.WebGL2RenderingContext||navigator.connection&&navigator.connection.saveData)return none();
+const add=(src,then)=>{const s=document.createElement('script');s.src=src;s.onload=then;s.onerror=()=>{root.dataset.scenes='failed'};document.head.append(s)};
+const wait=()=>{if(asked)return;if(still.matches||window.Lumen&&Lumen.dead)return none();if(!root.classList.contains('opened')||!window.Lumen||!Lumen.live)return setTimeout(wait,250);
+asked=true;(window.requestIdleCallback||(f=>setTimeout(f,200)))(()=>add('journey-scenes.js',()=>{root.dataset.scenes='here'}),{timeout:1500})};
+still.addEventListener('change',()=>{if(!still.matches)wait()});wait()})()</script>
 </head>
 <body>
 <div id="veil" aria-hidden="true"></div>
@@ -129,7 +136,7 @@ if(location.protocol==='file:')document.documentElement.dataset.disk='';else{
    <p>I build AI at DoorDash.<br class="shortbreak"> And the occasional spaceship.</p>
   </div>
   <div class="launch actions">
-    <button class="primary" id="watch" aria-label="Play the journey with sound, 1 minute 52 seconds"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z"/></svg> Play the journey<span class="p7-len" aria-hidden="true">1:52</span></button>
+    <button class="primary" id="watch" aria-label="Play the journey with sound, 1 minute 57 seconds"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z"/></svg> Play the journey<span class="p7-len" aria-hidden="true">1:57</span></button>
     <a class="textlink" href="#work">See my work <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
   </div>
   <small class="firststamp" aria-hidden="true"></small>
@@ -199,7 +206,7 @@ if(location.protocol==='file:')document.documentElement.dataset.disk='';else{
   <section class="beat" aria-label="Support at DoorDash"><div class="words">
     <span data-n="05">DoorDash · AI Solutions Manager</span>
     <h2>Too many tabs.<br> One copilot.</h2>
-    <p><span class="roomy tall nofilm">Support agents had to dig through one tool after another. </span>Now the copilot pulls live data, from store status to menu syncs<span class="roomy nofilm">, and an outsourced team works in it too</span>.</p>
+    <p><span class="roomy tall nofilm">Support agents had to dig through one tool after another. </span>Now one workspace pulls live data, from store status to menu syncs<span class="roomy nofilm">, and an outsourced team works in it too</span>.</p>
     <div class="tally"><div><b><span data-count="4">4</span> bugs</b><small>the real playbook exposed and my test data missed</small></div><div><b><i>about</i><span data-count="4">4</span> weeks</b><small>to pilot</small></div></div>
     <p class="coda nofilm snug">After a training, I <span class="roomy">went through the transcript and </span>listed what tripped people up. The first fixes were in by the next day.</p>
     <a href="#ai-copilot-rollout">Inside the rollout <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a>
@@ -337,7 +344,7 @@ if(location.protocol==='file:')document.documentElement.dataset.disk='';else{
   <div class="wide">
     <div class="workintro">
       <div><p class="kicker">Samuel Bates · AI Solutions Manager at DoorDash</p><h1>I stay for<br> the rollout.</h1>
-        <p>At DoorDash I built a support copilot, got an outsourced team through its first live cases, and handed the operation to the people who run it today.</p>
+        <p>At DoorDash I built a support workspace and its copilot, got an outsourced team through its first live cases, and handed daily operations to the in-house team. I still ship the software myself.</p>
         <div class="actions"><a class="primary" href="#ai-copilot-rollout">Read the copilot case study <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-6.5L19.5 12 13 18.5"/></svg></a><a class="textlink" href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
       </div>
       <a href="#copilot" class="featureart" aria-label="Explore the DoorDash copilot"><img class="sheet" src="assets/journey/day/storm-wide-1024.webp" srcset="assets/journey/day/storm-wide-1024.webp 1024w, assets/journey/day/storm-wide-2048.webp 2048w" sizes="(max-width:760px) 130vw, max(58vw, 120vh)" width="2048" height="1152" loading="lazy" decoding="async" alt=""><canvas id="ribbons" aria-hidden="true"></canvas></a>
@@ -578,7 +585,7 @@ if(location.protocol==='file:')document.documentElement.dataset.disk='';else{
 </div></article><article data-paper="answer-finder" hidden><h1>A search engine for one person</h1><p class="lead">Ask about Sam uses a model that runs entirely on your device. Every answer comes from a bank of text I approved. Here’s how I chose the model and how I test it.</p><div class="post-body">
 <h2>Two constraints decided the design</h2>
 <p><strong>A download budget.</strong> Visitors arrive on phones and slow connections, so I set a ceiling of about 30 MB. The smallest generative models that write usable answers run to hundreds of megabytes, and the useful ones further still. That ruled out a chatbot before any code was written.</p>
-<p><strong>A portfolio can’t invent facts.</strong> A model that confidently states a wrong title or a <span class="whole">made-up</span> number about the person it represents is worse than no model at all. So the box never generates text. It finds the best answer among ones I wrote and approved, and when nothing fits well enough it says so and points to my email.</p>
+<p><strong>A portfolio can’t invent facts.</strong> A model that confidently states a wrong title or a <span class="whole">made-up</span> number about the person it represents is worse than no model at all. So the box never generates text. It finds the best answer among ones I approved, and when nothing fits well enough it says so and points to my email.</p>
 <p>Together those make it an <em>answer finder</em>: a small model that understands what a question means, matched against a fixed bank of approved answers.</p>
 <h2>How it works</h2>
 <ul>
@@ -604,7 +611,7 @@ if(location.protocol==='file:')document.documentElement.dataset.disk='';else{
 <p>The easiest way to make an answer finder look good is to tune its phrasings until the test questions pass. Then the score measures nothing. Three rules kept it honest:</p>
 <ul>
 <li><strong>Write the test before the run.</strong> Each <span class="whole">held-out</span> set was written before any model was scored on it: recruiter-style questions, fragments, typos, and <span class="whole">off-topic</span> questions the box should decline.</li>
-<li><strong>Once you’ve looked, write another.</strong> After I used one set’s misses to fix two phrasings, that set was no longer held out. I wrote a third set before scoring the final bank on it, and that third set is the only number I quote.</li>
+<li><strong>Once you’ve looked, write another.</strong> After I used one set’s misses to fix two phrasings, that set was no longer held out. A third set was written before the final bank was scored on it, and that third set is the only number I quote. Claude drafted the answers and the test questions. I approved the answers.</li>
 <li><strong>Make copying impossible.</strong> A test fails if any phrasing in the bank copies, or nearly copies, a test question: the same words in any order, with at most one word different. It caught me twice: once when new phrasings came too close to test questions, and once when new test questions came too close to phrasings already in the bank.</li>
 </ul>
 <p>On that third set the box puts the right answer first 81% of the time and in its top three 93% of the time, and it declines all ten <span class="whole">off-topic</span> questions. Each score is also a floor: a test fails if a future edit to the answers pushes any of them lower.</p>
@@ -619,7 +626,7 @@ if(location.protocol==='file:')document.documentElement.dataset.disk='';else{
 <li><strong>Typos and names.</strong> “wher is he baesd” is repaired against the bank’s own words, and “Sam” is read as “he”. Both are kept only when they improve the match.</li>
 <li><strong>“Did you mean” instead of a flat no,</strong> only when a question comes close to an answer and shares a telling word with it.</li>
 </ul>
-<p>On a fresh set of test conversations, written blind from the answers’ text and scored once, it answers 16 of 18 misspelled questions (was 8), both halves of 10 of 15 <span class="whole">two-part</span> messages (was none), and splits just one of eight questions that only look like two. <span class="whole">Follow-ups</span> are the honest weak spot: 6 of 15 about the answer just shown land (was 1), but now and then it reads a new question as a <span class="whole">follow-up</span>, and when nothing covers a <span class="whole">follow-up</span> it can offer the closest sentence where the old box declined. So the trace says “the line that fits best”, never “the answer”.</p>
+<p>On a fresh set of test conversations, written blind from the answers’ text and scored once, it answers 16 of 18 misspelled questions (was 8), both halves of 10 of 15 <span class="whole">two-part</span> messages (was none), and splits just one of eight questions that only look like two. <span class="whole">Follow-ups</span> are the honest weak spot: 6 of 15 about the answer just shown land (was 1), but now and then it reads a new question as a <span class="whole">follow-up</span>, and when nothing covers a <span class="whole">follow-up</span> it can offer the closest sentence where the old box declined. The new box declined 4 of the 10 <span class="whole">off-topic</span> questions in that set. So the trace says “the line that fits best”, never “the answer”.</p>
 <h2>What I’d tell the next person</h2>
 <ul>
 <li><strong>Let the constraints pick the architecture.</strong> A download budget and a rule against invented facts pointed to retrieval over approved text before any model was chosen.</li>
@@ -989,8 +996,8 @@ if(location.protocol==='file:')document.documentElement.dataset.disk='';else{
 <nav><a href="#map">Trail map <svg aria-hidden="true" class="icon compass" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM16.5 7.5l-2.8 6.2-6.2 2.8 2.8-6.2Z"/></svg></a><a href="#work">Work <svg aria-hidden="true" class="icon case" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 4 18 0M12 12v3"/></svg></a><a href="#lab">Lab <svg aria-hidden="true" class="icon lab" viewBox="0 0 24 24"><path d="M9 2h6m-5 0v8L3.6 19Q3 21 5 21h14q2 0 1.4-2L14 10V2M7 14h10"/></svg></a><a href="#story">About <svg aria-hidden="true" class="icon person" viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 1 1 9 0 4.5 4.5 0 1 1-9 0ZM4 21a8 6 0 0 1 16 0"/></svg></a><a href="#ask">Ask about Sam <svg aria-hidden="true" class="icon stars" viewBox="0 0 24 24"><path d="M10 2C9 10 8.5 11 2 12c6.5 1 7 2 8 10 1-8 2-9 8-10-6-1-7-2-8-10ZM19 2v6M16 5h6"/></svg></a><a href="#contact">Contact <svg aria-hidden="true" class="icon mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg></a><a href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></dialog>
 <div id="transport" role="group" aria-label="Tour playback" hidden>
   <button id="film-toggle" aria-label="Pause tour"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z"/></svg><svg class="icon pause" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.6" d="M7 5v14m10-14v14"/></svg></button>
-  <input id="position" type="range" min="0" max="112" step=".01" value="0" aria-label="Tour position">
-  <span id="remaining">1:52</span>
+  <input id="position" type="range" min="0" max="117" step=".01" value="0" aria-label="Tour position">
+  <span id="remaining">1:57</span>
   <button id="film-close" aria-label="Stop tour"><svg aria-hidden="true" class="icon x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
 </div>
 <div role="status" id="notice"></div>

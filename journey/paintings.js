@@ -179,7 +179,7 @@ void main(){
   const blobs=new Map();
   function blob(url,priority='low'){
     if(!blobs.has(url)){
-      const job=fetch(url,{priority}).then(r=>{if(!r.ok)throw Error(url+' '+r.status);return r.blob()});
+      const job=fetch(url,{priority,signal:AbortSignal.timeout&&AbortSignal.timeout(20000)}).then(r=>{if(!r.ok)throw Error(url+' '+r.status);return r.blob()});
       job.catch(()=>blobs.delete(url));blobs.set(url,job);
     }
     return blobs.get(url);
@@ -292,8 +292,8 @@ void main(){
   // from here makes room first.
   const away=s=>Math.max(from(s)-P,P-to(s),0),held=()=>list.filter(s=>s.res||s.next);
   function attend(){
-    for(const s of list)if((s.res||s.next)&&(P<from(s)-1.5||P>to(s)+.8))drop(s);
-    for(const s of list.filter(s=>P>from(s)-1&&P<to(s)+.5).sort((a,b)=>away(a)-away(b))){
+    for(const s of list)if((s.res||s.next)&&(P<from(s)-1.5||P>to(s)+(s.id==='night'?1.1:.8)))drop(s);
+    for(const s of list.filter(s=>P>from(s)-1&&P<to(s)+(s.id==='night'?1:.5)).sort((a,b)=>away(a)-away(b))){
       if(!s.res&&!s.next){
         const others=held();
         if(others.length>2){const far=others.sort((a,b)=>away(b)-away(a))[0];if(away(far)<=away(s))continue;drop(far)}

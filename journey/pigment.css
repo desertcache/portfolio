@@ -231,6 +231,7 @@ html[data-mode=home][data-dawn=fixed]:not([data-picked]).watching #pinned #home 
 @media(max-width:760px) and (orientation:portrait){html[data-mode=home] .beat:nth-child(5) .words .tally{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}html[data-mode=home] .beat:nth-child(5) .words .tally b{font-size:clamp(23px,6.6vw,32px)}}
 @media(min-width:1500px){html[data-mode=home] .beat:nth-child(5) .words .tally{grid-template-columns:repeat(2,minmax(0,min(15.3vw,300px)))}}
 html[data-mode=home]:not(.watching) #stamp[data-n="8"]:after{opacity:max(var(--p7-veil,0),var(--p3-glass,0))}
+html[data-mode=home]:not(.watching) #stamp:not([data-n="8"]):after{opacity:max(var(--p7-veil,0),var(--p3-stamp,0))}
 html[data-mode=home][data-dawn=fixed]:not([data-picked]) #pinned #home :is(.lightpoint,.formation) .hint{left:50%;translate:-50%}
 
 /* ---- pigment-story.css ---- */
@@ -589,6 +590,34 @@ html[data-mode=home] #rail button:focus-visible,html[data-mode=home] #home .laun
 /* Without WebGL the opening is a still of itself (assets/journey/day/camelback-*), made for exactly this frame: it simply fills it. */
 html[data-flat][data-mode=home][data-dawn=fixed]:not([data-picked]) #painting #original{inset:0!important;top:0!important;left:0!important;width:100%!important;height:100%!important;max-width:none;translate:none!important;object-fit:cover;object-position:50% 100%}
 
+/* A lost script with less motion asked for: pocket.css stops every animation, the waiting sky's own way out among them. */
+@media(prefers-reduced-motion:reduce){html:not(.opened) #veil{animation:unveil .2s 9s forwards!important}}
+
+/* Larger text: a window lower than any iPhone's at normal size (553). The words scroll on a sheet, so every link can be reached. */
+@media(orientation:portrait) and (max-height:500px){
+ html[data-mode=home] #pinned .beat .words{top:58px;bottom:58px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:18px;translate:none!important;background:color-mix(in srgb,var(--base) 86%,#0000)}
+ html[data-mode=home] #pinned .beat:not([inert]) .words{pointer-events:auto}
+ html[data-mode=home] #pinned .words .tally{display:flex;flex-wrap:wrap;column-gap:18px}
+ html[data-mode=home] #pinned .words .outlinks{flex-wrap:wrap}
+ html[data-mode=home] #pinned .words .tally b{white-space:normal}
+ #pinned .words .mailrow a{min-width:0;overflow-wrap:anywhere}
+ html[data-mode=home] #pinned .words .mailrow{font-size:16px}
+ #stamp{display:none}
+}
+
+/* The film's slider: the knob looks as before and can be caught on 30 px (iPhones before spring 2026 want the finger on the knob). */
+#position::-webkit-slider-thumb{height:30px;width:30px;margin-top:-13px;border:10px solid #0000;background-clip:padding-box!important;box-shadow:none}
+
+/* A finger's size for the chapters' links: they look as before, and what answers the finger is 10 px higher. */
+#pinned .words>a,#pinned .words .pLinks>*{position:relative}
+#pinned .words>a::before,#pinned .words .pLinks>*::before{content:"";position:absolute;inset:-5px -6px}
+
+/* Safari makes text larger by itself when a phone is turned. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* No pointer to hover with: the sound button's label would stay under it after a tap. */
+@media(hover:none){.mast .listen:hover:after{content:none}}
+
 /* ---- pigment-open.css ---- */
 /* Round 6, package P9: the painted opening. */
 /* The roadrunner: eight painted poses in a row (paint/camelback6/bird.js); ambient.js picks one with --frame. It stands on the sand. */
@@ -851,7 +880,7 @@ html[data-dawn]:is([data-mode=read],[data-mode=work]),html[data-dawn][data-mode=
  --ink:#2b1c14;--soft:#4c3a31;--muted:#6c5b51;--line:#2b1c1424;--accent:#8c3817;--base:#faf3e6;--paper:#fdf9ef;--on:#fffaf0;--quiet:#2b1c140d;--etch:#2b1c1433}
 html[data-dawn][data-mode=ask],html[data-dawn][data-mode=ask] #ask{
  --ink:#fffaf0;--soft:#e2e1ee;--muted:#bfc0da;--line:#fffaf02b;--accent:#ffd08a;--base:#0a0f2c;--paper:#141a40;--on:#2b1c14;--quiet:#fffaf012;--etch:#fffaf040;color-scheme:dark}
-@media(max-width:1120px){html[data-dawn]:is([data-mode=read],[data-mode=work],[data-mode=ask]){--edge:5vw}}
+@media(max-width:1120px){html[data-dawn]:is([data-mode=read],[data-mode=work],[data-mode=ask]){--edge:max(5vw,env(safe-area-inset-left))}}
 @media(max-width:760px) and (orientation:portrait){html[data-dawn]:is([data-mode=read],[data-mode=work],[data-mode=ask]){--edge:max(20px,5.4vw)}}
 
 /* ==== a story's opening: one painting, one camera, three short lines ==== */

@@ -270,13 +270,13 @@ window.Palette=(()=>{
   // Chapters whose painting runs bright clouds behind the menu: it sits in glass there (pigment-color.css).
   const GLASS={5:1};
   // The chrome follows the picture, not the chapter: it is still night until the desert has opened.
-  const DOOR=7.9,picture=n=>n===8&&shown<DOOR?7:n,hue=n=>(n=picture(n),n===7?'night':n===5?'dark':n?'paper':'');
+  const DOOR=7.9,picture=n=>{const on=window.Change&&Change.ink?Change.ink(n):null;return on!=null?on:n===8&&shown<DOOR?7:n===6&&window.Sand&&Sand.on()&&shown<Sand.sun?5:n},hue=n=>(n=picture(n),n===7?'night':n===5?'dark':n?'paper':'');
   let shown=0;
   function text(n){
     n=picture(Math.max(0,Math.min(9,n|0)));
     const c=at(!n&&root.dataset.ink?7:n),mine=n>0||own(),h=hue(n);      // pale words over a dark sky are the night's
     if(h&&root.dataset.hue&&root.dataset.hue!==h)root.dataset.hue=h;
-    TEXT.forEach(f=>put(root,'--'+f,mine?c[f]:null));put(root,'--p3-glass',GLASS[n]||n===8&&shown<7.985?'1':null);   // at 8, until the last of the dark corridor is gone
+    TEXT.forEach(f=>put(root,'--'+f,mine?c[f]:null));put(root,'--p3-glass',GLASS[n]||n===8&&shown<7.985&&!(window.Change&&Change.on('Dive'))?'1':null);put(root,'--p3-stamp',n===5&&shown<4.5&&window.Change&&Change.ink&&Change.ink(5)===5?'1':null);   // at 8, until the last of the dark corridor is gone
     return true;
   }
 
@@ -286,7 +286,7 @@ window.Palette=(()=>{
     arrive();delete root.dataset.ink;inkNow=null;
     restP=-1;if(fleet){fleet.style.visibility='hidden';fleet.classList.remove('on');flying=null}
     if(under)under.classList.remove('on');lit3=null;
-    [...ROOT_SKY,...TEXT,'p3-glass'].forEach(f=>put(root,'--'+f,null));return true}
+    [...ROOT_SKY,...TEXT,'p3-glass','p3-stamp'].forEach(f=>put(root,'--'+f,null));return true}
 
   /* ---- the desk's shadows: a palo verde at noon (3), the storm's cloud (4) ---- */
   const S=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
@@ -301,7 +301,7 @@ window.Palette=(()=>{
     }
     // without the paintings chapter 8 is the ship's dark corridor, so its shade stays until the mountain has come
     const late=window.Paintings&&Paintings.covers&&Paintings.covers('landing')?0:.16,n=p<5.5?5:p<6.5?6:p<7.5?7:p<8.46+late?8:9;
-    const a=n===9?S(8.5,8.74,p):n===8?S(7.95,8,p)*(1-S(8.2+late*1.7,8.42+late,p)):S(n-.42,n-.2,p)*(1-S(n+.2,n+.42,p)),v=a<.002?'0':a.toFixed(3);
+    const a=n===9?S(8.5,8.74,p):n===8?S(7.95,8,p)*(1-(window.Change&&Change.on('Rise')?S(8.14,8.32,p):S(8.2+late*1.7,8.42+late,p))):(window.Sand&&Sand.on()&&n===6?(Sand.mode===2?S(5.775,5.93,p):S(5.68,5.88,p)):S(n-.42,n-.2,p))*(1-(window.Sand&&Sand.on()&&n===5?S(5.12,5.32,p):window.Change&&Change.leave&&Change.leave(n)?S(n+Change.leave(n)[0],n+Change.leave(n)[1]+.03,p):S(n+.2,n+.42,p))),v=a<.002?'0':a.toFixed(3);
     // on a phone the words start at their own height in each chapter (--p7-top, set on them): stand behind that
     const at=n+'/'+innerWidth+'x'+Pane.small();
     if(veilAt!==at){
@@ -318,7 +318,7 @@ window.Palette=(()=>{
   const along=(k,p)=>{let i=1;while(i<k.length-1&&k[i][0]<p)i++;const [a,x]=k[i-1],[b,y]=k[i],t=Math.max(0,Math.min(1,(p-a)/(b-a||1))),on=(h,j)=>parseInt(h.slice(j,j+2),16);
     return '#'+[1,3,5].map(j=>two((on(x,j)*(1-t)+on(y,j)*t)/255)).join('')};
   function top(p,tall){
-    const c=along(BAR[tall?'tall':'wide'],p);
+    const c=window.Change&&Change.edge&&Change.edge(tall)||along(BAR[tall?'tall':'wide'],p);
     if(p<.5&&!own())return getComputedStyle(root).getPropertyValue('--deep').trim()||c;
     return p<.42&&hour!=='morning'?blend(HOUR[hour].deep,c,S(.1,.4,p)):c;
   }
@@ -344,7 +344,7 @@ window.Palette=(()=>{
       const pin=document.getElementById('pinned');if(!pin||!veil)return;
       [ground,melt]=['p3-ground','p3-melt'].map(c=>{const e=document.createElement('i');e.className=c;e.setAttribute('aria-hidden','true');return e});pin.before(ground);veil.after(melt);
     }
-    const lit=p<.5&&hour!=='morning'&&k.lights[hour],c=p<.5&&!own()?'transparent':along(lit||k.day,p);
+    const lit=p<.5&&hour!=='morning'&&k.lights[hour],c=p<.5&&!own()?'transparent':window.Change&&Change.edge&&Change.edge(UPRIGHT.matches,true)||along(lit||k.day,p);
     if(c!==groundNow){groundNow=c;ground.style.backgroundColor=melt.style.backgroundColor=c}
   }
   function shade(p){
@@ -365,7 +365,7 @@ window.Palette=(()=>{
       underAt=at;const b=under.parentNode,d=desk.getBoundingClientRect(),r=b.getBoundingClientRect(),k=d.width/(desk.offsetWidth||1)||1;
       under.style.cssText='left:'+(d.left-r.left)/k+'px;top:'+(d.top-r.top)/k+'px;width:'+desk.offsetWidth+'px;height:'+desk.offsetHeight+'px';
     }
-    const live=p>2.45&&p<4.62;if(live!==lit3){lit3=live;under.classList.toggle('on',live)}
+    if(window.Glass&&Glass.on&&Glass.on())p=3;else if(window.Wet&&Wet.on&&Wet.on())p=4;else if(window.Snap&&Snap.on&&Snap.on())p=Snap.pose(p);const live=p>2.45&&p<4.62;if(live!==lit3){lit3=live;under.classList.toggle('on',live)}
     if(t!==tall){tall=t;tree.classList.toggle('tall',t);cloud.classList.toggle('tall',t)}
     // a breath of opacity before they are needed, so the images decode before the cut reaches them
     const warm=p<2.4?.002:0;

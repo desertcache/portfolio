@@ -512,6 +512,7 @@ void main(){
     // the far layer is the tail of the array: it is drawn only when it has light to give
     gl.drawArrays(gl.POINTS,0,Math.min(count,HERO,st.limit||HERO));   // limit: when only the first few are lit
     if(st.dust>.003)gl.drawArrays(gl.POINTS,HERO,N-HERO);
+    if(api.more)api.more(st,t,inside());
     gl.disable(gl.BLEND);
     gl.bindVertexArray(quad);
     gl.useProgram(PD.p);
@@ -570,7 +571,7 @@ void main(){
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cw,ch);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     const drew=!!api.under(st,t,inside());blank=!drew;return drew;
   }
-  const api={live:false,dead:false,N,HERO,PP,ROWS,hdr:false,seeds:null,define,form,fit,draw,clear,lower,begin,prepare,rng,under:null,paintOnly,inside,occlude,
+  const api={live:false,dead:false,N,HERO,PP,ROWS,hdr:false,seeds:null,define,form,maker:key=>makers.get(key),fit,draw,clear,lower,begin,prepare,rng,under:null,paintOnly,inside,occlude,
     whenLive:f=>{if(api.live)f();else waiting.push(f)},quality:()=>({scale,count,N})};
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();off('the context was lost')});
   return api;

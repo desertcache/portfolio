@@ -222,10 +222,11 @@ async function gallery(n){
  slide=(n+views.length)%views.length;
  const [file,title,detail]=views[slide],version=++pictureId;
  const photo=new Image();photo.id='snapshot';photo.alt=title+' in Starship Explorer';photo.src='assets/ship/'+file+'.png';
- try{await photo.decode()}catch{tip('This view could not be loaded.');return}
- if(version!==pictureId)return;
- id('snapshot').replaceWith(photo);id('shotName').textContent=title;
+ id('shotName').textContent=title;
  id('number').textContent=(slide+1)+' / '+views.length;id('shotLine').textContent=detail;
+ try{await photo.decode()}catch{if(version===pictureId){id('snapshot').removeAttribute('src');id('snapshot').alt='';id('shotLine').textContent='This view could not be loaded.'}return}
+ if(version!==pictureId)return;
+ id('snapshot').replaceWith(photo);
  if(!reduced())photo.animate([{opacity:.12,scale:1.04},{opacity:1,scale:1}],{duration:590,easing:tween});
  Score.chime(slide+2)
 }
@@ -312,3 +313,4 @@ if(mode()!=='home')Passage.open();
 if('requestIdleCallback' in window)requestIdleCallback(Terrain.warm,{timeout:2700});else setTimeout(Terrain.warm,1400);
 setTimeout(()=>console.log('%cHey. You found the console.%c\nThe mountain is a USGS elevation grid, painted by code in more than 400,000 strokes and pinned to the ground so it can fold.\nNo framework, no tracking. How it was made: '+location.href.split(/[?#]/)[0]+'#painted-skyline\nAnd the sun is a button.','font:600 20px/1.7 system-ui,sans-serif','font:13px/1.7 system-ui,sans-serif'),4200);
 })();
+if(!document.fullscreenEnabled)for(const e of document.querySelectorAll('[data-act=full]'))e.hidden=true;

@@ -14,7 +14,7 @@ const Terrain=(()=>{
     monsoon:[[.046,.083,.135],[.19,.335,.373],[.68,.927,.833]]
   };
   // Pigment: where a point of the ground is on the screen, for the land and for what grows on it. ground(): its place on the grid. place(): x, y and depth.
-  const LAND=`uniform float lean;float elev(vec2 p){return dot(texture(dem,(p+0.5)/vec2(662.,679.)).rg,vec2(.996109,.003891));}
+  const landOf=rolls=>`${rolls?Unroll.LAND:''}uniform float lean;float elev(vec2 p){return dot(texture(dem,(p+0.5)/vec2(662.,679.)).rg,vec2(.996109,.003891));}
       vec2 ground(float along,float wing,float dist){
         float k=arc.x,extent=mix(279.,184.,k),mirrored=mix(along,-along,mod(abs(wing),2.));
         vec2 uv=vec2(465.+extent*mirrored,293.+dist);
@@ -38,15 +38,15 @@ const Terrain=(()=>{
           float wide=max(0.,dist-26.)/146.;
           float depth=mix(v.y*camera.x*camera.y,clamp(dist,-42.,120.)*minSide*.00165+wide*wide*max(size.x,size.y)*1.22,warp);
           float displacement=depth-(z-.135)*mix(camera.z,.269*minSide,warp);
-          xy=vec2(cx,cy)+(radius+displacement)*vec2(sin(phi),cos(phi));
+          float half_=sin(.5*phi);xy=vec2(cx+(radius+displacement)*sin(phi),mix(origin.y,.5*size.y+radius,smoothstep(.64,1.,k))+displacement*cos(phi)-2.*radius*half_*half_);${rolls?Unroll.PLACE:''}
         }
         xy.x+=lean*(smoothstep(8.,170.,dist)-.22*smoothstep(-30.,-150.,dist))*(1.-smoothstep(0.,.3,k));      // nearer ground slides further
         return vec3(xy,-.003*v.y-.14*z);
       }`;
   // Pigment: both programs go to the compiler together, before the elevation is here, and are asked about once.
   let started=null;
-  function begin(){
-    const g=map.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'low-power'});
+  function begin(on){
+    const rolls=!!on,LAND=landOf(rolls),g=on||map.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'low-power'});
     if(!g)return null;
     g.getExtension('KHR_parallel_shader_compile');
     const prog=g.createProgram(),sprout=g.createProgram(),made=[];
@@ -56,18 +56,18 @@ const Terrain=(()=>{
     }
     shader(g.VERTEX_SHADER,[
       '#version 300 es','precision highp float;','uniform highp sampler2D dem; uniform vec2 size; uniform vec4 camera; uniform vec2 origin;',
-      'uniform vec2 arc;uniform float wings;out float brim;out vec2 grid;out float height;out vec2 pos;out vec2 slope;out vec2 sheet;',
+      (rolls?'out vec2 urHomeAt;out vec4 urAt;':'')+'uniform vec2 arc;uniform float wings;out float brim;out vec2 grid;out float height;out vec2 pos;out vec2 slope;out vec2 sheet;',
       LAND,
       'void main(){',
       `float k=arc.x;
-      float wing=gl_InstanceID==0?0.:(gl_InstanceID%2==1?1.:-1.)*ceil(float(gl_InstanceID)*.5);
+      float wing=${rolls?`3.-float(gl_InstanceID)`:`gl_InstanceID==0?0.:(gl_InstanceID%2==1?1.:-1.)*ceil(float(gl_InstanceID)*.5)`};
       float along=float(gl_VertexID%371)/370.-.5;
       float dist=float(gl_VertexID/371)-163.;
       brim=.5*wings-abs(along+wing);
       vec2 uv=ground(along,wing,dist);
       float z=elev(uv);grid=uv;height=z;
       vec3 q=place(along,wing,dist,z);
-      pos=q.xy/size;gl_Position=vec4(pos.x*2.-1.,1.-pos.y*2.,q.z,1.);
+      pos=q.xy/size;gl_Position=vec4(pos.x*2.-1.,1.-pos.y*2.,${rolls?`urDepth(q.z)`:`q.z`},1.);${rolls?`urHomeAt=urHome;urAt=vec4(urB,urD,urLaid,size.x);`:``}
       vec2 g=uv-vec2(465.,293.);
       sheet=vec2(728.+(.995004*g.x+.099833*g.y)*9.52381,965.+(-.099833*g.x+.995004*g.y)*.495238-(z-.135)*493.);
       sheet=vec2(sheet.x/1600.,(sheet.y-520.)/520.);`,
@@ -77,7 +77,7 @@ const Terrain=(()=>{
     shader(g.FRAGMENT_SHADER,[
       '#version 300 es','precision highp float;','in vec2 pos;in float brim;uniform float wings;uniform vec2 arc;in vec2 grid;uniform float frame;uniform vec3 shade,lit,spark;uniform float day,sweep,painted,drawn;uniform sampler2D rest,plan;in vec2 sheet;uniform vec2 size;in vec2 slope;in float height;uniform vec3 low,mid,high;uniform float pixel;out vec4 frag;',
       'uniform vec3 lampMul,lampAdd;uniform float lampSat;uniform vec2 lampFoot;vec3 lamplit(vec3 c,float a){return (mix(vec3(dot(c,vec3(.3,.59,.11))),c,lampSat)*lampMul+lampAdd*a)*(1.-lampFoot.x*smoothstep(.34,.05,gl_FragCoord.y*lampFoot.y));}',
-      'float iso(float value,float radius){float deriv=max(.0001,fwidth(value));float p=abs(fract(value+.5)-.5)/deriv;return (1.-smoothstep(max(0.,radius-.6),radius+.65,p))*(1.-smoothstep(.35,.95,deriv));}',
+      (rolls?Unroll.TABLE+Unroll.TORN:'')+'float iso(float value,float radius){float deriv=max(.0001,fwidth(value));float p=abs(fract(value+.5)-.5)/deriv;return (1.-smoothstep(max(0.,radius-.6),radius+.65,p))*(1.-smoothstep(.35,.95,deriv));}',
       'void main(){',
       'float z=height;float sun=.75+clamp(dot(slope,vec2(4.,6.)),-.44,.6);',
       'vec3 col=mix(low,mid,min(.93,1.1*z)*sun);',
@@ -89,7 +89,7 @@ const Terrain=(()=>{
       `vec3 n=normalize(vec3(-slope.x*36.,-slope.y*36.,1.));
       float fx=(pos.x-.573)*size.x/size.y;
       float sky=exp(-4.7*length(vec2(fx,(pos.y-.606)*1.25)));
-      vec2 axis=(pos-.5)*size/min(size.x,size.y);
+      vec2 axis=(${rolls?`urHomeAt`:`pos`}-.5)*size/min(size.x,size.y);
       float dist=length(axis);
       float weight=smoothstep(.49,.99,arc.x);
       float radial=exp(-max(0.,dist-.23)*6.5);
@@ -146,7 +146,7 @@ const Terrain=(()=>{
         face+=vec3(.10,.075,.035)*exp(-run*run*30.)*(1.-weight);
         face=mix(face,face*(1.+.16*radial)+vec3(.09,.06,.02)*radial,weight);
         rock=face;
-        clear=1.-smoothstep(.60,1.02,dist)*weight;
+        clear=${rolls?`urSolid(dist,pos*size)`:`1.-smoothstep(.60,1.02,dist)*weight`};
         // the beds draw themselves in, one after another, from the west
         float bed=floor(z*15.+.55*sin(z*21.+1.)+.021*(grid.x-465.)+1.15*sin(grid.x*.047+.6)+.42*sin(grid.x*.113+grid.y*.03+2.));
         float turn=sheet.x*.52+.34*fract(sin(bed*12.9898+4.1)*43758.5453)+.05*dot(seen,vec3(.33));
@@ -155,7 +155,7 @@ const Terrain=(()=>{
       rock=lamplit(rock,1.);
       float wipe=smoothstep(.16,.75,frame);
       if(day>.5&&wings>3.5)clear*=mix(1.,smoothstep(0.,.75,brim+.12*(sin(height*21.+grid.y*.06)-1.)),1.-smoothstep(.972,1.,arc.x));
-      frag=vec4(mix(rock,col,wipe)*clear,clear);}`
+      ${rolls?`if(clear<.02*urNow.z)discard;`:``}frag=vec4(mix(rock,col,wipe)*clear,clear);}`
     ].join('\n'));
     g.linkProgram(prog);
     // ---- Pigment: what grows on it ----
@@ -167,27 +167,27 @@ const Terrain=(()=>{
       ${LAND}
       void main(){
         int n=gl_InstanceID%count,w=gl_InstanceID/count;
-        float wing=w==0?0.:(w%2==1?1.:-1.)*ceil(float(w)*.5);
+        float wing=${rolls?`3.-float(w)`:`w==0?0.:(w%2==1?1.:-1.)*ceil(float(w)*.5)`};
         vec4 a=texelFetch(list,ivec2(n,0),0),b=texelFetch(list,ivec2(n,1),0),c=CELL[int(a.w)];
         float k=arc.x,odd=mod(abs(wing),2.),m=(a.x-465.)/mix(279.,184.,k),along=mix(m,-m,odd);
         float dist=a.y-293.-k*10.*cos(3.14159*along)*sin(4.*along+wing*6.9),z=elev(a.xy);
-        vec3 p=place(along,wing,dist,z),q=place(along,wing,dist,z+.03);
+        vec3 ${rolls?`q=place(along,wing,dist,z+.03),p=place(along,wing,dist,z)`:`p=place(along,wing,dist,z),q=place(along,wing,dist,z+.03)`};
         vec2 up=normalize(q.xy-p.xy),right=vec2(-up.y,up.x),corner=vec2(gl_VertexID&1,gl_VertexID>>1);
         float warp=smoothstep(.1,1.,k),least=min(size.x,size.y);
         // nothing grows past the ring's far ground; it comes up out of the ground: on opening after the beds near it, and for the ring's own as the land closes
         float t=clamp((drawn*1.34-.30-b.w*.62)/.40,0.,1.),rise=mix(t*t*(3.-2.*t)*(1.+.35*(1.-t)*t),1.,step(.999,drawn));
         rise*=mix(1.,smoothstep(.16+.3*fract(a.x*.37),.5+.3*fract(a.x*.37),k),b.y)*(1.-smoothstep(.47,.5,abs(m)));
         if(size.y>size.x&&b.y<.5){vec2 o=p.xy/size;rise*=mix(1.,smoothstep(.06,.3,k),step(.13,o.x)*step(o.x,.84)*step(.918,o.y));}      // on a phone the caption stands there until the land folds
-        float s=a.z/(c.w-24.)*mix(size.y,least*.66,warp)*.001*rise;
-        s*=1.-smoothstep(.62,.92,length((p.xy/size-.5)*size/least))*smoothstep(.4,.9,k);if(s*c.w<2.)rise=0.;
+        float s=a.z/(c.w-24.)*mix(size.y,least*.66,warp)*.001*rise${rolls?`*urGrow`:``};
+        s*=1.-smoothstep(.62,.92,length((${rolls?`urHome`:`p.xy/size`}-.5)*size/least))*smoothstep(.4,.9,k);if(s*c.w<2.)rise=0.;
         vec2 off=right*(corner.x-.5)*c.z*s+up*(corner.y*c.w-9.)*s;
         off+=right*b.z*sin(6.2831853*(beat*6.+a.x*.013))*corner.y*corner.y*c.w*s*.011;
         float face=b.x*(1.-2.*odd);
         at=vec2(c.x+(face<0.?1.-corner.x:corner.x)*c.z,c.y+(1.-corner.y)*c.w)/vec2(2560.,1024.);
         
-        seen=1.-smoothstep(.02,.13,frame);
+        seen=1.-smoothstep(.02,.13,frame);${rolls?`if(urLaid>.5)seen*=1.-urS(.10,.50,urNow.x-urRow(1,p.x/size.x).y);`:``}
         if(wings>3.5)seen*=mix(1.,smoothstep(0.,.75,.5*wings-abs(along+wing)),1.-smoothstep(.972,1.,k));
-        vec2 xy=(p.xy+off)/size;gl_Position=vec4(xy.x*2.-1.,1.-xy.y*2.,p.z-.012,1.);
+        vec2 xy=(p.xy+off)/size;gl_Position=vec4(xy.x*2.-1.,1.-xy.y*2.,${rolls?`urDepth(p.z-.012)`:`p.z-.012`},1.);
         if(rise<.03||seen<.004)gl_Position=vec4(2.,2.,2.,1.);
       }`],[g.FRAGMENT_SHADER,`#version 300 es
       precision highp float;in vec2 at;in float seen;uniform sampler2D atlas;out vec4 frag;uniform vec3 lampMul,lampAdd;uniform float lampSat;uniform vec2 lampFoot;vec3 lamplit(vec3 c,float a){return (mix(vec3(dot(c,vec3(.3,.59,.11))),c,lampSat)*lampMul+lampAdd*a)*(1.-lampFoot.x*smoothstep(.34,.05,gl_FragCoord.y*lampFoot.y));}void main(){frag=texture(atlas,at);frag=vec4(lamplit(frag.rgb,frag.a),frag.a)*seen;}`]]){
@@ -198,7 +198,7 @@ const Terrain=(()=>{
   }
   function gpu(img){
     const S=started||begin();started=null;if(!S)return null;
-    const {g,prog,sprout,made,GROWN}=S;
+    const {g,made,GROWN}=S;let {prog,sprout}=S;
     for(const p of [prog,sprout])if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(made.map(s=>g.getShaderInfoLog(s)).join(' ')+g.getProgramInfoLog(p));
     made.forEach(s=>g.deleteShader(s));
     g.useProgram(prog);const u=k=>g.getUniformLocation(prog,k);
@@ -209,9 +209,9 @@ const Terrain=(()=>{
     for(let j=0;j<340;j++)for(let i=0;i<370;i++){let a=i+j*371;idx[n++]=a;idx[n++]=a+371;idx[n++]=a+1;idx[n++]=a+1;idx[n++]=a+371;idx[n++]=a+372}
     g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,idx,g.STATIC_DRAW);
     g.enable(g.DEPTH_TEST);
-    const loc=Object.fromEntries(['size','camera','origin','pixel','low','mid','high','frame','shade','lit','spark','arc','day','sweep','wings','painted','drawn','rest','plan','lampMul','lampAdd','lampSat','lampFoot'].map(k=>[k,u(k)]));
+    let loc=Object.fromEntries(['size','camera','origin','pixel','low','mid','high','frame','shade','lit','spark','arc','day','sweep','wings','painted','drawn','rest','plan','lampMul','lampAdd','lampSat','lampFoot'].map(k=>[k,u(k)]));
 
-    g.useProgram(sprout);const pin=Object.fromEntries(['dem','list','atlas','size','origin','arc','camera','wings','drawn','frame','beat','count','lean','lampMul','lampAdd','lampSat','lampFoot'].map(k=>[k,g.getUniformLocation(sprout,k)]));
+    g.useProgram(sprout);let pin=Object.fromEntries(['dem','list','atlas','size','origin','arc','camera','wings','drawn','frame','beat','count','lean','lampMul','lampAdd','lampSat','lampFoot'].map(k=>[k,g.getUniformLocation(sprout,k)]));
     g.uniform1i(pin.atlas,3);g.uniform1i(pin.list,4);g.uniform1i(pin.count,GROWN.length);
     {
       const rows=new Float32Array(GROWN.length*8),far=v=>(728+(.995004*(v[0]-465)+.099833*(v[1]-293))*9.52381)/1600;
@@ -225,7 +225,7 @@ const Terrain=(()=>{
       g.useProgram(sprout);g.uniform2f(pin.size,w,h);g.uniform2f(pin.origin,x,y);g.uniform2f(pin.arc,bend,roll);g.uniform4f(pin.camera,zoom,tilt,lift,yaw);
       g.uniform1f(pin.wings,copies);g.uniform1f(pin.lean,-lean*Math.min(w,h)*.026);g.uniform1f(pin.drawn,drawn);g.uniform1f(pin.frame,t);g.uniform1f(pin.beat,window.Palette&&Palette.sweep||0);lamp(pin,bend);
       g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.depthMask(false);
-      g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,GROWN.length*copies);
+      g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,GROWN.length*(window.Unroll&&Unroll.on()?Unroll.wings():copies));
       g.depthMask(true);g.disable(g.BLEND);
     }
     // Pigment: the paintings, laid on when they have arrived
@@ -250,17 +250,18 @@ const Terrain=(()=>{
       monsoon:[[.018,.048,.09],[.16,.67,.89],[.74,.94,1]],
       night:[[.012,.023,.061],[.25,.36,1],[.66,.76,1]]
     };
+    const own={prog,sprout,loc,pin};
     return function(x,y,zoom,tilt,lift,yaw,t,bend,roll){
-      if(g.isContextLost())return false;g.useProgram(prog);
+      if(g.isContextLost())return false;const use=window.Unroll?Unroll.land(g,own):own,rolled=use!==own;({prog,sprout,loc,pin}=use);g.useProgram(prog);
       const e=document.documentElement.dataset,sunlit=mode==='morning'&&e.dawn==='fixed'&&!e.picked;   // Pigment: the opening nobody chose
       const [a,b,c]=sunlit?[[.985,.95,.885],[.96,.82,.62],[.80,.45,.29]]:palette[mode];
       g.uniform1f(loc.day,sunlit?1:0);g.uniform1f(loc.sweep,window.Palette&&Palette.sweep||0);const shown=sunlit?grown(t,bend):1;if(!("lean" in loc))loc.lean=g.getUniformLocation(prog,"lean");g.uniform1f(loc.lean,sunlit?-lean*Math.min(w,h)*.026:0);g.uniform1f(loc.painted,paint.ready?1:0);lamp(loc,bend);g.uniform1f(loc.drawn,shown);
       const [shade,lit,spark]=finishes[mode];
       g.uniform1f(loc.frame,t);g.uniform2f(loc.arc,bend,roll);
       g.uniform3fv(loc.shade,shade);g.uniform3fv(loc.lit,lit);g.uniform3fv(loc.spark,spark);
-      g.viewport(0,0,map.width,map.height);const veil=smooth((t-.17)/.52);g.clearColor(a[0]*veil,a[1]*veil,a[2]*veil,veil);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+      g.viewport(0,0,map.width,map.height);const veil=smooth((t-.17)/.52);g.clearColor(a[0]*veil,a[1]*veil,a[2]*veil,veil);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);if(rolled)Unroll.before();
       g.uniform2f(loc.size,w,h);g.uniform4f(loc.camera,zoom,tilt,lift,yaw);g.uniform2f(loc.origin,x,y);g.uniform1f(loc.pixel,d);
-      g.uniform3fv(loc.low,a);g.uniform3fv(loc.mid,b);g.uniform3fv(loc.high,c);const copies=bend>.58||bend>.27&&h>w?7:bend>.27?3:1;g.uniform1f(loc.wings,copies);g.drawElementsInstanced(g.TRIANGLES,n,g.UNSIGNED_INT,0,copies);if(sunlit&&paint.ready)plant(x,y,zoom,tilt,lift,yaw,t,bend,roll,copies,shown);return true;
+      g.uniform3fv(loc.low,a);g.uniform3fv(loc.mid,b);g.uniform3fv(loc.high,c);const copies=bend>.58||bend>.27&&h>w?7:bend>.27?3:1;g.uniform1f(loc.wings,copies);g.drawElementsInstanced(g.TRIANGLES,n,g.UNSIGNED_INT,0,rolled?Unroll.wings():copies);if(sunlit&&paint.ready)plant(x,y,zoom,tilt,lift,yaw,t,bend,roll,copies,shown);if(rolled)Unroll.after(d);return true;
     };
   }
   function makeFlat(z){
@@ -276,7 +277,7 @@ const Terrain=(()=>{
   // Pigment: a picture, unpacked off the main thread where the browser can.
   async function picture(url,clear){
     if(location.protocol==='file:')throw 0;   // a page opened from disk may not read its pictures: the land keeps the look it had before them
-    try{const early=window.Early&&Early[url];if(early)delete Early[url];const r=await(early||fetch(url));if(!r.ok)throw 0;return await createImageBitmap(await r.blob(),{premultiplyAlpha:clear?'premultiply':'none',colorSpaceConversion:'none'})}
+    try{const early=window.Early&&Early[url];if(early)delete Early[url];const r=await(early||fetch(url,{signal:AbortSignal.timeout&&AbortSignal.timeout(20000)}));if(!r.ok)throw 0;return await createImageBitmap(await r.blob(),{premultiplyAlpha:clear?'premultiply':'none',colorSpaceConversion:'none'})}
     catch(e){const im=new Image();im.src=url;await im.decode();return im}
   }
   // Pigment: the beds draw themselves in when the page opens. A visitor who has already scrolled, or asked for less motion, finds them drawn.
@@ -306,7 +307,7 @@ const Terrain=(()=>{
   let arr,asked=false;
   function init(){
     if(ready)return;
-    if(!art.naturalWidth){if(!asked){asked=true;art.addEventListener('load',()=>{init();if(ready&&last&&document.documentElement.dataset.mode!=='read')render(...last)},{once:true})}return}
+    if(!art.naturalWidth){if(!asked){asked=true;const lost=()=>{if(!art.dataset.again){art.dataset.again=1;art.src='assets/journey/day/height.webp?2'}else document.documentElement.dataset.flat='1'};art.addEventListener('error',lost);art.addEventListener('load',()=>{init();if(ready&&last&&document.documentElement.dataset.mode!=='read')render(...last)},{once:true});if(art.complete)lost()}return}
     const c=document.createElement('canvas');c.width=662;c.height=679;const pen=c.getContext('2d');pen.drawImage(art,0,0);
     let a=pen.getImageData(0,0,662,679).data;
     arr=new Float32Array(662*679);const dem=new Uint8Array(arr.length*2);
@@ -354,6 +355,7 @@ const Terrain=(()=>{
       const warp=smooth((bend-.1)/.9),rho=mix(mix(279,184,bend)*zoom,Math.min(w,h)*.456,warp)/(.897597901*bend);
       curve={x:mix(focus,.5*w,warp),y:mix(sea-rho,.5*h,smooth((bend-.64)/.36)),rho,warp,sea,turn:warp*roll};
     }else curve=null;
+    if(window.Unroll&&Unroll.on())curve=Unroll.curve();
     const is3D=renderer&&renderer(focus,sea,zoom,tilt,lift,(.10*(1-t)+.14*Math.sin(Math.PI*t)-departure*.17)*(1-bend),t,bend,roll);
     const usePaint=!is3D||document.documentElement.classList.contains('pastel');
     document.documentElement.classList.toggle('terrainReady',!!is3D);
@@ -369,10 +371,10 @@ const Terrain=(()=>{
     for(let i=0;i<=end;i++)ctx.lineTo(...path[i]);ctx.stroke();
     if(a<1){let [x,y]=path[end];ctx.fillStyle='#fffbe4';ctx.shadowBlur=14;ctx.shadowColor='#ffa952';ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill()}
     ctx.restore();}
-    map.style.opacity=is3D?(usePaint?smooth((t-.035)/.72):1)*(1-departure)*(routeDrawn?1-Route.cover(a):1):0;route.style.opacity=(is3D?1:smooth(t/.58))*(1-departure);
+    map.style.opacity=is3D?(usePaint?smooth((t-.035)/.72):1)*(1-departure)*(routeDrawn?1-Route.cover(a):1):0;route.style.opacity=(is3D?1:smooth(t/.58))*(1-departure)*(routeDrawn&&a<=0?0:1);
   }
   function hide(){map.style.opacity=route.style.opacity=0}
   function warm(){if(document.documentElement.dataset.mode==='home'&&window.scrollY===0&&!document.documentElement.classList.contains('flying')){init();render(0)}}
   if(/^#?(home)?$/.test(location.hash))try{started=begin()}catch(e){}   // Pigment: the journey is what opens
-  return {init,warm,render,resize,hide,points:()=>points,arc:()=>curve,painted:()=>paint.ready};
+  return {init,warm,render,resize,hide,points:()=>points,arc:()=>curve,painted:()=>paint.ready,second:begin};
 })();

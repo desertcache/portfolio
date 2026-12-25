@@ -343,11 +343,11 @@ const Passage=(()=>{
   function type(p,n){
     if(n<1)return;
     const {block,lines}=copy[n-1],beat=beats[n-1],d=p-n,rise=small?13:22;
-    const [from,to]=arrive[n]||[-.4,-.15],gap=Math.min(.024,(-to-.012)/Math.max(1,lines.length-1));
-    const [go,gone]=depart[n]||[.15,.38];
-    let seen=0;
+    const [from,to]=n===6&&window.Sand&&Sand.on()?(Sand.mode===2?[-.215,-.06]:[-.315,-.095]):(n===1&&window.Unroll&&Unroll.on()?[-.25,-.12]:window.Change&&Change.come&&Change.come(n)||arrive[n]||[-.4,-.15]),gap=Math.min(.024,(-to-.012)/Math.max(1,lines.length-1));
+    const [go,gone]=n===8&&window.Change&&Change.on('Rise')?[.13,.25]:window.Change&&Change.leave&&Change.leave(n)||depart[n]||[.15,.38];
+    let seen=0;const away=window.Change&&Change.leave&&Change.leave(n)&&Change.leave(n)[2]||.014;
     for(let i=0;i<lines.length;i++){
-      const a=d<0?S(from+i*gap,to+i*gap,d):1-S(go+i*.014,gone+i*.014,d);
+      const a=d<0?S(from+i*gap,to+i*gap,d):1-S(go+i*away,gone+i*away,d);
       if(a>seen)seen=a;
       lines[i].style.opacity=a>=1?'':a.toFixed(3);
       lines[i].style.translate=a>=1?'':'0 '+((d<0?1:-1)*(1-a)*rise).toFixed(1)+'px';
@@ -379,7 +379,7 @@ const Passage=(()=>{
     const n=value < (still.matches ? .5 : .683) ? 0 : Math.min(9,Math.round(value)),p=still.matches?n:value;
     if(window.Palette&&Palette.live){colors=Palette.six(p);L2=Palette.lights(p);Palette.sky(p);Palette.shade(p)}   // Pigment: the color script
     const bend=still.matches?0:band(p,.04,.409,.515,.945);
-    const orbitGate=still.matches?0:band(p,7.17,7.4,7.79,7.94);
+    const orbitGate=still.matches||window.Change&&Change.on('Dive')?0:band(p,7.17,7.4,7.79,7.94);
     const flood=0;   // Round 4 (hooks/landing.py): the door opens onto the desert before chapter 8 rests
     const curtain=Math.max(band(p,.137,.285,.6,.825),root.classList.contains('no-orbit')?0:orbitGate,flood);
     root.style.setProperty('--bend',bend.toFixed(4));
@@ -388,55 +388,48 @@ const Passage=(()=>{
     root.classList.toggle('expanse',curtain>.002);
     Score.travel?.(p,curtain,bend);
     choose(n);
-    const entry=S(.012,.205,p),mapTilt=S(.535,.922,p),exit=S(1.12,1.85,p);
+    const entry=S(.012,.205,p),mapTilt=S(.535,.922,p),lined=!still.matches&&!!(window.Line&&Line.on&&Line.on()),glassy=!still.matches&&!!(window.Glass&&Glass.on&&Glass.on()),wetty=!still.matches&&!!(window.Wet&&Wet.on&&Wet.on()),snappy=!still.matches&&!!(window.Snap&&Snap.on&&Snap.on()),exit=lined?0:S(1.12,1.85,p);
     show(home,1-entry);home.inert=n>0;
     show(id('sequence'),1);show(id('passages'),1-curtain);id('passages').inert=curtain>.52;
-    id('atmos').style.opacity=1-S(.77,.989,p);
+    const unrolled=!still.matches&&!!window.Unroll&&Unroll.rolling(p);id('atmos').style.opacity=unrolled?1:1-S(.77,.989,p);
     id('sequence').style.backgroundColor=p>=1.84?(window.Palette&&Palette.live?Palette.at(p).veil:'#161125'):'transparent';
     id('railTop').style.visibility='visible';id('railTop').style.transform='scaleX('+value/9+')';
     if(p<.84){
       if(!light){Lights.set('home',still.matches);light=true}
       id('painting').style.transform='scale('+(1+.235*mapTilt)+')';
     }else if(light){Lights.pause();light=false}
+    if(!still.matches&&window.Unroll&&Unroll.show(p)){}else{
     if(p<1.86){Terrain.render(mapTilt,S(.625,.996,p),exit,bend,(p-.312)*1.258)}
     else Terrain.hide();
-    if(p<.992)Sky.show(bend,mapTilt,Terrain.arc());else Sky.rest();
+    if(p<.992)Sky.show(bend,mapTilt,Terrain.arc());else Sky.rest()}
     const m=p<=1.86;
-    show(q('.inkFill'),band(p,.12,.75,1.25,1.84));
+    if(lined)Line.land(p);
+    show(q('.inkFill'),lined?Line.ink(p):band(p,.12,.75,1.25,1.84));
     if(m){
-      const stay=1-S(1.13,1.36,p);
-      pins.forEach((el,i)=>{const a=still.matches?1:.28+.72*S(.61+i*.066,.717+i*.066,p);el.style.opacity=(a*stay).toFixed(3);el.style.transform='translateY('+((1-a)*10-(1-stay)*16).toFixed(1)+'px)'});
+      const stay=lined?Line.stay(p):1-S(1.13,1.36,p);
+      pins.forEach((el,i)=>{const a=still.matches?1:unrolled?Unroll.pin(Terrain.points()[i][0]*W,p,i):.28+.72*S(.61+i*.066,.717+i*.066,p);el.style.opacity=(a*stay).toFixed(3);el.style.transform='translateY('+((1-a)*10-(1-stay)*16).toFixed(1)+'px)'});
     }
     show(id('rail'),S(.635,.84,p)*(1-Math.max(orbitGate,flood)*.98));rail.inert=n===0||(orbitGate>.58||flood>.58)&&!rail.contains(document.activeElement);
     q('.sweep circle:last-child').style.strokeDashoffset=1-p/9;
     root.style.setProperty('--rise',String(entry));
     root.style.setProperty('--sun',String(mapTilt));
-    const portrait=band(p,1.2,1.8,2.62,2.66);
+    const portrait=glassy?Glass.face(p):lined?Line.face(p):band(p,1.2,1.8,2.62,2.66);
     if(p>1.02)later();
     show(id('portraitArt'),portrait);
-    if(portrait)q('#portraitArt img').style.transform='scale('+(1+.127*(1-S(1.33,2.68,p)))+')';
+    if(portrait)q('#portraitArt img').style.transform='scale('+(1+.127*(1-S(1.33,2.68,glassy?2:p)))+')';
     // The pulse ends in a point of light. That point opens onto the shelter's desk.
-    const paper=p>2.2&&p<4.68;
+    const paper=glassy?Glass.desk(p):wetty?Wet.desk(p):p>2.2&&p<4.68;
     show(id('deskArt'),paper?1:0);if(!paper&&siteIs)deskSite(0);
-    if(paper){
-      aperture(id('deskArt'),still.matches?1:clamp((p-2.2)/.4),small?.89:.97,small?.402:.77,'paper');
-      const inStep=S(2.2,2.65,p),cross=S(3.02,3.63,p),out=S(4.1,4.7,p);
-      id('printout').style.transform='translate3d('+(-21*cross)+'%,'+(76*(1-inStep)+12*cross+out*14)+'%,0) rotate('+(18-12*inStep-18*cross+out*3)+'deg)';
-      q('#printout path').style.strokeDashoffset=1-S(2.62,2.96,p);
-      show(id('glass'),p>3.025?1:0,'translate3d('+(10+(small?195:175)*(1-cross))+'%,'+(52*(1-cross)-out*19)+'%,10px) rotateY('+(-53+56*cross)+'deg) rotate('+(13-10*cross)+'deg)');
-      id('rebuilt').style.clipPath='inset('+(100*(1-S(3.64,3.99,p)))+'% 0 0)';
-      q('.pencil').style.transform='translateY('+(27-42*inStep+(small?14:43)*cross)+'%)';
-      deskLife(p,inStep,cross,out);
-    }
+    if(paper)deskAt(glassy?3:wetty?4:snappy?Snap.pose(p):p,still.matches||glassy||wetty||snappy);
     // The tablet goes dark the way the moon takes the sun. The copilot starts inside that shadow.
-    const ember=p>4.2&&p<6.96;
+    const ember=p>4.2&&p<6.96&&!wetty;
     show(id('amber'),ember?1-S(6.83,6.96,p):0);
     if(ember)aperture(id('amber'),still.matches?1:clamp((p-4.2)/.42),small?.53:.75,small?.24:.5,'ember');
     show(id('spaceDust'),band(p,6.04,6.82,8.06,8.21));
     if(p>6.4&&!still.matches)Meridian.warm();
-    Meridian.paint(p,W,H,root.dataset.sky,berth);
+    Meridian.paint(window.Change&&Change.on('Dive')?7:p,W,H,root.dataset.sky,berth);
     // The corridor opens from the night side of the planet and rolls level as you arrive.
-    const ship=p>7.62&&p<7.985&&!still.matches;
+    const ship=p>7.62&&p<7.985&&!still.matches&&!(window.Change&&Change.on('Dive'));
     show(id('hallway'),ship?S(7.62,7.74,p):0);
     if(ship){
       const from=small?{x:W*.5,y:H*.307}:Meridian.frame(.69,W,H,berth);
@@ -484,7 +477,19 @@ const Passage=(()=>{
   // opacity. Whatever is left over is done later, whenever the page is still. Anything on screen
   // is left alone: it is already compiled. Scrolling always comes first.
   // The desk of chapters 3 and 4 (Pigment: hooks/desk.py). Its pictures come once the opening is over, or as soon as somebody heads there.
-  let deskAsked=false,deskHere=false,deskBits=null;
+  let deskAsked=false,deskHere=false,deskBits=null,deskWas=null,posing=false;
+  function deskAt(p,whole){
+      deskWas=[p,whole];
+      aperture(id('deskArt'),whole?1:clamp((p-2.2)/.4),small?.89:.97,small?.402:.77,'paper');
+      const inStep=S(2.2,2.65,p),cross=S(3.02,3.63,p),out=S(4.1,4.7,p);
+      id('printout').style.transform='translate3d('+(-21*cross)+'%,'+(76*(1-inStep)+12*cross+out*14)+'%,0) rotate('+(18-12*inStep-18*cross+out*3)+'deg)';
+      q('#printout path').style.strokeDashoffset=1-(window.Glass&&Glass.on&&Glass.on()?Glass.ring(progress):S(2.62,2.96,p));
+      show(id('glass'),p>3.025?1:0,'translate3d('+(10+(small?195:175)*(1-cross))+'%,'+(52*(1-cross)-out*19)+'%,10px) rotateY('+(-53+56*cross)+'deg) rotate('+(13-10*cross)+'deg)');
+      id('rebuilt').style.clipPath='inset('+(100*(1-S(3.64,3.99,p)))+'% 0 0)';
+      q('.pencil').style.transform='translateY('+(27-42*inStep+(small?14:43)*cross)+'%)';
+      deskLife(p,inStep,cross,out);
+  }
+  window.DeskPose=p=>{const was=deskWas;posing=true;try{if(p==null){if(was)deskAt(...was);else deskAt(2.2,true)}else deskAt(p,true)}finally{posing=false;deskWas=was}};
   function deskFetch(){
     if(deskAsked)return;deskAsked=true;
     const art=id('deskArt'),form=q('#printout img'),little=matchMedia('(max-width:760px) and (orientation:portrait),(max-width:600px),(max-height:500px)').matches;
@@ -506,7 +511,7 @@ const Passage=(()=>{
     if(now)s.style.opacity=S(3.86,3.96,p).toFixed(3);
   }
   function deskLife(p,inStep,cross,out){
-    deskFetch();deskSite(p);
+    deskFetch();if(!posing)deskSite(window.Snap&&Snap.on&&Snap.on()?siteIs&&Snap.at(progress)>4.42?4:3:p);
     const d=deskBits||(deskBits={bars:q('.desk-bars'),record:q('#deskArt .paperUnder'),tag:q('.desk-tag'),pencil:q('.pencil'),dog:q('.desk-dog'),up:q('.desk-dog .up'),half:q('.desk-dog .half'),shut:q('.desk-dog .shut'),down:q('.desk-dog .down'),paw:q('.desk-paw'),strikes:all('.desk-strikes path')});
     // the typed record lies square behind the form, a little up and to the left; it comes in after it, and draws closer as one entry becomes enough
     const late=S(2.26,2.74,p),near=1-.84*cross;
@@ -516,7 +521,7 @@ const Passage=(()=>{
     d.pencil.style.transform='translate3d('+(-14*(1-inStep)+(small?31.8:55.4)*cross).toFixed(2)+'%,'+(150*(1-inStep)+(small?43:69)*cross+out*60).toFixed(2)+'%,0) rotate('+(17*cross-6*(1-inStep)).toFixed(2)+'deg)';
     d.bars.style.opacity=(S(2.45,2.75,p)*(1-S(4.04,4.34,p))).toFixed(3);   // the window's light goes when palette.js takes the tree's
     // the dog was here first: it is what the opening circle finds. It gets sleepy, and it is asleep by the time the tablet has gone by
-    const lids=still.matches?0:S(3.05,3.27,p),swap=still.matches?(p>3.5?1:0):S(3.36,3.45,p);
+    const lids=still.matches?0:window.Glass&&Glass.on&&Glass.on()?Glass.lids(progress):S(3.05,3.27,p),swap=still.matches?(p>3.5?1:0):S(3.36,3.45,p);
     d.up.style.translate=(5*(1-inStep)).toFixed(2)+'% '+(4*(1-inStep)).toFixed(2)+'%';
     d.half.style.opacity=S(.02,.14,lids).toFixed(3);d.shut.style.opacity=S(.52,.66,lids).toFixed(3);   // drawn steps, not one seen through the other
     // asleep, it lies with a paw on the tablet, and goes up with it when the storm comes

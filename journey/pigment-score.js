@@ -14,7 +14,7 @@
 
    The contract, as before: toggle() turns the sound on or off and says which; cue(where) marks a place; travel(p,open,curve) follows
    the journey; hold(bool) pauses the film's music; chime(k) is one soft note. state() is for the checks. */
-const Score=(()=>{
+const ScoreFirst=(()=>{
   const Context=window.AudioContext||window.webkitAudioContext;
   const root=document.documentElement,disk=location.protocol==='file:'||!Context,HERE='assets/pigment/P5/';
   // Written by work/pigment/score/render.py with the files: lengths in seconds, and where each single note lies in notes.mp4.
@@ -74,6 +74,8 @@ const Score=(()=>{
     if(disk){master=gain(0);bed=gain(0);master.set=bed.set=()=>{LAYERS.forEach(volume);if(film)film.g.set()}}
     else{
       ac=new Context({latencyHint:'playback'});master=gain(0,ac.destination);bed=gain(0,master.node);
+      // A call or a voice assistant can stop the sound while the page stays in front.
+      ac.onstatechange=()=>{if(on&&!document.hidden&&ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{})};
     }
     for(const name of LAYERS)layers[name]={name,long:MADE.loops[name],want:0,now:-1,state:'away',data:null,src:null,g:null,idle:0};
     const bar=slider();
@@ -356,4 +358,206 @@ const Score=(()=>{
     state:()=>({on,held,paused,place,p,disk,phone,context:ac?ac.state:'none',ringing:!!ringing,notes:typeof notes==='string'?notes:notes?'here':'away',epoch,
       film:film?{at:film.el.currentTime,paused:film.el.paused,ready:film.ready,gone:film.gone,whole:film.blob,gain:film.g.want,rate:film.el.playbackRate}:null,
       layers:Object.fromEntries(LAYERS.map(k=>[k,layers[k]?{state:layers[k].state,want:+layers[k].want.toFixed(3)}:null]))})};
+})();
+;
+/* J1, "Follows the picture": the sound of the whole journey (Sam, 2026-12-24: "J1 follows the picture is the best let's do that one").
+   Written and rendered in next/ear/ (journey.py is the piece as he heard it, page.py cuts it for the page); this file plays it.
+
+   - Where somebody stays, a scene goes round in two layers, its chords and its bass. They are not equally long, so together they come round only after many minutes. The chords breathe with the bass, a slow
+     weather changes how bright and how full they are, and now and then something happens: the call, a glint, a drop, far thunder. When and what is left to chance, never the same twice in a row.
+   - On the way from one scene to the next it is J1 itself, second for second, at the place where the picture is. A hand moves the story faster than the film does, and back as well: the sound is then laid down in
+     short overlapping pieces, each where the picture is and joined where the waves agree (WSOLA), so its pitch stays. At the film's own pace the pieces are simply the recording.
+   - Between the two there is no switch: both follow the story's place (p, 0 to 9), so going on, going back, stopping half way and jumping need nothing of their own.
+
+   The same calls as the earlier score, which stays beside it as ScoreFirst: toggle, cue, travel, hold, chime, state. Silent and nothing loaded until somebody asks. From disk (file://) the earlier score plays. */
+const Score=(()=>{
+  'use strict';
+  const first=typeof ScoreFirst==='undefined'?null:ScoreFirst,Context=window.AudioContext||window.webkitAudioContext,root=document.documentElement,HERE='assets/pigment/J1/';
+  if(first&&(location.protocol==='file:'||!Context))return first;
+  const phone=Math.min(screen.width,screen.height)<=540||!!(navigator.connection&&navigator.connection.saveData);
+  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),S=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},pick=a=>a[Math.random()*a.length|0],TAU=Math.PI*2;
+
+  /* What belongs to each scene besides its layers. root: half steps from E to the note its chords stand on; the call is a fourth and a step above the fifth below it (B, E, F# over E).
+     voice: who plays the call there. now: what may happen while somebody stays, and how often it is chosen. every: seconds between two of them. */
+  const SCENES=[
+    {root:0, voice:'star',   every:[11,24],now:{glint:3,call:1,swell:2}},
+    {root:5, voice:'star',   every:[9,20], now:{glint:3,call:2,swell:1}},
+    {root:4, voice:'horns',  every:[13,28],now:{swell:3,glint:1}},
+    {root:3, voice:'kalimba',every:[2.6,7],now:{wood:7,call:2,harp:2}},
+    {root:-2,voice:'kalimba',every:[9,21], now:{wood:2,harp:2,glint:1}},
+    {root:0, voice:'horns',  every:[4,13], now:{drop:5,thunder:2,swell:1}},
+    {root:5, voice:'horns',  every:[10,22],now:{glint:3,call:2,swell:2}},
+    {root:-2,voice:'star',   every:[5,15], now:{glint:5,call:2}},
+    {root:0, voice:'horns',  every:[12,26],now:{swell:3,glint:1,call:1}},
+    {root:0, voice:'horns',  every:[11,24],now:{call:2,wood:2,glint:2,swell:1}}
+  ];
+  const FIVE=[0,2,4,7,9];      // what may be heard over any chord of a scene: the five notes from its root
+  const PAGES={map:1,story:2,shelter:3,copilot:5,lab:7,ship:8,contact:9},SILENT=['theater','board','invention','arcade'];
+  const LEVEL=.60,GRAIN=.130,HOP=GRAIN/2,AHEAD=.24,BREATHE=7;
+
+  let ac=null,master=null,bus=null,wet=null,made=null,making=null,on=false,held=true,paused=false,place='journey',p=0,seen=0,seenAt=0,speed=0,timer=0,sleep=0,strand=null,nextEvent=0,lastEvent='',lastCue=-9,jumped=-9,events=0;
+  const bank=new Map(),scenes=SCENES.map((s,k)=>({...s,k,here:false,g:0}));
+  // The sound's clock moves in steps, and what it has made is heard later, on a wireless loudspeaker much later. This is the moment of the sound that is heard right now.
+  let shift=null;
+  function heard(){
+    const w=performance.now()/1000,ts=ac.getOutputTimestamp?ac.getOutputTimestamp():null,o=ts&&ts.contextTime>0&&ts.performanceTime>0?ts.contextTime-ts.performanceTime/1000:ac.currentTime-(ac.outputLatency||ac.baseLatency||0)-w;
+    shift=shift===null||Math.abs(o-shift)>.3?o:shift+(o-shift)*.08;return w+shift;
+  }
+  const now=()=>ac.currentTime,watching=()=>root.classList.contains('watching');
+  const to=(param,v,tau)=>{const t=now();param.cancelScheduledValues(t);param.setTargetAtTime(v,t,tau)};
+  const node=(v,out)=>{const g=ac.createGain();g.gain.value=v;if(out)g.connect(out);return g};
+
+  /* ---------- the room everything is in ---------- */
+  function build(){
+    ac=new Context(phone?{latencyHint:'balanced',sampleRate:32000}:{latencyHint:'balanced'});
+    ac.onstatechange=()=>{if(on&&!document.hidden&&ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{})};      // a call or a voice assistant can stop the sound while the page stays in front
+    const guard=ac.createDynamicsCompressor();guard.threshold.value=-7;guard.knee.value=6;guard.ratio.value=10;guard.attack.value=.004;guard.release.value=.22;guard.connect(ac.destination);
+    master=node(0,guard);bus=node(LEVEL,master);
+    // a long echo from side to side, for drops and wood
+    const send=node(1),a=ac.createDelay(2),b=ac.createDelay(2),dull=ac.createBiquadFilter(),back=node(.52);a.delayTime.value=.36;b.delayTime.value=.36;dull.type='lowpass';dull.frequency.value=2400;
+    const left=side(-.7),right=side(.7);send.connect(a);a.connect(left);a.connect(b);b.connect(right);b.connect(dull);dull.connect(back);back.connect(a);left.connect(bus);right.connect(bus);wet=send;
+    document.addEventListener('visibilitychange',wake);
+  }
+  function side(x){if(!ac.createStereoPanner)return node(1);const n=ac.createStereoPanner();n.pan.value=clamp(x,-1,1);return n}
+
+  /* ---------- the recordings: brought when they are near, let go when they are far ---------- */
+  function bring(name){
+    let b=bank.get(name);if(b){b.used=performance.now();return b.buffer||null}
+    b={used:performance.now(),buffer:null,gone:false};bank.set(name,b);
+    (async()=>{try{const r=await fetch(HERE+name,{signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(20000):undefined});if(!r.ok)throw Error(name+' '+r.status);const data=await r.arrayBuffer();b.buffer=await new Promise((yes,no)=>{const q=ac.decodeAudioData(data,yes,no);if(q&&q.then)q.then(yes,no)})}catch(e){b.gone=true;console.warn('J1: '+e);setTimeout(()=>{if(bank.get(name)===b)bank.delete(name)},5000)}})();      // a recording that didn't come is asked for again
+    return null;
+  }
+  function tidy(){const t=performance.now();for(const [name,b] of bank)if(b.buffer&&name!==made.notes_file&&t-b.used>(phone?6000:45000))bank.delete(name)}
+
+  /* ---------- a scene where somebody stays ---------- */
+  function wakeScene(s){
+    const m=made.scenes[s.k],c=bring(m.chords.file),b=m.bass?bring(m.bass.file):null;if(!c||m.bass&&!b)return false;
+    const round=(buffer,part,out)=>{const src=ac.createBufferSource();src.buffer=buffer;src.loop=true;src.loopStart=part.pre;src.loopEnd=part.pre+part.long;src.connect(out);src.start(now()+.03,part.pre+Math.random()*part.long);return src};
+    s.out=node(0,bus);s.full=node(1,s.out);s.top=ac.createBiquadFilter();s.top.type='highshelf';s.top.frequency.value=1500;s.top.connect(s.full);s.src=[];
+    if(b){
+      // the chords sink a little where the bass speaks, and rise when it opens: its own loudness moves them
+      const dip=ac.createBiquadFilter();dip.type='peaking';dip.frequency.value=420;dip.Q.value=.5;dip.gain.value=-BREATHE;dip.connect(s.top);s.low=node(1,s.out);
+      const ear=ac.createBiquadFilter(),turn=ac.createWaveShaper(),smooth=ac.createBiquadFilter(),much=node(BREATHE/Math.max(.001,m.bass.top)),curve=new Float32Array(257);for(let i=0;i<257;i++)curve[i]=Math.abs(i/128-1);
+      ear.type='bandpass';ear.frequency.value=420;ear.Q.value=.5;turn.curve=curve;smooth.type='lowpass';smooth.frequency.value=7;ear.connect(turn);turn.connect(smooth);smooth.connect(much);much.connect(dip.gain);
+      const src=round(b,m.bass,s.low);src.connect(ear);s.src.push(src,round(c,m.chords,dip));
+    }else{s.low=null;s.src.push(round(c,m.chords,s.top))}
+    s.from=Math.random()*400;s.g=0;s.idle=0;s.here=true;return true;
+  }
+  function sleepScene(s){s.here=false;const gone=s.src,out=s.out;to(out.gain,0,.12);setTimeout(()=>{for(const q of gone){try{q.stop()}catch(e){}q.disconnect()}out.disconnect()},900)}
+  // slow weather: three waves that never meet again, so that a scene is brighter, fuller or barer than a minute ago
+  function weather(s,t){t+=s.from;const w=(Math.sin(TAU*t/23.3)+Math.sin(TAU*t/37.9+1)+Math.sin(TAU*t/61.7+2))/3,v=(Math.sin(TAU*t/29.1+4)+Math.sin(TAU*t/53.3+5))/2;s.top.gain.setTargetAtTime(3.2*w,now(),1.4);s.full.gain.setTargetAtTime(Math.pow(10,1.6*v/20),now(),1.4);if(s.low)s.low.gain.setTargetAtTime(Math.pow(10,(-1.2-2.6*w*v+1.4*v)/20),now(),1.4)}
+
+  /* ---------- the way between two scenes: J1 at the place of the picture ---------- */
+  const film=()=>window.Cue&&Cue.film&&Cue.hold?Cue:null;
+  // how much of the way from k to k+1 has passed, in the film's own time (0 to 1)
+  function part(p,k){
+    const own=!k&&window.Unroll&&Unroll.uses()?Unroll:null;if(own)return clamp((own.clock(p)-.15)/made.long[0]);      // the page folds more slowly than the clip J1 was written for: Unroll says where its picture is
+    const f=film();if(!f){let a=0,b=1;for(let i=0;i<22;i++){const m=(a+b)/2;if(m*m*(3-2*m)<p-k)a=m;else b=m}return (a+b)/2}
+    const from=f.hold[k][1],till=f.hold[k+1][0];let a=from,b=till;for(let i=0;i<24;i++){const m=(a+b)/2;if(f.film(m)<p)a=m;else b=m}return ((a+b)/2-from)/(till-from);
+  }
+  const HANN=new Float32Array(65);for(let i=0;i<65;i++)HANN[i]=.5-.5*Math.cos(TAU*i/64);
+  function open(k,buffer){
+    // a thin copy, 8000 numbers a second, to find where waves agree
+    const step=Math.max(1,Math.round(buffer.sampleRate/8000)),n=Math.floor(buffer.length/step),thin=new Float32Array(n),L=buffer.getChannelData(0),R=buffer.getChannelData(buffer.numberOfChannels-1);for(let i=0;i<n;i++){let v=0;for(let j=0;j<step;j++)v+=L[i*step+j]+R[i*step+j];thin[i]=v}
+    return {k,buffer,thin,fine:buffer.sampleRate/step,out:node(0,bus),next:now()+.04,at:-1,g:0,far:0,rate:speed<0?-1.4:1.4,trail:[],laid:[]};
+  }
+  function agree(s,want,goesOn){
+    const r=s.fine,n=Math.round(HOP*r),a=Math.round(goesOn*r),reach=Math.round(.011*r),c=Math.round(want*r),x=s.thin;if(a<0||a+n>=x.length)return want;let best=-1e9,at=c;
+    for(let d=-reach;d<=reach;d++){const b=c+d;if(b<0||b+n>=x.length)continue;let xy=0,yy=1e-9;for(let i=0;i<n;i+=2){const v=x[b+i];xy+=x[a+i]*v;yy+=v*v}const q=xy/Math.sqrt(yy);if(q>best){best=q;at=b}}
+    return at/r;
+  }
+  function lay(s,target,rate){
+    const t=now(),h=heard();if(s.next<t+.01)s.next=t+.02;
+    while(s.laid.length>1&&s.laid[1][0]<=h)s.laid.shift();if(s.laid.length&&s.laid[0][0]<=h)s.far=s.laid[0][1]+(h-s.laid[0][0])-target;      // how far what is heard is from the picture
+    while(s.next<t+AHEAD){
+      // each piece fades in and out: its middle, HOP after its beginning, is what one hears of it, and that belongs to the picture of that moment
+      const want=clamp(target+rate*(s.next-h+HOP)-HOP,0,s.buffer.duration-GRAIN-.01),goesOn=s.at<0?want:s.at+HOP,off=want-goesOn;
+      const from=s.at<0?want:Math.abs(off)<.045&&rate>.90&&rate<1.12?goesOn:clamp(agree(s,want,goesOn),0,s.buffer.duration-GRAIN-.01);      // near the film's pace it is the recording, untouched
+      const src=ac.createBufferSource(),g=ac.createGain();src.buffer=s.buffer;g.gain.value=0;g.gain.setValueCurveAtTime(HANN,s.next,GRAIN);src.connect(g);g.connect(s.out);src.start(s.next,from,GRAIN+.02);src.onended=()=>{src.disconnect();g.disconnect()};s.laid.push([s.next,from]);s.at=from;s.next+=HOP;
+    }
+  }
+  function close(s){to(s.out.gain,0,.08);const o=s.out;setTimeout(()=>o.disconnect(),700)}
+
+  /* ---------- single notes ---------- */
+  function note(kind,name,half,when,size,pan=0,echo=0){
+    const b=made&&bring(made.notes_file),m=made&&made.notes[kind+' '+name];if(!b||!m)return;
+    const src=ac.createBufferSource(),g=node(size),s=side(pan);src.buffer=b;src.playbackRate.value=Math.pow(2,half/12);src.connect(g);g.connect(s);s.connect(bus);if(echo){const e=node(echo*size);src.connect(e);e.connect(wet)}src.start(when,m[0],m[1]);
+  }
+  // any note of the scene on a voice that was recorded on a few: the nearest one, bent by a step or two
+  function near(kind,pitch){let best=null;for(const key in made.notes){const [w,n]=key.split(' ');if(w===kind&&(!best||Math.abs(made.notes[key][2]-pitch)<Math.abs(made.notes[best][2]-pitch)))best=key}return [best.split(' ')[1],pitch-made.notes[best][2]]}
+  function tone(kind,pitch,when,size,pan,echo){while(kind==='horns'&&pitch>68)pitch-=12;const [n,h]=near(kind,pitch);note(kind,n,h,when,size,pan,echo)}
+  function call(s,when,size=1){const base=(s.voice==='horns'?59:71)+(s.root>3?s.root-12:s.root),gap=s.voice==='star'?1.05:s.voice==='horns'?.78:.62,v={star:.34,horns:.30,kalimba:.42}[s.voice]*size;[0,5,7].forEach((h,i)=>tone(s.voice,base+h,when+i*gap+Math.random()*.02,v*(1-.06*i),(i-1)*.25,s.voice==='kalimba'?.25:0))}
+  const HAPPENS={
+    glint(s,t){const n=1+(Math.random()*2|0);for(let i=0;i<n;i++)tone('star',76+s.root+pick(FIVE)+(Math.random()<.3?12:0)-(s.root>3?12:0),t+i*(.3+Math.random()*.9),.10+.14*Math.random(),Math.random()*1.6-.8,.3)},
+    call(s,t){call(s,t,.8)},
+    swell(s,t){tone('horns',52+s.root+pick([0,7,4])+(s.root<0?12:0),t,.15+.08*Math.random(),Math.random()*.8-.4)},
+    wood(s,t){const n=1+(Math.random()*2.4|0);let q=71+s.root+pick([0,-3,2,5]);for(let i=0;i<n;i++){tone('kalimba',q,t,.20+.16*Math.random(),Math.random()*.9-.45,.22);t+=pick([.3,.45,.6,.9]);if(Math.random()<.55)q=71+s.root+pick([0,-3,2,5,7])}},
+    harp(s,t){tone('harp',52+s.root+pick([0,7]),t,.24);if(Math.random()<.6)tone('harp',52+s.root+pick([12,16,19]),t+.06,.18,.2)},
+    drop(s,t){const n=1+(Math.random()*3|0);for(let i=0;i<n;i++){tone('drop',71+s.root+pick(FIVE),t,.10+.12*Math.random(),Math.random()*1.6-.8,.7);t+=.15+Math.random()*.9}},
+    thunder(s,t){note('thunder','E1',Math.random()*2-1,t,.34+.2*Math.random(),Math.random()*.8-.4)}
+  };
+  function happen(s){
+    const t=now();if(t<nextEvent)return;
+    const names=Object.keys(s.now).filter(k=>k!==lastEvent||Object.keys(s.now).length<2);let r=Math.random()*names.reduce((a,k)=>a+s.now[k],0),name=names[0];for(const k of names){r-=s.now[k];if(r<=0){name=k;break}}
+    HAPPENS[name](s,t+.05);lastEvent=name;events++;const [a,b]=s.every;nextEvent=t+a+Math.random()*(b-a);
+  }
+
+  /* ---------- thirty times a second: what is heard where the story is ---------- */
+  function step(){
+    if(!on||!made||document.hidden)return;
+    const inner=place!=='journey',chapter=PAGES[place],q=clamp(inner?chapter==null?0:chapter:p,0,9),stop=paused||held&&watching(),t=now();
+    const v=(q-seen)/Math.max(.001,t-seenAt);if(Math.abs(q-seen)>.30){jumped=t;speed=0;nextEvent=Math.max(nextEvent,t+4)}else speed+=(v-speed)*.35;seen=q;seenAt=t;
+    const k=Math.min(8,Math.floor(q+1e-6)),d=q-k,between=!inner&&d>.004&&d<.996,u=between?part(q,k):d>=.996?1:0;
+    // the way itself: while the picture moves
+    const moves=between&&!stop&&t-jumped>.35&&Math.abs(speed)>.012,file=made.changes[k];if(!inner)bring(file.file);let way=0;
+    if(bus.want!==(watching()?1:LEVEL)){bus.want=watching()?1:LEVEL;to(bus.gain,bus.want,.4)}
+    if(moves||strand){
+      if(strand&&(strand.k!==k&&between||!moves&&strand.g<.02)){close(strand);strand=null}
+      const buffer=bring((strand?made.changes[strand.k]:file).file);      // only now: whoever passes a chapter without a stop is already in the next change, with another recording
+      if(moves&&!strand&&buffer)strand=open(k,buffer);
+      if(strand){
+        const at=.25+made.long[strand.k]*(strand.k===k?u:u<.5?1:0),w=performance.now()/1000,dt=w-(strand.lastAt??w-.033);strand.trail.push([w,at]);while(strand.trail.length>2&&w-strand.trail[0][0]>.22)strand.trail.shift();const [w0,at0]=strand.trail[0],rate=w-w0>.05?(at-at0)/(w-w0):null;
+        if(rate!==null)strand.rate+=(clamp(rate,-3,3)-strand.rate)*(1-Math.exp(-dt/.06));strand.lastAt=w;
+        const past=q>=k+.996||!between&&d<.5;way=past?0:S(0,.055,u)*(1-S(.93,1,u))*(moves?1:0);if(strand.want!==way){to(strand.out.gain,way,way>strand.g?.10:.42);strand.want=way}strand.g+=(way-strand.g)*.12;lay(strand,at,strand.rate);
+      }
+    }
+    // the scenes on both sides
+    for(const s of scenes){
+      let g=0;if(!stop){if(!between)g=Math.round(q)===s.k?1:0;else if(s.k===k)g=Math.cos(d*Math.PI/2);else if(s.k===k+1)g=Math.sin(d*Math.PI/2);if(between)g*=1-.92*way*(strand&&strand.g>.2?1:0)}
+      const close_=Math.abs(s.k-q)<(phone?1.05:1.7);
+      if(!s.here){if(close_&&!stop){const m=made.scenes[s.k];if(g>0||Math.abs(s.k-q)<1.2)(wakeScene(s)||0);else{bring(m.chords.file);if(m.bass)bring(m.bass.file)}}if(!s.here)continue}
+      if(Math.abs(g-s.g)>.004){to(s.out.gain,g,g>s.g?(t-jumped<1.5?.55:.38):(t-jumped<1.5?.28:.32));s.g=g}
+      const m=made.scenes[s.k];bring(m.chords.file);if(m.bass)bring(m.bass.file);weather(s,t);
+      s.idle=g>0||close_?0:s.idle+1;if(s.idle>60)sleepScene(s);
+      if(g===1&&!between&&!strand&&!watching()&&t-jumped>2)happen(s);
+    }
+  }
+
+  /* ---------- the calls the page makes ---------- */
+  async function toggle(){
+    if(!ac)build();on=!on;clearTimeout(sleep);clearInterval(timer);
+    if(on){
+      if(ac.state!=='running')await Promise.race([ac.resume().catch(()=>{}),new Promise(f=>setTimeout(f,700))]);
+      if(!on)return on;
+      if(!made){making=making||fetch(HERE+'j1.json',{signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(20000):undefined}).then(r=>{if(!r.ok)throw Error('j1.json '+r.status);return r.json()});try{made=await making;bring(made.notes_file)}catch(e){console.warn('J1: '+e);making=null}}
+      seen=p;seenAt=now();nextEvent=now()+5;to(master.gain,document.hidden?0:1,.18);timer=setInterval(()=>{step();if(Math.random()<.01)tidy()},33);step();
+    }else{to(master.gain,0,.25);sleep=setTimeout(()=>{if(on)return;if(strand){close(strand);strand=null}for(const s of scenes)if(s.here)sleepScene(s);setTimeout(()=>{if(!on)ac.suspend()},1000)},1500)}
+    return on;
+  }
+  function wake(){
+    if(!on)return;clearTimeout(sleep);
+    if(document.hidden){to(master.gain,0,.12);sleep=setTimeout(()=>{if(document.hidden)ac.suspend()},1200);return}
+    if(ac.state!=='running')ac.resume().catch(()=>{});seen=p;seenAt=now();to(master.gain,1,.35);
+  }
+  function travel(at){p=at;if(root.dataset.mode==='home'){place='journey';paused=false}}
+  function cue(where){
+    const journey=root.dataset.mode==='home'||!root.dataset.mode;place=journey?'journey':where;paused=SILENT.includes(where);
+    if(!on||!made||paused||watching()||now()-lastCue<2)return;
+    // somebody has jumped here: the scene says its name. Who came by the way itself has heard it on the way.
+    if(now()-jumped<1.2||!journey){lastCue=now();const n=journey?clamp(Math.round(p),0,9):PAGES[where];if(n!=null)call(scenes[n],now()+.5)}
+  }
+  return {toggle,cue,travel,hold(v){held=!!v},
+    chime(k){if(on&&made&&!document.hidden){const s=scenes[clamp(Math.round(seen),0,9)];tone('kalimba',71+s.root+FIVE[((k|0)%5+5)%5],now()+.015,.34,(k%3-1)*.3,.15)}},
+    state:()=>({on,held,paused,place,p,phone,context:ac?ac.state:'none',ready:!!made,events,strand:strand?{k:strand.k,g:+strand.g.toFixed(2),rate:+(strand.rate||0).toFixed(2),far:+strand.far.toFixed(3)}:null,scenes:scenes.filter(s=>s.here).map(s=>[s.k,+s.g.toFixed(2)]),bank:[...bank].map(([n,b])=>n+(b.buffer?'':b.gone?' gone':' coming')),first}),
+    _tap(){return {ac,master}}};
 })();
