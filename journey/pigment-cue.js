@@ -226,6 +226,7 @@ window.Cue=(()=>{
   // From where the story is to chapter `to`, along the film's curve.
   function go(to,y,now,fast=0){
     const last=runway(),goal=Passage.location(to);if(Math.abs(y-goal)<.5){anchor(goal,!!fast);return}
+    if(to>=hold.length-1?y>goal:to<=0&&y<goal){anchor(goal,true);return}   // past the last chapter or before the first, as after a phone is turned: no way leads there
     // The story runs a little behind the scroll bar (the glide): to carry on without a dip in its speed, the bar starts that much ahead of it.
     const g=Glide.state(),sign=goal>y?1:-1;
     y+=sign*Math.min(Math.abs(goal-y)-.4,Math.max(0,g.v*sign)*g.lag*last/9);anchor(y);
