@@ -536,7 +536,7 @@ function glints(far){
 function warm(){                                                      // a card builds a program for good at its first use: so each is used once, on one point nobody sees
   gl.bindVertexArray(vao);gl.enable(gl.BLEND);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,1,1);feed([0,0,0],0);for(const n of['one','track','dust','many','drift','tree','glint']){const u=use(n);if(u.uA){put(0,tex.art);gl.uniform1i(u.uA,0)}if(u.uField){put(1,tex.field);gl.uniform1i(u.uField,1)}if(n==='many')gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,1);else gl.drawArrays(n==='dust'||n==='glint'?gl.POINTS:gl.TRIANGLE_STRIP,0,4)}gl.disable(gl.SCISSOR_TEST)}
 function sow(){                                                      // the crystals: thickest under the sun, thinning out to the sides, finer the farther
-  const want=level?9000:round(clamp(W*H/9,16000,220000)),A=new Float32Array(want*6);let n=0,guard=0;const x0=-ox/k,x1=(W-ox)/k,y1=(H-oy)/k,put6=(A,i,x,y)=>A.set([x,y,rnd(),R(.008,.024),rnd(),rnd()],i*6);
+  const want=level?9000:round(clamp(W*H/11.25,12800,176000)),A=new Float32Array(want*6);let n=0,guard=0;const x0=-ox/k,x1=(W-ox)/k,y1=(H-oy)/k,put6=(A,i,x,y)=>A.set([x,y,rnd(),R(.008,.024),rnd(),rnd()],i*6);
   while(n<want&&guard++<want*14){const y=796+(y1-796)*rnd()**1.45,x=lerp(x0,x1,rnd());if(rnd()>.1+.9*exp(-(((x-(tall?1980:2060)+(y-800)*.62)/(tall?330:430))**2)))continue;if(y<brow(clamp(x,0,2560))+3)continue;put6(A,n++,x,y)}
   store('glint',A.subarray(0,n*6));buf.nearN=n;const m=round(want*.12),B=new Float32Array(m*6);for(let i=0;i<m;i++)put6(B,i,MX(R(1020,2380)),MY(R(180,700)));store('glintFar',B);buf.farN=m;
   const s=tall?1500:4200,C=new Float32Array(s*4);for(let i=0;i<s*4;i++)C[i]=rnd();store('mist',C);buf.mistN=s;
