@@ -385,7 +385,7 @@ const Score=(()=>{
     {root:4, voice:'horns',  every:[13,28],now:{swell:3,glint:1}},
     {root:3, voice:'kalimba',every:[2.6,7],now:{wood:7,call:2,harp:2}},
     {root:-2,voice:'kalimba',every:[9,21], now:{wood:2,harp:2,glint:1}},
-    {root:0, voice:'horns',  every:[4,13], now:{drop:5,thunder:2,swell:1}},
+    {root:0, voice:'horns',  every:[4,13], now:{drop:5,peg:5,thunder:2,swell:1}},
     {root:5, voice:'horns',  every:[10,22],now:{glint:3,call:2,swell:2}},
     {root:-2,voice:'star',   every:[5,15], now:{glint:5,call:2}},
     {root:0, voice:'horns',  every:[12,26],now:{swell:3,glint:1,call:1}},
@@ -395,7 +395,7 @@ const Score=(()=>{
   const PAGES={map:1,story:2,shelter:3,copilot:5,lab:7,ship:8,contact:9},SILENT=['theater','board','invention','arcade'];
   const LEVEL=.60,GRAIN=.130,HOP=GRAIN/2,AHEAD=.24,BREATHE=7;
 
-  let ac=null,master=null,bus=null,wet=null,made=null,making=null,on=false,held=true,paused=false,place='journey',p=0,seen=0,seenAt=0,speed=0,timer=0,sleep=0,strand=null,nextEvent=0,lastEvent='',lastCue=-9,jumped=-9,events=0;
+  let ac=null,master=null,bus=null,wet=null,made=null,making=null,on=false,held=true,paused=false,place='journey',p=0,seen=0,seenAt=0,speed=0,timer=0,sleep=0,strand=null,nextEvent=0,lastEvent='',thundered=-99,lastCue=-9,jumped=-9,events=0;
   const bank=new Map(),scenes=SCENES.map((s,k)=>({...s,k,here:false,g:0}));
   // The sound's clock moves in steps, and what it has made is heard later, on a wireless loudspeaker much later. This is the moment of the sound that is heard right now.
   let shift=null;
@@ -494,11 +494,12 @@ const Score=(()=>{
     wood(s,t){const n=1+(Math.random()*2.4|0);let q=71+s.root+pick([0,-3,2,5]);for(let i=0;i<n;i++){tone('kalimba',q,t,.20+.16*Math.random(),Math.random()*.9-.45,.22);t+=pick([.3,.45,.6,.9]);if(Math.random()<.55)q=71+s.root+pick([0,-3,2,5,7])}},
     harp(s,t){tone('harp',52+s.root+pick([0,7]),t,.24);if(Math.random()<.6)tone('harp',52+s.root+pick([12,16,19]),t+.06,.18,.2)},
     drop(s,t){const n=1+(Math.random()*3|0);for(let i=0;i<n;i++){tone('drop',71+s.root+pick(FIVE),t,.10+.12*Math.random(),Math.random()*1.6-.8,.7);t+=.15+Math.random()*.9}},
-    thunder(s,t){note('thunder','E1',Math.random()*2-1,t,.34+.2*Math.random(),Math.random()*.8-.4)}
+    peg(s,t){const n=1+(Math.random()<.3?1:0);for(let i=0;i<n;i++){tone('marimba',59+s.root+pick(FIVE)+(Math.random()<.35?12:0),t,.26+.20*Math.random(),Math.random()*1.3-.65,.25);t+=.5+Math.random()*1.1}},      // a single wooden drop
+    thunder(s,t){thundered=now();note('thunder','E1',Math.random()*2-1,t,.34+.2*Math.random(),Math.random()*.8-.4)}
   };
   function happen(s){
     const t=now();if(t<nextEvent)return;
-    const names=Object.keys(s.now).filter(k=>k!==lastEvent||Object.keys(s.now).length<2);let r=Math.random()*names.reduce((a,k)=>a+s.now[k],0),name=names[0];for(const k of names){r-=s.now[k];if(r<=0){name=k;break}}
+    const names=Object.keys(s.now).filter(k=>(k!==lastEvent||Object.keys(s.now).length<2)&&(k!=='thunder'||t-thundered>18+Math.random()*30));let r=Math.random()*names.reduce((a,k)=>a+s.now[k],0),name=names[0];for(const k of names){r-=s.now[k];if(r<=0){name=k;break}}
     HAPPENS[name](s,t+.05);lastEvent=name;events++;const [a,b]=s.every;nextEvent=t+a+Math.random()*(b-a);
   }
 
