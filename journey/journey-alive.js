@@ -552,7 +552,7 @@ function engine(){                                                   // small pr
 async function lay(){
   if(busy)return;busy=true;ready=false;
   try{
-    const r=corner=host.getBoundingClientRect();W=round(r.width);H=round(r.height);if(!W||!H)return;const was=laid,t=tall,a=Paintings.toScreen('peaks',0,0,W,H),b=Paintings.toScreen('peaks',1000,0,W,H);tall=!!Paintings.fit('peaks',W,H).tall;k=(b.x-a.x)/1000;ox=a.x;oy=a.y;
+    const r=corner=host.getBoundingClientRect();W=round(r.width);H=round(r.height);sharp=devicePixelRatio||1;if(!W||!H)return;const was=laid,t=tall,a=Paintings.toScreen('peaks',0,0,W,H),b=Paintings.toScreen('peaks',1000,0,W,H);tall=!!Paintings.fit('peaks',W,H).tall;k=(b.x-a.x)/1000;ox=a.x;oy=a.y;
     dpr=min(level?1:min(devicePixelRatio||1,2),sqrt(Alive.most/(W*H)));live.width=round(W*dpr);live.height=round(H*dpr);laid=W+'x'+H;
     if(!gl){engine();await rest_(60);for(const n in prog){linked(prog[n],n);await rest_(0)}stage4={c:sheet(512,256)};stage4.q=stage4.c.getContext('2d');stageShade={c:sheet(512,256)};stageShade.q=stageShade.c.getContext('2d');stageShade.grain=grain(stageShade.q);swap('cast',texture(sheet(512,1024),false))}
     if(!tex.far||t!==tall||!was)if(!await paints())return;
@@ -585,16 +585,20 @@ function tick(t){
   if(!gone)raf=requestAnimationFrame(tick);
 }
 function rest(){on=false;if(Alive.held)return;shown=0;box_.style.opacity=0;box_.style.visibility='hidden'}
+// A phone's address bar that folds away is no new window. Anew only if the stage has really changed; if it only grew or shrank in height, not under a finger or while the page still glides.
+let late=0,finger=false,moved=-1e9,sharp=0;
+const changed=()=>{const r=host.getBoundingClientRect(),w=round(r.width),h=round(r.height);return!w||!h?0:w!==W||sharp!==(devicePixelRatio||1)?2:h!==H?1:0};
+function refit(){clearTimeout(late);late=0;const c=laid&&!gone?changed():0;if(!c)return;if(busy||c<2&&(finger||performance.now()-moved<350))late=setTimeout(refit,200);else lay()}
 function look(){                                                    // a few times a second: is it our turn? A little early everything is made ready, so that nothing has to be built while somebody watches
   if(on||gone||busy||Alive.held||!here()||where()<8.2||!Paintings.covers('peaks'))return;
-  const r=host.getBoundingClientRect();if(laid!==round(r.width)+'x'+round(r.height)||!ready){lay();return}if(!wanted())return;
+  if(!ready){lay();return}if(changed()){refit();return}if(!wanted())return;
   on=true;awake=0;nextGust=smoking<1?1.1:nextGust;box_.style.visibility='visible';last=performance.now();raf=requestAnimationFrame(tick);
 }
-let corner=null;addEventListener('scroll',()=>{corner=null},{passive:true});      // where the picture lies is asked once, not at every move of the hand
+let corner=null;addEventListener('scroll',()=>{corner=null;moved=performance.now()},{passive:true});      // where the picture lies is asked once, not at every move of the hand
 const follow=(x,y,fresh)=>{if(!on&&!Alive.held)return;const r=corner=corner||host.getBoundingClientRect();x-=r.left;y-=r.top;if(fresh||!hand.path.length)hand.path=[[x,y]];else hand.path.push([x,y]);hand.x=x;hand.y=y;hand.on=true;eye.tx=clamp(x/W*2-1,-1,1);eye.ty=clamp(y/H*2-1,-1,1)};
 box_=document.createElement('div');box_.id='alive';box_.setAttribute('aria-hidden','true');box_.style.cssText='position:absolute;inset:0;z-index:1;pointer-events:none;visibility:hidden;opacity:0';live=document.createElement('canvas');live.style.cssText='position:absolute;inset:0;width:100%;height:100%';box_.append(live);host.append(box_);
 if(window.IntersectionObserver)new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting}).observe(host);
-let late=0;addEventListener('resize',()=>{clearTimeout(late);late=setTimeout(()=>{if(laid&&!gone)lay()},180)});
+addEventListener('resize',()=>{corner=null;clearTimeout(late);late=setTimeout(refit,180)});for(const k of['touchstart','touchend','touchcancel'])addEventListener(k,e=>{finger=e.touches.length>0},{passive:true});
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const L=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const q of L.length?L:[e])follow(q.clientX,q.clientY)},{passive:true});      // a finger scrolls the page as well, so it is followed by its touches
 addEventListener('touchstart',e=>follow(e.touches[0].clientX,e.touches[0].clientY,true),{passive:true});addEventListener('touchmove',e=>follow(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
 window.Alive={held:false,most:5.2e6,seed:n=>{seed=n},lay,ready:()=>ready,step:(dt,n=1,see=true)=>{for(let i=0;i<n;i++)move(dt);if(see)show(dt)},show:()=>{shown=1;box_.style.visibility='visible';box_.style.opacity=1},birds:flock,touch:(x,y)=>follow(x+host.getBoundingClientRect().left,y+host.getBoundingClientRect().top),level:n=>{level=n;lay()},gust:()=>{nextGust=0},shed,
