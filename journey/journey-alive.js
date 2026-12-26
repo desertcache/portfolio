@@ -414,17 +414,23 @@ if(z.g>.002||abs(z.r)>.002){vec2 g=vec2(texture(uField,f+vec2(e.x,0)).r-texture(
 float n=.22+1.05*vn(gl_FragCoord.xy*.62/max(1.,uPx*.7))+.35*vn(gl_FragCoord.xy*.17),t=-(g.x*.92-g.y*.62)*n,a=clamp(abs(t)*1.05,0.,1.);
 c.rgb=t<0.?mix(c.rgb,c.rgb*vec3(.56,.79,.91),min(1.,a*1.05)):mix(c.rgb,vec3(1.,1.,.988),a);c.rgb*=1.-.05*clamp(-z.r,0.,1.);}
 o=vec4(c.rgb*c.a,c.a);}`],
-  // One crystal each: hard, tiny, there only while its own angle throws the sun our way. The hand moves the eye, the sun wanders by itself.
-  glint:[VERT+`in vec2 a;in vec4 r;uniform sampler2D uA,uField;uniform vec4 uCrop;uniform vec2 uCell,uView;uniform float uFar;flat out vec4 v;flat out vec3 z;
+  // One crystal each, and each is a mirror: lit only while its own angle throws the sun our way. The hand moves the eye, the sun wanders by itself.
+  // What it throws is the sun, far brighter than the snow. So it stays a point and only glares more, and few face us well enough to be strong.
+  // One in six lets the light through, as a prism does: its color runs from red to blue while it turns.
+  glint:[VERT+`in vec2 a;in vec4 r;uniform sampler2D uA,uField;uniform vec4 uCrop;uniform vec2 uCell,uView;uniform float uFar;flat out vec4 v,z;
 void main(){vec4 c=textureLod(uA,(a-uCrop.xy)/uCrop.zw,1.);float near=clamp((a.y-790.)/400.,0.,1.)*(1.-uFar),l=sunlight(a),blue=sm(-.01,.09,c.b-c.r),shade=step(c.a,.6)+step(fract(r.w*91.7),blue*.93)+sm(.2,.3,c.b-c.r);
 if(uFar>.5)shade+=sm(.93,.85,min(c.r,c.g));float fresh=uFar>.5?0.:texture(uField,(a*uAt.x+uAt.yz)/uCell).g;
-float turn=r.x+uView.x*(1.3+2.2*r.z)+uView.y*(.9+1.4*r.w)+uT*(.19+.3*fract(r.z*7.)),w=r.y*(.3+1.15*l)*2.*(1.+7.5*fresh),d=abs(fract(turn)-.5)/w,e=(1.-d*d)*(1.-clamp(shade,0.,1.));
-e*=step(fract(sin(floor(turn)*12.9898+r.x*78.233)*43758.5),.5*(1.-.5*sm(.88,1.,near))+.5*fresh);
-if(e<=.03){gl_Position=vec4(9,9,9,1);gl_PointSize=1.;return;}
-float px1=max(uPx,1.5),core=floor(clamp(mix(.75,.95,near)*px1+(.42+.6*step(.6,r.w)+.7*step(.90,r.w))*px1*near*(step(fract(r.z*37.),.84)*.75+.25)*(1.+.35*fresh),1.,5.)),px=core+2.;gl_PointSize=px;
+float turn=r.x+uView.x*(1.3+2.2*r.z)+uView.y*(.9+1.4*r.w)+uT*(.19+.3*fract(r.z*7.)),w=r.y*(.3+1.15*l)*2.*(1.+7.5*fresh),s=(fract(turn)-.5)/w,e=(1.-s*s)*(1.-clamp(shade,0.,1.));
+e*=step(fract(sin(floor(turn)*12.9898+r.x*78.233)*43758.5),.85*(1.-.3*sm(.88,1.,near))+.4*fresh);
+if(abs(s)>=1.||e<=.03){gl_Position=vec4(9,9,9,1);gl_PointSize=1.;return;}
+float h=fract(r.z*37.),power=e*.41*pow(1.-.985*r.w,-.67)*(1.+1.5*fresh),glare=clamp(log2(max(power,1.))/2.6,0.,1.);
+float core=glare>.3?(uPx<1.75?1.:3.):floor(clamp((.72+.3*step(.6,r.w))*max(uPx,1.5)*(.85+.15*near),1.,3.)),halo=glare>0.?(.95+3.4*glare)*max(uPx,1.)*(.7+.3*near):0.,px=core+2.*ceil(max(1.,halo*(glare>.3?1.7:1.)));gl_PointSize=px;
 vec2 p=(a*uAt.x+uAt.yz+uShift)*uPx;p=floor(p)+.5*mod(px,2.);gl_Position=vec4((p/(uRes*uPx)*2.-1.)*vec2(1,-1),0,1);
-float h=fract(r.z*37.);vec3 col=h>.84?(h>.965?vec3(1.,.36,.26):h>.93?vec3(.14,.80,.52):h>.885?vec3(.24,.55,1.):vec3(1.,.74,.16)):vec3(1.);v=vec4(col,min(1.,e*2.4)*mix(.26+.5*pow(min(r.w/.9,1.),2.),1.,step(.9,r.w)));z=vec3(core,px,near);}`,
-`flat in vec4 v;flat in vec3 z;void main(){vec2 q=abs(gl_PointCoord-.5)*z.y;float d=length(q),m=z.x<1.5?step(max(q.x,q.y),.5):sm(z.x*.5+.5,z.x*.5-.3,d),g=(1.-m)*(z.x<1.5?.24*step(d,1.2):.62*sm(z.y*.5,z.x*.5-.2,d));float e=dot(q,SUN)/max(d,.01);bool plain=v.r>.99&&v.g>.99;vec3 rim=plain?mix(vec3(.38,.58,.74),vec3(1.,.80,.40),sm(-.35,.5,e)):v.rgb;g=(1.-m)*(z.x<1.5?step(d,1.2):sm(z.y*.5+.35,z.x*.5+.35,d))*(plain?mix(z.x<1.5?.17*z.z:.62,z.x<1.5?.2:.4,sm(-.5,.4,e))*(1.-.5*sm(.88,1.,z.z)):.3*z.z);o=vec4(mix(v.rgb,vec3(1.),plain?1.:mix(.8,.36,z.z))*m+rim*g,m+g)*v.a;}`],
+v=vec4(h>.88?mix(clamp(1.55-abs(s*2.1-vec3(-1.15,0.,1.2))*1.25,0.,1.),vec3(1.),.4):vec3(1.),min(1.,power*1.35));z=vec4(core,halo,near,glare);}`,
+`flat in vec4 v,z;void main(){vec2 q=(gl_PointCoord-.5)*(z.x+2.*ceil(max(1.,z.y*(z.w>.3?1.7:1.))));float d=length(q),R=z.x*.5,far=max(d-R,0.),m=z.x<1.5?step(max(abs(q.x),abs(q.y)),.5):sm(R+.5,R-.3,d),g=0.;bool plain=min(v.r,min(v.g,v.b))>.99;
+if(z.w>0.){float k=z.y*z.y*.08+.15,at=1./(1.+far*far/k),end=1./(1.+z.y*z.y/k);g=(1.-m)*max(0.,(at-end)/(1.-end))*(.44+.5*z.w)*step(far,z.y);if(z.w>.3){vec2 i=max(vec2(0.),1.-max(abs(q)-R,0.)/(z.y*1.7));i=i*i*vec2(step(abs(q.y),.5),step(abs(q.x),.5));g=max(g,(1.-m)*max(i.x,i.y)*.65*sm(.3,.75,z.w));}}
+float t=sm(-.5,.4,dot(q,SUN)/max(d,.01)),rim=(1.-m)*(z.x<1.5?step(d,1.2):sm(R+1.35,R+.35,d))*(1.-min(1.,z.w*2.5))*(1.-.5*sm(.88,1.,z.z))*(plain?mix(z.x<1.5?.2*z.z:.5,z.x<1.5?.22:.34,t):.1*z.z);
+vec3 shade=plain?mix(vec3(.38,.58,.74),vec3(1.,.80,.40),t):v.rgb,glow=mix(v.rgb,vec3(1.,.985,.94),plain?1.:.3);o=vec4(mix(v.rgb,vec3(1.),plain?1.:.3)*m+glow*g+shade*rim,m+g*.9+rim)*v.a;}`],
   // fine snow off the peaks: a veil in streaks, and in it the single flakes
   veil:[QUAD,`in vec2 s;uniform vec2 uFrom[9];uniform vec4 uP;uniform float uS;
 void main(){float n=clamp((s.x-uFrom[0].x)/(uFrom[8].x-uFrom[0].x),0.,1.)*7.99;int i=int(n);vec2 r=mix(uFrom[i],uFrom[i+1],fract(n));float u=(s.x-uFrom[0].x)/(uP.x*(1.05+.75*uP.w)),up=uP.y*uS,mid=r.y-up*(3.+30.*pow(clamp(u,0.,1.),.8)),v=(mid-s.y)/(up*(5.+30.*clamp(u,0.,1.)));
