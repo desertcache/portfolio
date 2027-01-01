@@ -24,7 +24,7 @@
       ['The first form','I followed the paper.','Then I asked to watch. In 22 minutes I saw how much of my form was someone else’s job, and what the paper had left out.'],
       ['The rebuild','At the shelter a week later.','In early testing with staff, it saved about 20 minutes per animal. I rebuilt their website too, with their real dogs and cats live on the homepage.']],
     'answer-finder':['On-device AI · Answer Finder','A search engine for one person','model',
-      ['Vocabulary','67 approved answers.','I wrote the answers first. The model’s job is to find the one that fits your question.'],
+      ['Vocabulary','67 approved answers.','The answers came first, and I approved every one. The model’s job is to find the one that fits your question.'],
       ['Matching','128 numbers.','The model represents your words as a vector and compares it with 538 sample questions, all on your device.'],
       ['Evaluation','81% right on the first try.','On a held-out set, the correct answer appeared in the top three 93% of the time. The model declined all ten off-topic questions.']],
     'painted-skyline':['Generative art · Phoenix','A mountain in five lights','mountain',

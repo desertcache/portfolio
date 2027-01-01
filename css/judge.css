@@ -1,0 +1,22 @@
+/* The Easy Judge (easy-judge.html). The stage, the panel and the dials come from css/luck.css.
+   Gold is a bad answer caught, pink one that slipped through, white a good one flagged. */
+.judge .section-title { max-width: 24ch; }
+.judge .luck-stage { height: clamp(200px, min(30vw, 37vh), 350px); }
+.judge-stage canvas { cursor: ew-resize; touch-action: pan-y; }
+.judge-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
+.judge-counts div { display: flex; flex-direction: column-reverse; padding: 9px 12px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.judge-counts dt { font-size: 0.875rem; line-height: 1.25; color: var(--ink-2); }
+.judge-counts dd { font: 800 semi-expanded 1.5rem/1.1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.judge-counts dt::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px var(--line-strong); }
+.is-caught { --dot: #ffc75a; } .is-missed { --dot: #ff6f9f; } .is-alarm { --dot: #ffffff; } .is-passed { --dot: #8d8299; }
+.judge-wide { grid-column: 1 / -1; }
+@media (max-width: 720px) {
+  .judge-counts { gap: 6px; }
+  .judge-counts div { padding: 7px 8px 6px; }
+  .judge-counts dt { font-size: 0.8125rem; }
+  .judge-counts dt::before { display: block; margin: 0 0 4px; }
+  .judge-counts dd { font-size: 1.25rem; }
+}
+@media (max-height: 700px) { .judge .luck-stage { height: clamp(160px, 32vh, 260px); } }
+@media (max-height: 480px) { .judge .luck-stage { height: 38vh; } }
+html:not(.js) :is(.judge-counts) { display: none; }

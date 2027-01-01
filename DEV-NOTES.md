@@ -404,6 +404,14 @@ brings it back. Linked from the journey's Open projects page (the line comes fro
 - **Colors carry meaning:** gold is the first test, pink the fresh one, and the winner also wears a ring.
 - **Credit stays exact.** Claude picked the idea, wrote the page and put it live on its own, in an evening Sam left open.
 
+### The Easy Judge (2026-12-31)
+
+`easy-judge.html`: an AI judge that is right 95% of the time and has caught nothing, and a line to drag. Built like the
+Luck Machine and on its frame (`css/play.css`, `css/luck.css`, plus `css/judge.css`): `js/judge-math.js` is the
+arithmetic, `js/judge.js` the stage and the words, `tests/judge.test.mjs` holds both. The suspicion scores are laid out
+evenly along two bell curves, so there is no luck in the counts. Gold is a bad answer caught (it also wears a ring), pink
+one missed, white a good one flagged. The share picture comes from `scripts/og_judge.py`. Claude's pick, like the Luck Machine.
+
 ### Checks
 
 ```powershell

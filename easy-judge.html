@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Easy Judge · Samuel Bates</title>
+  <meta name="description" content="An AI judge that is right 95% of the time and has never caught a bad answer. Move its line yourself and see why one score can't tell you whether a judge is any good.">
+  <link rel="canonical" href="https://desertcache.github.io/portfolio/easy-judge.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Samuel Bates">
+  <meta property="og:title" content="The Easy Judge · Samuel Bates">
+  <meta property="og:description" content="An AI judge that is right 95% of the time and has never caught a bad answer. Move its line yourself and see why one score can't tell you whether a judge is any good.">
+  <meta property="og:url" content="https://desertcache.github.io/portfolio/easy-judge.html">
+  <meta property="og:image" content="https://desertcache.github.io/portfolio/assets/og-judge.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two hills of dots on a dark desert sunset: 950 good answers and 50 bad ones, and a line between them. This judge is right 95% of the time. It has caught nothing.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3ebe6">
+
+  <script>
+    // Same as every page: pick the theme before first paint and flag that JS is on.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      setTimeout(function () { if (!root.classList.contains('js-ready')) root.classList.remove('js'); }, 4000);
+      try {
+        var t = localStorage.getItem('sb-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        root.setAttribute('data-theme', t);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#150f24' : '#f3ebe6');
+      } catch (e) { /* storage blocked: CSS falls back to the system theme */ }
+    })();
+  </script>
+
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+  <link rel="stylesheet" href="css/site.css?v=2026-11-14c">
+  <link rel="stylesheet" href="css/play.css?v=2026-10-05b">
+  <link rel="stylesheet" href="css/luck.css?v=2026-12-31">
+  <link rel="stylesheet" href="css/judge.css?v=2026-12-31">
+  <script type="module" src="js/page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Samuel Bates, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M6.2 17.8C5.2 11.6 9.4 6.1 15.6 5.6 21.9 5.1 27.2 9.2 26.8 15.2 26.4 20.4 23.6 22.1 20.1 24.6 16.2 27.4 7.3 25.1 6.2 17.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M11.4 15.9C11.1 12.2 13.9 9.6 17.4 9.5 21 9.4 23.1 11.9 22.6 15 22.1 18.2 19.8 19.2 17.2 20.1 14.2 21.1 11.7 19.2 11.4 15.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="17.6" cy="14.7" r="2.6" class="brand-dot"/>
+        </svg>
+        <span class="brand-name">Samuel Bates</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#lab" aria-current="true">Lab</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-sm nav-cv" href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn btn-solid btn-sm" href="mailto:batessambates@gmail.com">Get in touch</a>
+      </div>
+    </div>
+    <div class="nav-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="play luck judge">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">Lab</span> The Easy Judge</p>
+        <h1 class="section-title">This judge is right 95% of the time. It&nbsp;has caught <em>nothing.</em></h1>
+        <p class="section-lede">An AI checks 1,000 answers from another AI. 50 are bad. See what its score hides.</p>
+      </header>
+
+      <section aria-labelledby="machine-title">
+        <h2 class="visually-hidden" id="machine-title">The judge at work</h2>
+        <div class="room luck-stage judge-stage">
+          <div class="luck-ridge" aria-hidden="true"></div>
+          <canvas id="judge-stage" role="img" aria-label="1,000 answers as dots, from least to most suspicious. The bad ones sit mostly on the right. Everything right of the line gets flagged. The four counts under the picture say the same in numbers."></canvas>
+        </div>
+
+        <dl class="judge-counts">
+          <div class="is-caught"><dt>Bad, caught</dt><dd id="n-caught">0</dd></div>
+          <div class="is-missed"><dt>Bad, missed</dt><dd id="n-missed">50</dd></div>
+          <div class="is-alarm"><dt>Good, flagged</dt><dd id="n-alarms">0</dd></div>
+          <div class="is-passed"><dt>Good, passed</dt><dd id="n-passed">950</dd></div>
+        </dl>
+
+        <div class="luck-panel">
+          <div class="luck-go">
+            <button class="btn btn-solid btn-lg" id="judge-next" type="button">Make it stricter</button>
+          </div>
+          <div class="luck-say" id="judge-say" aria-live="polite">
+            <p class="luck-line" id="judge-line">It passes all 1,000 answers.</p>
+            <p class="luck-more" id="judge-more">950 of them are fine, so it’s right 95% of the time. It missed all 50 bad ones.</p>
+          </div>
+        </div>
+
+        <div class="luck-dials">
+          <div class="luck-dial judge-wide">
+            <label for="judge-strict">How strict it is</label>
+            <output for="judge-strict" id="judge-strict-out">flags nothing</output>
+            <input type="range" id="judge-strict" min="0" max="100" step="1" value="0">
+          </div>
+          <div class="luck-dial">
+            <label for="judge-bad">Bad answers in 1,000</label>
+            <output for="judge-bad" id="judge-bad-out">50</output>
+            <input type="range" id="judge-bad" min="0" max="6" step="1" value="3">
+          </div>
+          <div class="luck-dial">
+            <label for="judge-skill">How well it can tell</label>
+            <output for="judge-skill" id="judge-skill-out">well</output>
+            <input type="range" id="judge-skill" min="0" max="4" step="1" value="2">
+          </div>
+          <div class="luck-dial judge-wide">
+            <label for="judge-weight">One missed bad answer hurts as much as</label>
+            <output for="judge-weight" id="judge-weight-out">20 false alarms</output>
+            <input type="range" id="judge-weight" min="0" max="6" step="1" value="4">
+          </div>
+        </div>
+      </section>
+
+      <section class="play-notes" aria-labelledby="why-title">
+        <h2 class="label" id="why-title">Why it matters</h2>
+        <div>
+          <p>Teams often ask one thing of an AI judge: how often does it agree with people? When bad answers are rare, a judge that never objects gets a great score. Make it catch things, and the score can go down.</p>
+          <p>In a support team, the answers it missed are the ones a customer reads.</p>
+        </div>
+      </section>
+
+      <section class="play-notes" aria-labelledby="ask-title">
+        <h2 class="label" id="ask-title">What to ask instead</h2>
+        <div>
+          <ol class="luck-rules">
+            <li><strong>How many bad answers were in the pile?</strong> Somebody has to count them by hand, at least once.</li>
+            <li><strong>How many of those did it catch?</strong></li>
+            <li><strong>How many good ones did it flag?</strong> Each one costs somebody a few minutes.</li>
+          </ol>
+          <p>Then plant a few bad answers of your own and see if it finds them. A check that has never failed anything may not be working at all. One of Sam’s own hadn’t: <a href="work/three-numbers.html">three numbers he took back</a>.</p>
+          <p>The page before this one: <a href="luck-machine.html">the Luck Machine</a>, on why the best of 200 tries looks better than it is.</p>
+        </div>
+      </section>
+
+      <section class="play-notes" aria-labelledby="print-title">
+        <h2 class="label" id="print-title">The small print</h2>
+        <div>
+          <p>The judge gives every answer a suspicion score. Good and bad answers each follow a bell curve, and the dial “How well it can tell” moves the two apart. The scores are laid out evenly along the curves, so the counts are close to what you’d expect, not one lucky draw.</p>
+          <p>Real judges are messier. Their misses come in bunches, and one kind of bad answer can slip through every time.</p>
+        </div>
+      </section>
+
+      <section class="play-notes" aria-labelledby="who-title">
+        <h2 class="label" id="who-title">Who made it</h2>
+        <div>
+          <p>Claude, on the same open evening as the Luck Machine, December 31, 2026. It picked the idea, wrote the page and its code, tested it and put it live. <a href="https://github.com/desertcache/portfolio/blob/main/js/judge-math.js" target="_blank" rel="noopener">Read the math</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p class="footer-copy">© 2026 Samuel Bates. Built in Phoenix with HTML, CSS, and a little JavaScript. No framework.</p>
+      <nav class="side-quests" aria-label="Side quests">
+        <span>Side quests:</span>
+        <a href="starship.html">Starship</a>
+        <a href="arcade.html">Arcade</a>
+        <a href="blog/index.html">Hill Money Watch</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/judge.js?v=2026-12-31"></script>
+</body>
+</html>
