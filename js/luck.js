@@ -8,6 +8,10 @@
  */
 import { binomial, chanceItWins, luckGap, playRound, questionsFor, seeded } from './luck-math.js';
 
+// On a slow connection the <head> script stops waiting for JavaScript after four seconds, and the page then
+// hides the machine. This script is here now, so the machine can run after all.
+document.documentElement.classList.add('js');
+
 const SKILL = 0.6;
 const TRIES = [2, 5, 10, 20, 50, 100, 200, 500];
 const QUESTIONS = [20, 50, 100, 200, 500, 1000];
