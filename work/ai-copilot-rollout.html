@@ -126,7 +126,7 @@
         <ul>
           <li><strong>A browser app and a backend-for-frontend.</strong> The workspace is a React and TypeScript app. A small Node service sits between it and everything else: the company's AI gateway and the internal data services.</li>
           <li><strong>Keyword retrieval over the support playbook.</strong> Each question is matched against the playbook, and retrieval returns the matching sections with their provenance.</li>
-          <li><strong>Provenance comes from retrieval, not from the model.</strong> Every grounded answer cites the playbook sections that retrieval returned, so the model never gets to invent a citation.</li>
+          <li><strong>Retrieval supplies the sources.</strong> Every grounded answer cites the playbook sections that retrieval returned, so the model never gets to invent a citation.</li>
           <li><strong>The model runs through the company gateway.</strong> One place for keys, logging and model changes. Before switching models I prove the route with a few matched requests through the real gateway: a control, the new setting, and one that should fail.</li>
         </ul>
 
@@ -140,7 +140,7 @@
         <h2>Rolling it out to an outsourced team</h2>
         <p>The first outsourced support team to work inside the tool could not get in, and every failure looked like the same generic error. I proved access one layer at a time: identity, device and network trust, application permissions, and finally an internal call that was blocked and rendered as a network error. Each layer got its own check so the next cohort would not repeat the hunt.</p>
         <p>Training came from one content module that generates the slide deck, the guides and the reference docs, plus a verifier that checks every generated copy. One rule came out of it: a fix is done only when every copy has been fetched back from where people actually read it and checked. I built the measurement that scored the pilot. When the team took over a queue's full web volume, I handed operations to the in-house team.</p>
-        <p>I took that team live, the second outsourced support team I have stood up. The first carried a partner API migration.</p>
+        <p>I took that team live. It was the first to work inside this tool, and the second outsourced support team I have stood up. The earlier one carried a partner API migration.</p>
 
         <h2>What broke, and the fix</h2>
         <table class="fix-table">
