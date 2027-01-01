@@ -1,0 +1,107 @@
+/* ==========================================================================
+   The Luck Machine (luck-machine.html). The room, its sunset and the notes
+   come from css/play.css; this sheet adds the stage, the dials and the
+   hundred squares. Gold is the first test and pink the fresh one, here and
+   in js/luck.js.
+   ========================================================================== */
+
+/* the head is small for this site, so the stage and its button share a first screen */
+.luck { padding-top: calc(var(--nav-h) + clamp(18px, 4vh, 44px)); }
+.luck .section-head { margin-bottom: clamp(14px, 2vw, 24px); }
+.luck .section-title { max-width: none; font-size: clamp(2.05rem, 3.7vw, 3.1rem); }
+.luck .section-lede { max-width: 60ch; }
+
+.luck-stage { height: clamp(236px, min(36vw, 50vh), 430px); }
+.luck-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the real Camelback ridge, as on the homepage's footer, behind the piles */
+.luck-ridge {
+  position: absolute;
+  inset: auto 0 30px;
+  height: 30%;
+  background: #2b1637;
+  -webkit-mask: url("../assets/skyline.svg") 62% 100% / max(100%, 760px) 100% no-repeat;
+  mask: url("../assets/skyline.svg") 62% 100% / max(100%, 760px) 100% no-repeat;
+}
+.luck-stage::after { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 30px; background: #0c0716; }
+.luck-stage { isolation: isolate; }
+
+/* the buttons sit right under the stage and the words beside or below them, so a
+   button never moves under a thumb */
+.luck-panel { position: relative; display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 14px clamp(20px, 3vw, 40px); min-height: 118px; margin-top: clamp(14px, 1.8vw, 22px); }
+.luck-line { font: 800 semi-expanded clamp(1.3rem, 2.6vw, 1.9rem)/1.15 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
+.luck-more { max-width: 62ch; margin-top: 8px; font-size: 1.0625rem; color: var(--ink-2); text-wrap: pretty; }
+
+.luck-go { display: flex; flex-direction: column; gap: 10px; }
+.luck-go .btn[aria-disabled="true"] { opacity: 0.62; }
+.luck-go .btn[hidden] { display: none; }
+
+.luck-dials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px clamp(24px, 5vw, 64px);
+  margin-top: clamp(30px, 4vw, 46px);
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.luck-dial { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 12px; }
+.luck-dial label { font-weight: 600; }
+.luck-dial output { font: 800 semi-expanded 1.35rem/1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.luck-dial input { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.luck-odds { grid-column: 1 / -1; color: var(--ink-2); }
+.luck-odds strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.luck .play-notes h2.label { margin: 0; }
+
+.luck-better { display: inline-flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; padding: 0; border: 0; }
+.luck-better label { position: relative; cursor: pointer; }
+.luck-better input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.luck-better span {
+  display: block;
+  padding: 11px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.luck-better label:hover span { border-color: var(--ink); }
+.luck-better input:checked + span { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.luck-better input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* out of a hundred: 20 across, so a row is easy to count */
+.luck-hundred { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; max-width: 440px; margin-bottom: 16px; }
+.luck-hundred i { aspect-ratio: 1; border-radius: 3px; background: var(--g-soft); transition: background-color 0.35s var(--ease); }
+.luck-hundred i.on { background: var(--accent); }
+
+.luck-rules { display: grid; gap: 12px; max-width: 68ch; margin: 0 0 20px; padding-left: 1.3em; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-2); }
+.luck-rules strong { color: var(--ink); }
+.luck-rules li::marker { color: var(--accent-ink); font-weight: 700; }
+
+@media (max-width: 720px) {
+  .luck-dials { grid-template-columns: 1fr; }
+  .luck-panel { grid-template-columns: 1fr; min-height: 0; }
+  .luck-go { flex-direction: row; }
+  .luck-go .btn { flex: 1 1 auto; padding: 0 14px; }
+  .luck-say { min-height: 8.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .luck-hundred i { transition: none; } }
+
+/* a short window or a small phone: the button still belongs on the first screen */
+@media (max-height: 700px) {
+  .luck { padding-top: calc(var(--nav-h) + 12px); }
+  .luck .eyebrow { display: none; }
+  .luck .section-head { margin-bottom: 12px; }
+  .luck .section-title { font-size: clamp(1.75rem, 3.2vw, 2.4rem); }
+  .luck .section-lede { margin-top: 8px; font-size: 1rem; line-height: 1.5; }
+  .luck-stage { height: clamp(190px, 40vh, 300px); }
+}
+@media (max-height: 480px) {
+  .luck .section-lede { display: none; }
+  .luck-stage { height: 44vh; }
+}
+
+/* without JavaScript the machine can't run: show the words instead of dead controls */
+html:not(.js) :is(.luck-stage, .luck-panel, .luck-dials, .luck-better, .luck-hundred) { display: none; }

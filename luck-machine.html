@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Luck Machine · Samuel Bates</title>
+  <meta name="description" content="200 identical AIs take the same test, and one of them looks brilliant. Run it yourself and see how much of a winning score is luck, and how to keep it out of your own tests.">
+  <link rel="canonical" href="https://desertcache.github.io/portfolio/luck-machine.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Samuel Bates">
+  <meta property="og:title" content="The Luck Machine · Samuel Bates">
+  <meta property="og:description" content="200 identical AIs take the same test, and one of them looks brilliant. Run it yourself and see how much of a winning score is luck, and how to keep it out of your own tests.">
+  <meta property="og:url" content="https://desertcache.github.io/portfolio/luck-machine.html">
+  <meta property="og:image" content="https://desertcache.github.io/portfolio/assets/og-luck.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dots piled up by test score on a dark desert sunset, one of them gold and far ahead. 200 identical AIs. One looks brilliant.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3ebe6">
+
+  <script>
+    // Same as every page: pick the theme before first paint and flag that JS is on.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      setTimeout(function () { if (!root.classList.contains('js-ready')) root.classList.remove('js'); }, 4000);
+      try {
+        var t = localStorage.getItem('sb-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        root.setAttribute('data-theme', t);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#150f24' : '#f3ebe6');
+      } catch (e) { /* storage blocked: CSS falls back to the system theme */ }
+    })();
+  </script>
+
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+  <link rel="stylesheet" href="css/site.css?v=2026-11-14c">
+  <link rel="stylesheet" href="css/play.css?v=2026-10-05b">
+  <link rel="stylesheet" href="css/luck.css?v=2026-12-31">
+  <script type="module" src="js/page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Samuel Bates, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M6.2 17.8C5.2 11.6 9.4 6.1 15.6 5.6 21.9 5.1 27.2 9.2 26.8 15.2 26.4 20.4 23.6 22.1 20.1 24.6 16.2 27.4 7.3 25.1 6.2 17.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M11.4 15.9C11.1 12.2 13.9 9.6 17.4 9.5 21 9.4 23.1 11.9 22.6 15 22.1 18.2 19.8 19.2 17.2 20.1 14.2 21.1 11.7 19.2 11.4 15.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="17.6" cy="14.7" r="2.6" class="brand-dot"/>
+        </svg>
+        <span class="brand-name">Samuel Bates</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#lab" aria-current="true">Lab</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-sm nav-cv" href="Samuel_Bates_CV.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn btn-solid btn-sm" href="mailto:batessambates@gmail.com">Get in touch</a>
+      </div>
+    </div>
+    <div class="nav-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="play luck">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">Lab</span> The Luck Machine</p>
+        <h1 class="section-title">200 identical AIs. One&nbsp;looks <em>brilliant.</em></h1>
+        <p class="section-lede">They all take the same test, and the best score wins. See how far luck alone can carry the winner.</p>
+      </header>
+
+      <section aria-labelledby="machine-title">
+        <h2 class="visually-hidden" id="machine-title">The machine</h2>
+        <div class="room luck-stage">
+          <div class="luck-ridge" aria-hidden="true"></div>
+          <canvas id="luck-stage" role="img" aria-label="A dot for every AI, piled up by its test score. The line under the picture says what happened."></canvas>
+        </div>
+
+        <div class="luck-panel">
+          <div class="luck-go">
+            <button class="btn btn-solid btn-lg" id="luck-next" type="button">Run the test</button>
+            <button class="btn btn-ghost btn-lg" id="luck-again" type="button" hidden>Run it again</button>
+          </div>
+          <div class="luck-say" id="luck-say" aria-live="polite">
+            <p class="luck-line" id="luck-line">Each one has a 60% chance on every question.</p>
+            <p class="luck-more" id="luck-more">Same AI, same odds, 200 times. They’re simulated, right here in your browser.</p>
+          </div>
+        </div>
+        <noscript><p class="luck-more">The machine needs JavaScript. In short: with 200 AIs and 50 questions, the winner scores about 78% on average, and 60% on a fresh test. The difference is luck.</p></noscript>
+
+        <div class="luck-dials">
+          <div class="luck-dial">
+            <label for="luck-tries">AIs taking the test</label>
+            <output for="luck-tries" id="luck-tries-out">200</output>
+            <input type="range" id="luck-tries" min="0" max="7" step="1" value="6" aria-valuetext="200 AIs">
+          </div>
+          <div class="luck-dial">
+            <label for="luck-questions">Questions in the test</label>
+            <output for="luck-questions" id="luck-questions-out">50</output>
+            <input type="range" id="luck-questions" min="0" max="5" step="1" value="1" aria-valuetext="50 questions">
+          </div>
+          <p class="luck-odds">On average, luck adds about <strong id="luck-gap">18 points</strong> to the winner’s score. Keeping that under 5 points takes about <strong id="luck-need">720 questions</strong>.</p>
+        </div>
+      </section>
+
+      <section class="play-notes" aria-labelledby="why-title">
+        <h2 class="label" id="why-title">Why it matters</h2>
+        <div>
+          <p>Try lots of prompts or models on the same questions, keep the best score, and you’ve built this machine. Part of the winning score is luck. The more versions you try, the bigger that part gets.</p>
+        </div>
+      </section>
+
+      <section class="play-notes" aria-labelledby="better-title">
+        <h2 class="label" id="better-title">If one really is better</h2>
+        <div>
+          <p>Swap in one AI that truly is better than the rest. How often does it win?</p>
+          <fieldset class="luck-better">
+            <legend class="visually-hidden">How much better it is</legend>
+            <label><input type="radio" name="better" value="5" checked><span>5 points better</span></label>
+            <label><input type="radio" name="better" value="10"><span>10 points</span></label>
+            <label><input type="radio" name="better" value="20"><span>20 points</span></label>
+          </fieldset>
+          <div class="luck-hundred" id="luck-hundred" aria-hidden="true"></div>
+          <p id="luck-wins" aria-live="polite">With 200 AIs and 50 questions, it wins about 3 times in 100. The other 97 times, a luckier one beats it.</p>
+        </div>
+      </section>
+
+      <section class="play-notes" aria-labelledby="out-title">
+        <h2 class="label" id="out-title">Keeping luck out</h2>
+        <div>
+          <ol class="luck-rules">
+            <li><strong>Seal a second test.</strong> Open it once, for the winner only. That score is the one to quote.</li>
+            <li><strong>Count your tries.</strong> The best of 200 needs more proof than the best of 2.</li>
+            <li><strong>Ask more questions.</strong> Four times as many cuts luck in half.</li>
+          </ol>
+          <p>Field guide evals, another project here, shows a version of this: 33 of 40 on the questions it was fixed against, 26 of 40 on new ones. The 26 is the real score. <a href="https://github.com/desertcache/field-guide-evals#readme" target="_blank" rel="noopener">See those tests</a></p>
+        </div>
+      </section>
+
+      <section class="play-notes" aria-labelledby="print-title">
+        <h2 class="label" id="print-title">The small print</h2>
+        <div>
+          <p>Every AI here gets each question right with the same chance, whatever the others do. Ties for first place are settled at random. The numbers under the machine are calculated exactly, and the 1,000 rounds are played out in your browser.</p>
+          <p>Real tests differ. Versions of one prompt resemble each other, which makes luck’s share smaller. Questions that come in related bunches make it bigger. Either way, it doesn’t go away.</p>
+        </div>
+      </section>
+
+      <section class="play-notes" aria-labelledby="who-title">
+        <h2 class="label" id="who-title">Who made it</h2>
+        <div>
+          <p>Sam gave Claude an open evening on December 31, 2026. Claude picked the idea, wrote the page and its code, tested it and put it live. <a href="https://github.com/desertcache/portfolio/blob/main/js/luck-math.js" target="_blank" rel="noopener">Read the math</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p class="footer-copy">© 2026 Samuel Bates. Built in Phoenix with HTML, CSS, and a little JavaScript. No framework.</p>
+      <nav class="side-quests" aria-label="Side quests">
+        <span>Side quests:</span>
+        <a href="starship.html">Starship</a>
+        <a href="arcade.html">Arcade</a>
+        <a href="blog/index.html">Hill Money Watch</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/luck.js?v=2026-12-31"></script>
+</body>
+</html>
