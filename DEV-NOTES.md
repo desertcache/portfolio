@@ -389,6 +389,21 @@ python3 scripts/build_terrain.py   # needs numpy + Pillow; caches tiles in ~/.ca
 - **Credit stays exact.** Claude wrote the renderer and drew the pictures, and the write-up's "Who
   did what" section says so. Keep that true if the page is edited.
 
+### The Luck Machine (2026-12-31)
+
+`luck-machine.html`: 200 identical simulated AIs take a test, the best score looks brilliant, and a fresh test
+brings it back. Linked from the journey's Open projects page (the line comes from the journey's own source).
+
+- **Files.** `js/luck-math.js` is the arithmetic, with no page in it; `js/luck.js` draws the stage and finds the
+  words; `css/luck.css` adds to `css/play.css`, which brings the room and the notes. Nothing is loaded from elsewhere.
+- **Exact or simulated.** The numbers under the dials and the hundred squares are calculated (binomial
+  distribution, ties settled at random). The rounds are played out. `tests/luck.test.mjs` holds the two to each other.
+- **Numbers in the text** (18 points, 720 questions, 3 times in 100) also stand in the HTML, for the first paint and
+  for readers without JavaScript. A test fails when they drift from the arithmetic.
+- **`?seed=11`** in the address plays the same rounds every time. The share picture uses it (`scripts/og_luck.py`).
+- **Colors carry meaning:** gold is the first test, pink the fresh one, and the winner also wears a ring.
+- **Credit stays exact.** Claude picked the idea, wrote the page and put it live on its own, in an evening Sam left open.
+
 ### Checks
 
 ```powershell
