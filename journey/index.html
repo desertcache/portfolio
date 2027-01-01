@@ -850,7 +850,7 @@ clearInterval(wait);const s=document.createElement('script');s.src='journey-aliv
 </figure>
 <p>A second lesson came from the last hardening pass. A test that calls a game’s update function directly can pass while the real game loop never runs that code. So the door tests now have to watch a door actually move in rendered frames before anything is <span class="whole">fast-forwarded</span>.</p>
 <h2>Where it landed</h2>
-<p>The final hardening pass ran as parallel lanes again, each agent owning a separate set of files, with an independent code review that found three guard gaps, fixed before release. Verified on September 29, 2026, on a real GPU: all 16 functional tests and every <span class="whole">real-input</span> suite passing, and <strong>131 frames per second with a <span class="whole">95th-percentile</span> frame time of 8.2 ms</strong>, against the 18 ms budget, from the most expensive camera.</p>
+<p>The final hardening pass ran as parallel lanes again, each agent owning a separate set of files, with an independent code review that found three guard gaps, fixed before release. Verified on September 29, 2026, on a real GPU: all 16 functional tests and every <span class="whole">real-input</span> suite passing, and <strong>131 frames per second with a <span class="whole">95th-percentile</span> frame time of 8.2 ms</strong>, against the 18 ms budget, from the most expensive camera. In December the game got new graphics. The slowest of 25 cameras now averages 105 frames per second at 14 ms, still inside the budget.</p>
 <h2>What I’d tell the next team</h2>
 <ul>
 <li><strong>Build the eyes before the thing.</strong> If the harness doesn’t exist, nobody, human or agent, can prove anything works.</li>
@@ -907,7 +907,7 @@ clearInterval(wait);const s=document.createElement('script');s.src='journey-aliv
 <h2>The rule that never fired</h2>
 <p>I wrote the scoring rules an AI grader uses on support cases. One rule was meant to send doubtful cases to a person. Across every case I checked, it never had.</p>
 <p>My first fix sent too many, the second settled it, and the pass rate dropped. I’d already tested the grader against human reviewers and found it much stricter than they are, so I only use it to compare teams graded the same way.</p>
-<h2>The target I wouldn’t claim</h2>
+<h2>And a target I wouldn’t claim</h2>
 <p>An outsourced team’s pilot had a headline target whose clock started before that team ever saw a case. It couldn’t say much about them either way. I reported both measures next to each other and put both teams on one scorecard.</p>
 <h2>What I do now</h2>
 <ul>

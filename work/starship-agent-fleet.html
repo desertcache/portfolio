@@ -131,7 +131,7 @@
         <p>A second lesson came from the last hardening pass. A test that calls a game's update function directly can pass while the real game loop never runs that code. So the door tests now have to watch a door actually move in rendered frames before anything is fast-forwarded.</p>
 
         <h2>Where it landed</h2>
-        <p>The final hardening pass ran as parallel lanes again, each agent owning a separate set of files, with an independent code review that found three guard gaps, fixed before release. Verified on September 29, 2026, on a real GPU: all 16 functional tests and every real-input suite passing, and <strong>131 frames per second with a 95th-percentile frame time of 8.2 ms</strong>, against the 18 ms budget, from the most expensive camera.</p>
+        <p>The final hardening pass ran as parallel lanes again, each agent owning a separate set of files, with an independent code review that found three guard gaps, fixed before release. Verified on September 29, 2026, on a real GPU: all 16 functional tests and every real-input suite passing, and <strong>131 frames per second with a 95th-percentile frame time of 8.2 ms</strong>, against the 18 ms budget, from the most expensive camera. In December the game got new graphics. The slowest of 25 cameras now averages 105 frames per second at 14 ms, still inside the budget.</p>
 
         <h2>What I'd tell the next team</h2>
         <ul>
